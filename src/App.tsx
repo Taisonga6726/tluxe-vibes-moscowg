@@ -12,7 +12,6 @@ import Cart from "./pages/Cart";
 
 import Privacy from "./pages/Privacy";
 import Offer from "./pages/Offer";
-import Delivery from "./pages/Delivery";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
@@ -33,7 +32,6 @@ const App = () => (
               <Route path="/cart" element={<Cart />} />
               
               <Route path="/privacy" element={<Privacy />} />
-              <Route path="/delivery" element={<Delivery />} />
               <Route path="/offer" element={<Offer />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
