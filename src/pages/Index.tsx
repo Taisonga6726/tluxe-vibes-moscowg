@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Zap, Sparkles, Layers } from 'lucide-react';
+import { ArrowRight, Zap, Sparkles as SparklesIcon, Layers } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import TGLogo from '@/components/TGLogo';
+import Sparkles from '@/components/Sparkles';
 import DiamondIcon from '@/components/DiamondIcon';
 import ServiceCard from '@/components/ServiceCard';
 
@@ -18,7 +19,7 @@ const Index = () => {
 
   const reasons = [
     { icon: Zap, title: 'Скорость', desc: 'Реализация проектов в 3x быстрее благодаря AI-подходу и Vibe-coding методологии' },
-    { icon: Sparkles, title: 'AI-качество', desc: 'Каждый проект усилен искусственным интеллектом для максимального результата' },
+    { icon: SparklesIcon, title: 'AI-качество', desc: 'Каждый проект усилен искусственным интеллектом для максимального результата' },
     { icon: Layers, title: 'Полный цикл', desc: 'От идеи до запуска — разработка, дизайн, маркетинг в едином потоке' },
   ];
 
@@ -34,7 +35,10 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <TGLogo size="lg" />
+            <div className="relative">
+              <Sparkles count={24} />
+              <TGLogo size="lg" />
+            </div>
           </motion.div>
 
           <motion.h1
