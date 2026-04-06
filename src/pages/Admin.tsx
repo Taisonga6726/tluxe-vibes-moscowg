@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon } from 'lucide-react';
+import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon, Upload } from 'lucide-react';
 import { getServiceImage } from '@/lib/serviceImages';
 import type { Tables } from '@/integrations/supabase/types';
 
