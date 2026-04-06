@@ -21,7 +21,7 @@ const TGLogo = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
-      {/* Animated light rays */}
+      {/* Animated light rays — masked to circle, no visible square */}
       <div className={`absolute ${raySize[size]} pointer-events-none`}>
         <div
           className="absolute inset-0 animate-spin-slow"
@@ -54,16 +54,18 @@ const TGLogo = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
               transparent 335deg,
               transparent 360deg
             )`,
-          }}
-        />
-        {/* Pulsing glow */}
-        <div
-          className="absolute inset-0 rounded-full animate-pulse-gold"
-          style={{
-            background: 'radial-gradient(circle, hsla(43, 80%, 55%, 0.2) 0%, transparent 60%)',
+            mask: 'radial-gradient(circle, black 20%, transparent 65%)',
+            WebkitMask: 'radial-gradient(circle, black 20%, transparent 65%)',
           }}
         />
       </div>
+      {/* Pulsing glow */}
+      <div
+        className={`absolute ${raySize[size]} pointer-events-none animate-pulse-gold`}
+        style={{
+          background: 'radial-gradient(circle, hsla(43, 80%, 55%, 0.2) 0%, transparent 60%)',
+        }}
+      />
 
       <img
         src={tgLogo3D}
