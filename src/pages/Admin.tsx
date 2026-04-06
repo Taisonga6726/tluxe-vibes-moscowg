@@ -71,25 +71,20 @@ const Admin = () => {
   });
 
   const saveService = useMutation({
-    mutationFn: async (s: Partial<Service>) => {
+    mutationFn: async (s: any) => {
+      const payload = {
+        name: s.name!,
+        description: s.description!,
+        category: s.category!,
+        price: s.price!,
+        benefits: s.benefits!,
+        image_url: s.image_url || null,
+        case_screenshots: s.case_screenshots || [],
+      };
       if (s.id) {
-        await supabase.from('services').update({
-          name: s.name!,
-          description: s.description!,
-          category: s.category!,
-          price: s.price!,
-          benefits: s.benefits!,
-          image_url: s.image_url || null,
-        }).eq('id', s.id);
+        await supabase.from('services').update(payload).eq('id', s.id);
       } else {
-        await supabase.from('services').insert({
-          name: s.name!,
-          description: s.description!,
-          category: s.category!,
-          price: s.price!,
-          benefits: s.benefits!,
-          image_url: s.image_url || null,
-        });
+        await supabase.from('services').insert(payload);
       }
     },
     onSuccess: () => {
