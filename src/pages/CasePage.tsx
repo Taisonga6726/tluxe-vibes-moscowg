@@ -109,7 +109,7 @@ const CasePage = () => {
         </div>
 
         {/* Screenshots Gallery */}
-        {serviceCase.screenshots && serviceCase.screenshots.length > 0 && (
+        {screenshotsToShow && screenshotsToShow.length > 0 && (
           <motion.div
             className="mb-10"
             initial={{ opacity: 0, y: 20 }}
