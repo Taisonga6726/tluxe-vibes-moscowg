@@ -47,14 +47,11 @@ const ServiceCard = ({ service }: { service: Service }) => {
       )}
 
       {serviceCase && (
-        <div className="px-6 pt-4 pb-0">
-          <p className="text-xs font-body text-primary/80 font-semibold uppercase tracking-wide">
-            {serviceCase.client}
+        <Link to={`/case/${service.id}`} className="block px-6 pt-3 pb-0 group/case">
+          <p className="text-[11px] font-body text-primary/60 uppercase tracking-wide flex items-center gap-1.5">
+            <Eye className="w-3 h-3" /> Пример: {serviceCase.client}
           </p>
-          <p className="text-xs font-body text-muted-foreground mt-1 leading-relaxed">
-            {serviceCase.result}
-          </p>
-        </div>
+        </Link>
       )}
 
       <div className="relative p-6 flex flex-col gap-4">
