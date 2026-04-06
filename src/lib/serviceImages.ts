@@ -6,6 +6,11 @@ import analyticsImg from '@/assets/services/analytics.jpg';
 import mvpImg from '@/assets/services/mvp.jpg';
 import digitalTransformImg from '@/assets/services/digital-transform.jpg';
 import productLaunchImg from '@/assets/services/product-launch.jpg';
+import webappImg from '@/assets/services/webapp.jpg';
+import automationImg from '@/assets/services/automation.jpg';
+import gameImg from '@/assets/services/game.jpg';
+import interactiveImg from '@/assets/services/interactive.jpg';
+import experimentImg from '@/assets/services/experiment.jpg';
 
 export interface ServiceCase {
   image: string;
