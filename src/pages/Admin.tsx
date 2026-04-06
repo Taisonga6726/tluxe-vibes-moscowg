@@ -79,6 +79,7 @@ const Admin = () => {
           category: s.category!,
           price: s.price!,
           benefits: s.benefits!,
+          image_url: s.image_url || null,
         }).eq('id', s.id);
       } else {
         await supabase.from('services').insert({
@@ -87,6 +88,7 @@ const Admin = () => {
           category: s.category!,
           price: s.price!,
           benefits: s.benefits!,
+          image_url: s.image_url || null,
         });
       }
     },
