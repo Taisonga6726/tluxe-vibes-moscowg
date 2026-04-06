@@ -4,6 +4,7 @@ import { ArrowRight, Zap, Sparkles as SparklesIcon, Layers } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import TGLogo from '@/components/TGLogo';
+import Sparkles from '@/components/Sparkles';
 import DiamondIcon from '@/components/DiamondIcon';
 import ServiceCard from '@/components/ServiceCard';
 
