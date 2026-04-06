@@ -42,6 +42,10 @@ const CasePage = () => {
   const serviceCase = getServiceCase(service.name);
   const isInCart = items.some(i => i.service.id === service.id);
 
+  // Use DB case_screenshots if available, otherwise fall back to hardcoded
+  const dbScreenshots = (service as any).case_screenshots as { src: string; caption: string }[] | null;
+  const screenshotsToShow = (dbScreenshots && dbScreenshots.length > 0) ? dbScreenshots : serviceCase?.screenshots || [];
+
   if (!serviceCase) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
