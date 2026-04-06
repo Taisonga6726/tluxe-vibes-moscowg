@@ -22,7 +22,6 @@ const App = () => (
     <TooltipProvider>
       <CartProvider>
         <Toaster />
-        <Sonner />
         <BrowserRouter>
           <Header />
           <main>
