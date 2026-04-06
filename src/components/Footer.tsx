@@ -16,7 +16,7 @@ const Footer = () => (
           <h4 className="font-display text-primary text-sm tracking-widest uppercase">Навигация</h4>
           <Link to="/catalog" className="text-sm text-muted-foreground hover:text-primary transition-colors font-body">Каталог услуг</Link>
           <Link to="/cart" className="text-sm text-muted-foreground hover:text-primary transition-colors font-body">Корзина</Link>
-          <Link to="/delivery" className="text-sm text-muted-foreground hover:text-primary transition-colors font-body">Доставка</Link>
+          
         </div>
 
         <div className="flex flex-col gap-3">
