@@ -13,6 +13,7 @@ import Cart from "./pages/Cart";
 import Privacy from "./pages/Privacy";
 import Offer from "./pages/Offer";
 import Admin from "./pages/Admin";
+import CasePage from "./pages/CasePage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
               <Route path="/catalog" element={<Catalog />} />
               <Route path="/service/:id" element={<ServiceDetail />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="/case/:id" element={<CasePage />} />
               
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/offer" element={<Offer />} />
