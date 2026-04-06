@@ -1,0 +1,245 @@
+import { useState, useEffect } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
+import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList } from 'lucide-react';
+import type { Tables } from '@/integrations/supabase/types';
+
+type Service = Tables<'services'>;
+type Order = Tables<'orders'>;
+
+const statusLabels: Record<string, string> = { new: 'Новая', in_progress: 'В работе', done: 'Завершена' };
+const statusColors: Record<string, string> = { new: 'bg-primary/20 text-primary', in_progress: 'bg-blue-500/20 text-blue-400', done: 'bg-green-500/20 text-green-400' };
+
+const Admin = () => {
+  const [authed, setAuthed] = useState(false);
+  const [password, setPassword] = useState('');
+  const [tab, setTab] = useState<'orders' | 'services'>('orders');
+  const [editingService, setEditingService] = useState<Partial<Service> | null>(null);
+  const qc = useQueryClient();
+
+  useEffect(() => {
+    const s = sessionStorage.getItem('tg-admin');
+    if (s === 'true') setAuthed(true);
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    // Sign in with Supabase auth
+    const { error } = await supabase.auth.signInWithPassword({
+      email: 'admin@tgluxury.digital',
+      password,
+    });
+    if (error) {
+      toast.error('Неверный пароль');
+      return;
+    }
+    sessionStorage.setItem('tg-admin', 'true');
+    setAuthed(true);
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    sessionStorage.removeItem('tg-admin');
+    setAuthed(false);
+  };
+
+  const { data: orders } = useQuery({
+    queryKey: ['admin-orders'],
+    queryFn: async () => {
+      const { data } = await supabase.from('orders').select('*').order('created_at', { ascending: false });
+      return data || [];
+    },
+    enabled: authed,
+  });
+
+  const { data: services } = useQuery({
+    queryKey: ['admin-services'],
+    queryFn: async () => {
+      const { data } = await supabase.from('services').select('*').order('created_at');
+      return data || [];
+    },
+    enabled: authed,
+  });
+
+  const updateOrderStatus = useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: string }) => {
+      await supabase.from('orders').update({ status }).eq('id', id);
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['admin-orders'] }),
+  });
+
+  const saveService = useMutation({
+    mutationFn: async (s: Partial<Service>) => {
+      if (s.id) {
+        await supabase.from('services').update({
+          name: s.name!,
+          description: s.description!,
+          category: s.category!,
+          price: s.price!,
+          benefits: s.benefits!,
+        }).eq('id', s.id);
+      } else {
+        await supabase.from('services').insert({
+          name: s.name!,
+          description: s.description!,
+          category: s.category!,
+          price: s.price!,
+          benefits: s.benefits!,
+        });
+      }
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['admin-services'] });
+      setEditingService(null);
+      toast.success('Сохранено');
+    },
+  });
+
+  const deleteService = useMutation({
+    mutationFn: async (id: string) => {
+      await supabase.from('services').delete().eq('id', id);
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['admin-services'] });
+      toast.success('Удалено');
+    },
+  });
+
+  if (!authed) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <form onSubmit={handleLogin} className="glossy-black border border-border rounded-lg p-8 w-full max-w-sm">
+          <h2 className="font-display text-2xl text-3d-gold mb-6 text-center">Админ-панель</h2>
+          <input
+            type="password"
+            placeholder="Пароль"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm mb-4 focus:outline-none focus:ring-1 focus:ring-primary"
+          />
+          <button type="submit" className="w-full py-3 bg-primary text-primary-foreground rounded font-body font-semibold tracking-widest uppercase text-sm">
+            Войти
+          </button>
+        </form>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen pt-24 pb-16 px-4">
+      <div className="container mx-auto">
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="font-display text-3xl text-3d-gold">Админ-панель</h1>
+          <button onClick={handleLogout} className="flex items-center gap-2 text-muted-foreground hover:text-primary font-body text-sm">
+            <LogOut className="w-4 h-4" /> Выйти
+          </button>
+        </div>
+
+        <div className="flex gap-4 mb-8">
+          <button onClick={() => setTab('orders')} className={`flex items-center gap-2 px-5 py-2.5 rounded font-body text-sm ${tab === 'orders' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'}`}>
+            <ClipboardList className="w-4 h-4" /> Заявки
+          </button>
+          <button onClick={() => setTab('services')} className={`flex items-center gap-2 px-5 py-2.5 rounded font-body text-sm ${tab === 'services' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'}`}>
+            <Package className="w-4 h-4" /> Услуги
+          </button>
+        </div>
+
+        {tab === 'orders' && (
+          <div className="space-y-4">
+            {orders?.map(o => (
+              <div key={o.id} className="glossy-black border border-border rounded-lg p-5">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <p className="font-body font-semibold text-foreground">{o.customer_name}</p>
+                    <p className="text-sm text-muted-foreground font-body">{o.phone} {o.telegram && `· ${o.telegram}`}</p>
+                    {o.comment && <p className="text-sm text-muted-foreground font-body mt-1 italic">«{o.comment}»</p>}
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {(o.services as Array<{ name: string; price: number }>).map((s, i) => (
+                        <span key={i} className="text-xs bg-secondary px-2 py-1 rounded text-secondary-foreground font-body">{s.name}</span>
+                      ))}
+                    </div>
+                    <p className="text-lg font-display text-3d-gold mt-2">{o.total.toLocaleString('ru-RU')} ₽</p>
+                  </div>
+                  <div className="flex flex-col items-end gap-2">
+                    <span className={`text-xs px-3 py-1 rounded font-body ${statusColors[o.status] || ''}`}>{statusLabels[o.status] || o.status}</span>
+                    <select
+                      value={o.status}
+                      onChange={e => updateOrderStatus.mutate({ id: o.id, status: e.target.value })}
+                      className="text-xs bg-input border border-border rounded px-2 py-1 text-foreground font-body"
+                    >
+                      <option value="new">Новая</option>
+                      <option value="in_progress">В работе</option>
+                      <option value="done">Завершена</option>
+                    </select>
+                    <span className="text-xs text-muted-foreground font-body">{new Date(o.created_at).toLocaleDateString('ru-RU')}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+            {orders?.length === 0 && <p className="text-center text-muted-foreground font-body py-10">Заявок пока нет</p>}
+          </div>
+        )}
+
+        {tab === 'services' && (
+          <div>
+            <button
+              onClick={() => setEditingService({ name: '', description: '', category: 'development', price: 0, benefits: [] })}
+              className="mb-6 flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded font-body text-sm"
+            >
+              <Plus className="w-4 h-4" /> Добавить услугу
+            </button>
+
+            {editingService && (
+              <ServiceForm
+                service={editingService}
+                onSave={s => saveService.mutate(s)}
+                onCancel={() => setEditingService(null)}
+              />
+            )}
+
+            <div className="space-y-4">
+              {services?.map(s => (
+                <div key={s.id} className="glossy-black border border-border rounded-lg p-5 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-body font-semibold text-foreground">{s.name}</p>
+                    <p className="text-xs text-muted-foreground font-body">{s.category} · {s.price.toLocaleString('ru-RU')} ₽</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button onClick={() => setEditingService(s)} className="p-2 text-muted-foreground hover:text-primary"><Pencil className="w-4 h-4" /></button>
+                    <button onClick={() => { if (confirm('Удалить?')) deleteService.mutate(s.id); }} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>; onSave: (s: Partial<Service>) => void; onCancel: () => void }) => {
+  const [form, setForm] = useState(service);
+  const [benefitsText, setBenefitsText] = useState((service.benefits || []).join('\n'));
+
+  return (
+    <div className="glossy-black border border-primary/30 rounded-lg p-6 mb-6 space-y-4">
+      <input placeholder="Название" value={form.name || ''} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+      <textarea placeholder="Описание" value={form.description || ''} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
+      <select value={form.category || 'development'} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary">
+        <option value="development">Разработка сайтов</option>
+        <option value="ai">AI / Vibe-coding</option>
+        <option value="digital">Полный цикл digital</option>
+      </select>
+      <input type="number" placeholder="Цена" value={form.price || ''} onChange={e => setForm(f => ({ ...f, price: Number(e.target.value) }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+      <textarea placeholder="Выгоды (каждая с новой строки)" value={benefitsText} onChange={e => { setBenefitsText(e.target.value); setForm(f => ({ ...f, benefits: e.target.value.split('\n').filter(Boolean) })); }} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
+      <div className="flex gap-3">
+        <button onClick={() => onSave(form)} className="px-6 py-2.5 bg-primary text-primary-foreground rounded font-body text-sm">Сохранить</button>
+        <button onClick={onCancel} className="px-6 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm">Отмена</button>
+      </div>
+    </div>
+  );
+};
+
+export default Admin;
