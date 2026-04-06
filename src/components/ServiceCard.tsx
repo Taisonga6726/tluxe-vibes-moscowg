@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import DiamondIcon from './DiamondIcon';
+import { getServiceImage } from '@/lib/serviceImages';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Service = Tables<'services'>;
@@ -16,6 +17,7 @@ const categoryLabels: Record<string, string> = {
 const ServiceCard = ({ service }: { service: Service }) => {
   const { addItem, items } = useCart();
   const isInCart = items.some(i => i.service.id === service.id);
+  const imageUrl = service.image_url || getServiceImage(service.name);
 
   return (
     <motion.div
@@ -26,6 +28,22 @@ const ServiceCard = ({ service }: { service: Service }) => {
       transition={{ duration: 0.4 }}
     >
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 glow-gold rounded-lg pointer-events-none" />
+
+      {imageUrl && (
+        <Link to={`/service/${service.id}`}>
+          <div className="relative h-44 overflow-hidden">
+            <img
+              src={imageUrl}
+              alt={service.name}
+              loading="lazy"
+              width={800}
+              height={600}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+          </div>
+        </Link>
+      )}
 
       <div className="relative p-6 flex flex-col gap-4">
         <div className="flex items-start justify-between">
