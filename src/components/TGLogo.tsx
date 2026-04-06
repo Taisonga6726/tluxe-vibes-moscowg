@@ -19,6 +19,7 @@ const TGLogo = ({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) => {
         src={tgLogo3D}
         alt="TG Luxury Digital"
         className={`${sizeClasses[size]} w-auto object-contain`}
+        style={{ filter: 'drop-shadow(0 0 20px hsla(43, 80%, 55%, 0.5)) drop-shadow(0 0 50px hsla(43, 80%, 55%, 0.25))' }}
         width={1024}
         height={512}
       />
