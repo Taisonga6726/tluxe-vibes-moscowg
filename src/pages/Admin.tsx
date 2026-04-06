@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon } from 'lucide-react';
+import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon, Upload } from 'lucide-react';
 import { getServiceImage } from '@/lib/serviceImages';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -237,7 +237,28 @@ const Admin = () => {
 const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>; onSave: (s: Partial<Service>) => void; onCancel: () => void }) => {
   const [form, setForm] = useState(service);
   const [benefitsText, setBenefitsText] = useState((service.benefits || []).join('\n'));
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
   const imgPreview = form.image_url || getServiceImage(form.name || '');
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const ext = file.name.split('.').pop();
+      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const { error } = await supabase.storage.from('service-images').upload(fileName, file);
+      if (error) throw error;
+      const { data: urlData } = supabase.storage.from('service-images').getPublicUrl(fileName);
+      setForm(f => ({ ...f, image_url: urlData.publicUrl }));
+      toast.success('Фото загружено');
+    } catch (err: any) {
+      toast.error('Ошибка загрузки: ' + err.message);
+    } finally {
+      setUploading(false);
+    }
+  };
 
   return (
     <div className="glossy-black border border-primary/30 rounded-lg p-6 mb-6 space-y-4">
@@ -246,7 +267,21 @@ const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>;
           <img src={imgPreview} alt="Превью" className="w-full h-full object-cover" />
         </div>
       )}
-      <input placeholder="URL изображения (или оставьте пустым для авто)" value={form.image_url || ''} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+
+      <div className="flex gap-3">
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          disabled={uploading}
+          className="flex items-center gap-2 px-4 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm hover:bg-secondary/80 transition-colors disabled:opacity-50"
+        >
+          <Upload className="w-4 h-4" />
+          {uploading ? 'Загрузка...' : 'Загрузить фото'}
+        </button>
+        <input ref={fileRef} type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
+        <input placeholder="или вставьте URL изображения" value={form.image_url || ''} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))} className="flex-1 px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+      </div>
+
       <input placeholder="Название" value={form.name || ''} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
       <textarea placeholder="Описание" value={form.description || ''} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
       <select value={form.category || 'development'} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary">
