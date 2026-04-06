@@ -2,14 +2,16 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ShoppingBag, Check, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, Check, CheckCircle2, Images } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { getServiceCase } from '@/lib/serviceImages';
 import DiamondIcon from '@/components/DiamondIcon';
+import { useState } from 'react';
 
 const CasePage = () => {
   const { id } = useParams();
   const { addItem, items } = useCart();
+  const [lightbox, setLightbox] = useState<string | null>(null);
 
   const { data: service, isLoading } = useQuery({
     queryKey: ['service', id],
@@ -102,12 +104,69 @@ const CasePage = () => {
           </motion.div>
         </div>
 
+        {/* Screenshots Gallery */}
+        {serviceCase.screenshots && serviceCase.screenshots.length > 0 && (
+          <motion.div
+            className="mb-10"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35 }}
+          >
+            <h2 className="font-display text-xl text-foreground mb-6 flex items-center gap-2">
+              <Images className="w-5 h-5 text-primary" />
+              Страницы проекта
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {serviceCase.screenshots.map((shot, i) => (
+                <motion.div
+                  key={i}
+                  className="group/shot relative rounded-lg overflow-hidden border border-border hover:border-primary/50 transition-all cursor-pointer"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 + i * 0.1 }}
+                  onClick={() => setLightbox(shot.src)}
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.caption}
+                    loading="lazy"
+                    width={1280}
+                    height={800}
+                    className="w-full h-48 object-cover transition-transform duration-500 group-hover/shot:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover/shot:opacity-100 transition-opacity" />
+                  <p className="absolute bottom-0 left-0 right-0 p-3 text-xs font-body text-foreground/90 translate-y-full group-hover/shot:translate-y-0 transition-transform duration-300">
+                    {shot.caption}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Lightbox */}
+        {lightbox && (
+          <div
+            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center p-4 cursor-pointer"
+            onClick={() => setLightbox(null)}
+          >
+            <motion.img
+              src={lightbox}
+              alt="Скриншот"
+              className="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.2 }}
+            />
+          </div>
+        )}
+
         {/* What was done */}
         <motion.div
           className="glossy-black border border-border rounded-lg p-6 md:p-8 mb-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+          transition={{ delay: 0.5 }}
         >
           <h2 className="font-display text-xl text-foreground mb-6">Что было сделано</h2>
           <div className="space-y-4">
@@ -117,7 +176,7 @@ const CasePage = () => {
                 className="flex items-start gap-3"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5 + i * 0.1 }}
+                transition={{ delay: 0.6 + i * 0.1 }}
               >
                 <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-muted-foreground font-body leading-relaxed">{detail}</p>
@@ -131,7 +190,7 @@ const CasePage = () => {
           className="glossy-black border border-primary/30 rounded-lg p-6 md:p-8 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
+          transition={{ delay: 0.9 }}
         >
           <h3 className="font-display text-xl text-3d-gold mb-2">Хотите такой же результат?</h3>
           <p className="text-sm text-muted-foreground font-body mb-6">
