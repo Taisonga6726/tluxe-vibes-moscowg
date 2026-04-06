@@ -9,7 +9,7 @@ import Index from "./pages/Index";
 import Catalog from "./pages/Catalog";
 import ServiceDetail from "./pages/ServiceDetail";
 import Cart from "./pages/Cart";
-import Delivery from "./pages/Delivery";
+
 import Privacy from "./pages/Privacy";
 import Offer from "./pages/Offer";
 import Admin from "./pages/Admin";
@@ -30,7 +30,7 @@ const App = () => (
               <Route path="/catalog" element={<Catalog />} />
               <Route path="/service/:id" element={<ServiceDetail />} />
               <Route path="/cart" element={<Cart />} />
-              <Route path="/delivery" element={<Delivery />} />
+              
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/offer" element={<Offer />} />
               <Route path="/admin" element={<Admin />} />
