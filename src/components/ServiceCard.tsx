@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Check } from 'lucide-react';
+import { ShoppingBag, Check, Eye } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import DiamondIcon from './DiamondIcon';
 import { getServiceImage, getServiceCase } from '@/lib/serviceImages';
