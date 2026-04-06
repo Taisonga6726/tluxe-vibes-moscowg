@@ -12,12 +12,54 @@ import gameImg from '@/assets/services/game.jpg';
 import interactiveImg from '@/assets/services/interactive.jpg';
 import experimentImg from '@/assets/services/experiment.jpg';
 
+// Case screenshots
+import landing1 from '@/assets/cases/landing-1.jpg';
+import landing2 from '@/assets/cases/landing-2.jpg';
+import landing3 from '@/assets/cases/landing-3.jpg';
+import corporate1 from '@/assets/cases/corporate-1.jpg';
+import corporate2 from '@/assets/cases/corporate-2.jpg';
+import corporate3 from '@/assets/cases/corporate-3.jpg';
+import ecommerce1 from '@/assets/cases/ecommerce-1.jpg';
+import ecommerce2 from '@/assets/cases/ecommerce-2.jpg';
+import ecommerce3 from '@/assets/cases/ecommerce-3.jpg';
+import chatbot1 from '@/assets/cases/chatbot-1.jpg';
+import chatbot2 from '@/assets/cases/chatbot-2.jpg';
+import chatbot3 from '@/assets/cases/chatbot-3.jpg';
+import analytics1 from '@/assets/cases/analytics-1.jpg';
+import analytics2 from '@/assets/cases/analytics-2.jpg';
+import analytics3 from '@/assets/cases/analytics-3.jpg';
+import mvp1 from '@/assets/cases/mvp-1.jpg';
+import mvp2 from '@/assets/cases/mvp-2.jpg';
+import mvp3 from '@/assets/cases/mvp-3.jpg';
+import digital1 from '@/assets/cases/digital-1.jpg';
+import digital2 from '@/assets/cases/digital-2.jpg';
+import digital3 from '@/assets/cases/digital-3.jpg';
+import launch1 from '@/assets/cases/launch-1.jpg';
+import launch2 from '@/assets/cases/launch-2.jpg';
+import launch3 from '@/assets/cases/launch-3.jpg';
+import webapp1 from '@/assets/cases/webapp-1.jpg';
+import webapp2 from '@/assets/cases/webapp-2.jpg';
+import webapp3 from '@/assets/cases/webapp-3.jpg';
+import automation1 from '@/assets/cases/automation-1.jpg';
+import automation2 from '@/assets/cases/automation-2.jpg';
+import automation3 from '@/assets/cases/automation-3.jpg';
+import game1 from '@/assets/cases/game-1.jpg';
+import game2 from '@/assets/cases/game-2.jpg';
+import game3 from '@/assets/cases/game-3.jpg';
+import interactive1 from '@/assets/cases/interactive-1.jpg';
+import interactive2 from '@/assets/cases/interactive-2.jpg';
+import interactive3 from '@/assets/cases/interactive-3.jpg';
+import experiment1 from '@/assets/cases/experiment-1.jpg';
+import experiment2 from '@/assets/cases/experiment-2.jpg';
+import experiment3 from '@/assets/cases/experiment-3.jpg';
+
 export interface ServiceCase {
   image: string;
   client: string;
   result: string;
   task: string;
   details: string[];
+  screenshots: { src: string; caption: string }[];
 }
 
 const serviceCaseMap: Record<string, ServiceCase> = {
@@ -33,6 +75,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Адаптивная вёрстка под все устройства',
       'Скорость загрузки < 1.5 сек (PageSpeed 95+)',
     ],
+    screenshots: [
+      { src: landing1, caption: 'Главная страница — hero-секция' },
+      { src: landing2, caption: 'Страница услуг с карточками' },
+      { src: landing3, caption: 'Мобильная версия' },
+    ],
   },
   'Корпоративный сайт': {
     image: corporateImg,
@@ -45,6 +92,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Раздел «Команда» с профилями юристов',
       'Блог с юридическими статьями для SEO-продвижения',
       'Интеграция с Telegram для мгновенных уведомлений о заявках',
+    ],
+    screenshots: [
+      { src: corporate1, caption: 'Главная страница с командой' },
+      { src: corporate2, caption: 'Раздел «Наша команда»' },
+      { src: corporate3, caption: 'Блог с юридическими статьями' },
     ],
   },
   'Интернет-магазин': {
@@ -59,6 +111,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Мобильная версия с удобной навигацией',
       'Автоматическая синхронизация остатков с 1С',
     ],
+    screenshots: [
+      { src: ecommerce1, caption: 'Каталог товаров' },
+      { src: ecommerce2, caption: 'Карточка товара' },
+      { src: ecommerce3, caption: 'Мобильная версия магазина' },
+    ],
   },
   'AI-чатбот для бизнеса': {
     image: chatbotImg,
@@ -71,6 +128,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Ответы на 200+ частых вопросов о процедурах и ценах',
       'Интеграция с Telegram и виджет на сайт',
       'Аналитика обращений для улучшения сервиса',
+    ],
+    screenshots: [
+      { src: chatbot1, caption: 'Интерфейс чатбота на сайте' },
+      { src: chatbot2, caption: 'Панель аналитики обращений' },
+      { src: chatbot3, caption: 'Мобильный чат с ботом' },
     ],
   },
   'AI-аналитика данных': {
@@ -85,6 +147,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Система алертов при аномальных отклонениях',
       'Интеграция с внешними источниками данных через API',
     ],
+    screenshots: [
+      { src: analytics1, caption: 'Главный дашборд аналитики' },
+      { src: analytics2, caption: 'Отчёт по портфелю' },
+      { src: analytics3, caption: 'Система AI-алертов' },
+    ],
   },
   'Vibe-coding MVP': {
     image: mvpImg,
@@ -97,6 +164,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Авторизация и личные кабинеты пользователей',
       'AI-ассистент для автоматизации ключевых процессов',
       'Инфраструктура готова к масштабированию',
+    ],
+    screenshots: [
+      { src: mvp1, caption: 'Дашборд приложения' },
+      { src: mvp2, caption: 'Профиль и подписки' },
+      { src: mvp3, caption: 'Мобильная версия MVP' },
     ],
   },
   'Digital-трансформация': {
@@ -111,6 +183,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Автоматизация отчётности и контроля качества',
       'Обучение сотрудников и техническая поддержка',
     ],
+    screenshots: [
+      { src: digital1, caption: 'Система документооборота' },
+      { src: digital2, caption: 'CRM — управление заказами' },
+      { src: digital3, caption: 'Дашборд контроля качества' },
+    ],
   },
   'Запуск digital-продукта': {
     image: productLaunchImg,
@@ -123,6 +200,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Маркетинговая стратегия и запуск рекламных кампаний',
       'Аналитика и оптимизация конверсий',
       'Пост-запуск: A/B тесты и итеративные улучшения',
+    ],
+    screenshots: [
+      { src: launch1, caption: 'Лендинг запуска продукта' },
+      { src: launch2, caption: 'Маркетинговая аналитика' },
+      { src: launch3, caption: 'A/B тестирование' },
     ],
   },
   'Веб-приложение': {
@@ -137,6 +219,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Авторизация через email и Google',
       'API-интеграция с Telegram и календарём',
     ],
+    screenshots: [
+      { src: webapp1, caption: 'Канбан-доска проекта' },
+      { src: webapp2, caption: 'Календарь команды' },
+      { src: webapp3, caption: 'Мобильное приложение' },
+    ],
   },
   'Автоматизация бизнес-процессов': {
     image: automationImg,
@@ -149,6 +236,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Email и Telegram-уведомления клиентам о статусе',
       'Интеграция с 1С и CRM-системой',
       'Дашборд для контроля всех процессов в реальном времени',
+    ],
+    screenshots: [
+      { src: automation1, caption: 'Дашборд обработки заявок' },
+      { src: automation2, caption: 'Генерация документов' },
+      { src: automation3, caption: 'Мобильный трекинг доставки' },
     ],
   },
   'Браузерная игра / геймификация': {
@@ -163,6 +255,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Адаптивный дизайн для мобильных устройств',
       'Аналитика вовлечённости и воронки конверсий',
     ],
+    screenshots: [
+      { src: game1, caption: 'Интерфейс квиза' },
+      { src: game2, caption: 'Таблица лидеров' },
+      { src: game3, caption: 'Мобильная версия игры' },
+    ],
   },
   'Интерактивный проект': {
     image: interactiveImg,
@@ -176,6 +273,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'AR-примерка через камеру смартфона',
       'Premium UX с эффектами частиц и подсветки',
     ],
+    screenshots: [
+      { src: interactive1, caption: '3D-шоурум с конфигуратором' },
+      { src: interactive2, caption: 'Галерея коллекций' },
+      { src: interactive3, caption: 'AR-примерка на смартфоне' },
+    ],
   },
   'Экспериментальный проект': {
     image: experimentImg,
@@ -188,6 +290,11 @@ const serviceCaseMap: Record<string, ServiceCase> = {
       'Data-art: визуализация данных из соцсетей в реальном времени',
       'Проекционный маппинг на стены галереи',
       'Веб-версия для удалённого просмотра',
+    ],
+    screenshots: [
+      { src: experiment1, caption: 'Генеративная визуализация' },
+      { src: experiment2, caption: 'Проекционный маппинг' },
+      { src: experiment3, caption: 'Мобильная веб-версия' },
     ],
   },
 };
