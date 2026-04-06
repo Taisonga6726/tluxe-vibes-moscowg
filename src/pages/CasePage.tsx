@@ -121,7 +121,7 @@ const CasePage = () => {
               Страницы проекта
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {serviceCase.screenshots.map((shot, i) => (
+              {screenshotsToShow.map((shot, i) => (
                 <motion.div
                   key={i}
                   className="group/shot relative rounded-lg overflow-hidden border border-border hover:border-primary/50 transition-all cursor-pointer"
