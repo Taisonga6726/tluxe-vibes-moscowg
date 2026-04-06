@@ -9,7 +9,7 @@ import Index from "./pages/Index";
 import Catalog from "./pages/Catalog";
 import ServiceDetail from "./pages/ServiceDetail";
 import Cart from "./pages/Cart";
-import Delivery from "./pages/Delivery";
+
 import Privacy from "./pages/Privacy";
 import Offer from "./pages/Offer";
 import Admin from "./pages/Admin";
