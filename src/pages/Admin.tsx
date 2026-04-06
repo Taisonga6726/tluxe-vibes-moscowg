@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList } from 'lucide-react';
+import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon } from 'lucide-react';
+import { getServiceImage } from '@/lib/serviceImages';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Service = Tables<'services'>;
@@ -78,6 +79,7 @@ const Admin = () => {
           category: s.category!,
           price: s.price!,
           benefits: s.benefits!,
+          image_url: s.image_url || null,
         }).eq('id', s.id);
       } else {
         await supabase.from('services').insert({
@@ -86,6 +88,7 @@ const Admin = () => {
           category: s.category!,
           price: s.price!,
           benefits: s.benefits!,
+          image_url: s.image_url || null,
         });
       }
     },
@@ -199,18 +202,30 @@ const Admin = () => {
             )}
 
             <div className="space-y-4">
-              {services?.map(s => (
-                <div key={s.id} className="glossy-black border border-border rounded-lg p-5 flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-body font-semibold text-foreground">{s.name}</p>
-                    <p className="text-xs text-muted-foreground font-body">{s.category} · {s.price.toLocaleString('ru-RU')} ₽</p>
+              {services?.map(s => {
+                const imgSrc = s.image_url || getServiceImage(s.name);
+                return (
+                  <div key={s.id} className="glossy-black border border-border rounded-lg p-5 flex items-center gap-4">
+                    <div className="w-20 h-14 rounded overflow-hidden flex-shrink-0 bg-secondary/30">
+                      {imgSrc ? (
+                        <img src={imgSrc} alt={s.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                          <ImageIcon className="w-6 h-6" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-body font-semibold text-foreground">{s.name}</p>
+                      <p className="text-xs text-muted-foreground font-body">{s.category} · {s.price.toLocaleString('ru-RU')} ₽</p>
+                    </div>
+                    <div className="flex gap-2 flex-shrink-0">
+                      <button onClick={() => setEditingService(s)} className="p-2 text-muted-foreground hover:text-primary"><Pencil className="w-4 h-4" /></button>
+                      <button onClick={() => { if (confirm('Удалить?')) deleteService.mutate(s.id); }} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
+                    </div>
                   </div>
-                  <div className="flex gap-2">
-                    <button onClick={() => setEditingService(s)} className="p-2 text-muted-foreground hover:text-primary"><Pencil className="w-4 h-4" /></button>
-                    <button onClick={() => { if (confirm('Удалить?')) deleteService.mutate(s.id); }} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
@@ -222,9 +237,16 @@ const Admin = () => {
 const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>; onSave: (s: Partial<Service>) => void; onCancel: () => void }) => {
   const [form, setForm] = useState(service);
   const [benefitsText, setBenefitsText] = useState((service.benefits || []).join('\n'));
+  const imgPreview = form.image_url || getServiceImage(form.name || '');
 
   return (
     <div className="glossy-black border border-primary/30 rounded-lg p-6 mb-6 space-y-4">
+      {imgPreview && (
+        <div className="w-full h-40 rounded overflow-hidden">
+          <img src={imgPreview} alt="Превью" className="w-full h-full object-cover" />
+        </div>
+      )}
+      <input placeholder="URL изображения (или оставьте пустым для авто)" value={form.image_url || ''} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
       <input placeholder="Название" value={form.name || ''} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
       <textarea placeholder="Описание" value={form.description || ''} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
       <select value={form.category || 'development'} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary">
