@@ -28,7 +28,7 @@ const Footer = () => (
 
       <div className="mt-10 pt-6 border-t border-border text-center">
         <p className="text-xs text-muted-foreground font-body tracking-wider">
-          © {new Date().getFullYear()} TG Luxury Digital. Все права защищены. Москва.
+          © {new Date().getFullYear()} TG Luxury Digital. ИП Гайдук Т.М. Все права защищены. Москва.
         </p>
       </div>
     </div>
