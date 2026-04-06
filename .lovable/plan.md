@@ -1,67 +1,30 @@
 
 
-## Сайт продажи услуг Вайбкодера — «TG Luxury Digital»
+## Fix: Stale Vite dependency cache causing blank screen
 
-### Дизайн-концепция
-Роскошный тёмный стиль: глянцевый чёрный фон, золотые акценты с эффектом свечения (glow/shadow), 3D-буквы через CSS (text-shadow + gradient), алмазные вставки через SVG-иконки с блеском. Нестандартная компоновка — горизонтальные секции, карточки с hover-эффектами свечения, плавные анимации.
+### Problem
+The dev server returns **504** for `node_modules/.vite/deps/react-dom_client.js?v=9bc532c4`. The Vite pre-bundled dependency cache is corrupted or stale, preventing React from loading at all. No code bug — pure cache issue.
 
----
+### Solution
 
-### Страницы и структура
+1. **Force Vite cache invalidation** by adding `optimizeDeps.force: true` temporarily in `vite.config.ts`:
 
-**1. Главная (лендинг)**
-- Hero-секция: логотип «TG» — золотые 3D-буквы с алмазными акцентами, анимация свечения. Заголовок и подзаголовок о Вайбкодере в Москве
-- Секция «Почему мы» — 3 блока с иконками (скорость, качество, AI-подход)
-- Популярные услуги — горизонтальный скролл карточек с hover-glow
-- CTA-секция — кнопка перехода в каталог
+```ts
+optimizeDeps: {
+  force: true,
+},
+```
 
-**2. Каталог услуг**
-- Фильтрация по категориям: «Разработка сайтов», «AI/Vibe-coding», «Полный цикл digital»
-- Карточки услуг: название, краткое описание, цена (от), кнопка «В корзину»
-- Золотое свечение на hover, анимация добавления
+2. **Delete the stale cache** by running:
+```bash
+rm -rf node_modules/.vite
+```
 
-**3. Карточка услуги (детальная)**
-- Полное описание, категория, что входит (список)
-- Цена, кнопка добавления в корзину
-- Блок «Выгоды клиента» внизу
+3. After confirming the site loads, remove the `force: true` flag (it's only needed once).
 
-**4. Корзина**
-- Список выбранных услуг с описанием
-- Итоговая сумма
-- Блок «Ваши выгоды» — автоматически формируется из выбранных услуг
-- Форма заявки: имя, телефон, Telegram, комментарий
-- Отправка → заявка уходит в Supabase
+### Why this works
+Vite pre-bundles dependencies into `node_modules/.vite/deps/`. When the cache hash doesn't match the actual installed packages (e.g., after dependency changes or interrupted builds), the server returns 504. Forcing re-optimization rebuilds the cache from scratch.
 
-**5. Хедер**
-- Логотип TG (золотой, 3D), навигация: Главная, Каталог, Корзина (с счётчиком), Контакты
-- Мобильное меню-бургер
-
-**6. Футер**
-- Контакты (Москва), ссылки: Доставка, Политика конфиденциальности, Оферта
-- Копирайт, соцсети
-
-**7. Информационные страницы**
-- Доставка (условия оказания услуг)
-- Политика конфиденциальности
-- Оферта (публичная оферта)
-
----
-
-### Админ-панель (по паролю)
-
-- **Заявки** — таблица входящих заявок (имя, телефон, Telegram, услуги, дата, статус: новая/в работе/завершена)
-- **Управление услугами** — добавление, редактирование, удаление услуг (название, описание, категория, цена, выгоды)
-- Простая авторизация по паролю (без регистрации)
-
----
-
-### База данных (Supabase)
-
-- Таблица `services` — id, name, description, category, price, benefits, image_url, created_at
-- Таблица `orders` — id, customer_name, phone, telegram, comment, services (jsonb), total, status, created_at
-
----
-
-### Демо-контент
-Предзаполненный каталог из ~8 услуг по трём категориям с реалистичными описаниями и ценами.
+### After the fix
+I will test the full flow: Home → Catalog → add services to cart → submit an order.
 
