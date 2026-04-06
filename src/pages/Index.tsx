@@ -30,10 +30,31 @@ const Index = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsla(43,80%,55%,0.08)_0%,_transparent_70%)]" />
         
         <div className="relative z-10 text-center px-4">
+          {/* Title text above logo */}
+          <motion.h2
+            className="font-display text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-widest text-gold-gradient-3d mb-2"
+            style={{ textShadow: '0 0 30px hsla(43, 80%, 55%, 0.4), 0 0 60px hsla(43, 80%, 55%, 0.2)' }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            Искусство Технологий
+          </motion.h2>
+
+          <motion.p
+            className="text-2xl md:text-4xl text-primary mb-6"
+            style={{ fontFamily: "'Great Vibes', cursive", textShadow: '0 0 20px hsla(43, 80%, 55%, 0.3)' }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.8 }}
+          >
+            Tanya Gaiduk
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ delay: 0.3, duration: 1 }}
           >
             <div className="relative">
               <Sparkles count={24} />
