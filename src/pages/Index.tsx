@@ -26,8 +26,16 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden glossy-black">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsla(43,80%,55%,0.08)_0%,_transparent_70%)]" />
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ background: '#0a0a10' }}>
+        {/* Purple smoke clouds */}
+        <div className="absolute inset-0" style={{
+          background: `
+            radial-gradient(ellipse 80% 60% at 15% 25%, hsla(280, 60%, 25%, 0.4) 0%, transparent 70%),
+            radial-gradient(ellipse 70% 50% at 80% 70%, hsla(280, 50%, 20%, 0.35) 0%, transparent 65%),
+            radial-gradient(ellipse 60% 40% at 50% 50%, hsla(280, 40%, 18%, 0.25) 0%, transparent 60%),
+            radial-gradient(ellipse 50% 50% at 50% 45%, hsla(43, 80%, 55%, 0.06) 0%, transparent 50%)
+          `
+        }} />
         
         <div className="relative z-10 text-center px-4">
           <motion.div
