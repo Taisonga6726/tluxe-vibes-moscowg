@@ -27,17 +27,17 @@ const App = () => (
         <BrowserRouter>
           <Header />
           <GhostCursor
-            color="#0B8F57"
-            brightness={1.65}
-            edgeIntensity={0.12}
-            trailLength={42}
-            inertia={0.45}
-            grainIntensity={0.035}
-            bloomStrength={0.18}
-            bloomRadius={0.9}
-            bloomThreshold={0.02}
-            fadeDelayMs={900}
-            fadeDurationMs={1400}
+            color="#C89B2A"
+            brightness={1.95}
+            edgeIntensity={0.1}
+            trailLength={40}
+            inertia={0.42}
+            grainIntensity={0.028}
+            bloomStrength={0.24}
+            bloomRadius={1.05}
+            bloomThreshold={0.018}
+            fadeDelayMs={850}
+            fadeDurationMs={1350}
             zIndex={20}
           />
           <main>
