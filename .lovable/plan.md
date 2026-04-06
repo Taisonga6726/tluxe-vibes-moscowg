@@ -1,30 +1,36 @@
 
 
-## Fix: Stale Vite dependency cache causing blank screen
+## Смена цветовой гаммы: Черное → Глубокий фиолетовый + Золото
 
-### Problem
-The dev server returns **504** for `node_modules/.vite/deps/react-dom_client.js?v=9bc532c4`. The Vite pre-bundled dependency cache is corrupted or stale, preventing React from loading at all. No code bug — pure cache issue.
+Заменяем все черные/темно-серые фоны на глубокий фиолетовый цвет (как на скриншоте — тёмный шёлковый purple), золото остаётся.
 
-### Solution
+### Что меняется
 
-1. **Force Vite cache invalidation** by adding `optimizeDeps.force: true` temporarily in `vite.config.ts`:
+**Файл: `src/index.css`** — CSS-переменные:
 
-```ts
-optimizeDeps: {
-  force: true,
-},
-```
+| Переменная | Было (черное) | Станет (фиолетовое) |
+|---|---|---|
+| `--background` | `0 0% 4%` | `~280 70% 8%` |
+| `--card` | `0 0% 7%` | `~280 60% 12%` |
+| `--popover` | `0 0% 7%` | `~280 60% 12%` |
+| `--secondary` | `0 0% 12%` | `~280 50% 16%` |
+| `--muted` | `0 0% 14%` | `~280 45% 18%` |
+| `--input` | `0 0% 15%` | `~280 40% 20%` |
+| `--border` | `43 30% 20%` | `~280 30% 25%` (с золотым оттенком оставить или перевести в purple) |
+| `--sidebar-background` | `0 0% 6%` | `~280 65% 10%` |
+| `--sidebar-accent` | `0 0% 12%` | `~280 50% 16%` |
 
-2. **Delete the stale cache** by running:
-```bash
-rm -rf node_modules/.vite
-```
+Также обновить утилиты:
+- `.glass-dark` — фон с purple вместо чёрного
+- `.glossy-black` → `.glossy-purple` — градиент в фиолетовых тонах
 
-3. After confirming the site loads, remove the `force: true` flag (it's only needed once).
+Золотые переменные (`--gold`, `--primary`, `--accent`, `--ring`) и все gold-утилиты остаются без изменений.
 
-### Why this works
-Vite pre-bundles dependencies into `node_modules/.vite/deps/`. When the cache hash doesn't match the actual installed packages (e.g., after dependency changes or interrupted builds), the server returns 504. Forcing re-optimization rebuilds the cache from scratch.
+### Что НЕ меняется
+- Золотые цвета, градиенты, свечения — всё остаётся
+- Шрифты, анимации, искры — без изменений
+- Компоненты UI (dialog overlay `bg-black/80`) — стандартные, не трогаем
 
-### After the fix
-I will test the full flow: Home → Catalog → add services to cart → submit an order.
+### Результат
+Сайт станет глубоко-фиолетовым с золотыми акцентами — роскошный «purple & gold» luxury стиль.
 
