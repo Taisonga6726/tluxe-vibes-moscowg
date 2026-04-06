@@ -234,30 +234,70 @@ const Admin = () => {
   );
 };
 
-const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>; onSave: (s: Partial<Service>) => void; onCancel: () => void }) => {
-  const [form, setForm] = useState(service);
+const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service> & { case_screenshots?: any }; onSave: (s: any) => void; onCancel: () => void }) => {
+  const [form, setForm] = useState<any>(service);
   const [benefitsText, setBenefitsText] = useState((service.benefits || []).join('\n'));
   const [uploading, setUploading] = useState(false);
+  const [uploadingCase, setUploadingCase] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const caseFileRef = useRef<HTMLInputElement>(null);
   const imgPreview = form.image_url || getServiceImage(form.name || '');
+  const caseScreenshots: { src: string; caption: string }[] = form.case_screenshots || [];
+
+  const uploadFile = async (file: File): Promise<string> => {
+    const ext = file.name.split('.').pop();
+    const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const { error } = await supabase.storage.from('service-images').upload(fileName, file);
+    if (error) throw error;
+    const { data: urlData } = supabase.storage.from('service-images').getPublicUrl(fileName);
+    return urlData.publicUrl;
+  };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
     try {
-      const ext = file.name.split('.').pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
-      const { error } = await supabase.storage.from('service-images').upload(fileName, file);
-      if (error) throw error;
-      const { data: urlData } = supabase.storage.from('service-images').getPublicUrl(fileName);
-      setForm(f => ({ ...f, image_url: urlData.publicUrl }));
+      const url = await uploadFile(file);
+      setForm((f: any) => ({ ...f, image_url: url }));
       toast.success('Фото загружено');
     } catch (err: any) {
       toast.error('Ошибка загрузки: ' + err.message);
     } finally {
       setUploading(false);
     }
+  };
+
+  const handleCaseUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    setUploadingCase(true);
+    try {
+      const newShots: { src: string; caption: string }[] = [];
+      for (const file of Array.from(files)) {
+        const url = await uploadFile(file);
+        newShots.push({ src: url, caption: file.name.replace(/\.[^.]+$/, '') });
+      }
+      setForm((f: any) => ({ ...f, case_screenshots: [...(f.case_screenshots || []), ...newShots] }));
+      toast.success(`Загружено ${newShots.length} фото кейса`);
+    } catch (err: any) {
+      toast.error('Ошибка загрузки: ' + err.message);
+    } finally {
+      setUploadingCase(false);
+      if (caseFileRef.current) caseFileRef.current.value = '';
+    }
+  };
+
+  const removeCaseShot = (idx: number) => {
+    setForm((f: any) => ({ ...f, case_screenshots: (f.case_screenshots || []).filter((_: any, i: number) => i !== idx) }));
+  };
+
+  const updateCaseCaption = (idx: number, caption: string) => {
+    setForm((f: any) => {
+      const shots = [...(f.case_screenshots || [])];
+      shots[idx] = { ...shots[idx], caption };
+      return { ...f, case_screenshots: shots };
+    });
   };
 
   return (
@@ -269,28 +309,51 @@ const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>;
       )}
 
       <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={() => fileRef.current?.click()}
-          disabled={uploading}
-          className="flex items-center gap-2 px-4 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm hover:bg-secondary/80 transition-colors disabled:opacity-50"
-        >
+        <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className="flex items-center gap-2 px-4 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm hover:bg-secondary/80 transition-colors disabled:opacity-50">
           <Upload className="w-4 h-4" />
-          {uploading ? 'Загрузка...' : 'Загрузить фото'}
+          {uploading ? 'Загрузка...' : 'Загрузить фото услуги'}
         </button>
         <input ref={fileRef} type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
-        <input placeholder="или вставьте URL изображения" value={form.image_url || ''} onChange={e => setForm(f => ({ ...f, image_url: e.target.value }))} className="flex-1 px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+        <input placeholder="или вставьте URL изображения" value={form.image_url || ''} onChange={e => setForm((f: any) => ({ ...f, image_url: e.target.value }))} className="flex-1 px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
       </div>
 
-      <input placeholder="Название" value={form.name || ''} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
-      <textarea placeholder="Описание" value={form.description || ''} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
-      <select value={form.category || 'development'} onChange={e => setForm(f => ({ ...f, category: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary">
+      <input placeholder="Название" value={form.name || ''} onChange={e => setForm((f: any) => ({ ...f, name: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+      <textarea placeholder="Описание" value={form.description || ''} onChange={e => setForm((f: any) => ({ ...f, description: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
+      <select value={form.category || 'development'} onChange={e => setForm((f: any) => ({ ...f, category: e.target.value }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary">
         <option value="development">Разработка сайтов</option>
         <option value="ai">AI / Vibe-coding</option>
         <option value="digital">Полный цикл digital</option>
       </select>
-      <input type="number" placeholder="Цена" value={form.price || ''} onChange={e => setForm(f => ({ ...f, price: Number(e.target.value) }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
-      <textarea placeholder="Выгоды (каждая с новой строки)" value={benefitsText} onChange={e => { setBenefitsText(e.target.value); setForm(f => ({ ...f, benefits: e.target.value.split('\n').filter(Boolean) })); }} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
+      <input type="number" placeholder="Цена" value={form.price || ''} onChange={e => setForm((f: any) => ({ ...f, price: Number(e.target.value) }))} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+      <textarea placeholder="Выгоды (каждая с новой строки)" value={benefitsText} onChange={e => { setBenefitsText(e.target.value); setForm((f: any) => ({ ...f, benefits: e.target.value.split('\n').filter(Boolean) })); }} className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm h-24 resize-none focus:outline-none focus:ring-1 focus:ring-primary" />
+
+      {/* Case Screenshots Section */}
+      <div className="border border-border rounded-lg p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h4 className="font-body font-semibold text-sm text-foreground flex items-center gap-2">
+            <Images className="w-4 h-4 text-primary" /> Фото кейса (скриншоты страниц)
+          </h4>
+          <button type="button" onClick={() => caseFileRef.current?.click()} disabled={uploadingCase} className="flex items-center gap-2 px-3 py-1.5 bg-primary/20 text-primary rounded font-body text-xs hover:bg-primary/30 transition-colors disabled:opacity-50">
+            <Upload className="w-3 h-3" />
+            {uploadingCase ? 'Загрузка...' : 'Загрузить фото кейса'}
+          </button>
+          <input ref={caseFileRef} type="file" accept="image/*" multiple onChange={handleCaseUpload} className="hidden" />
+        </div>
+
+        {caseScreenshots.length > 0 && (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {caseScreenshots.map((shot, idx) => (
+              <div key={idx} className="relative group rounded overflow-hidden border border-border">
+                <img src={shot.src} alt={shot.caption} className="w-full h-28 object-cover" />
+                <button onClick={() => removeCaseShot(idx)} className="absolute top-1 right-1 w-6 h-6 bg-destructive/90 text-destructive-foreground rounded-full flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity">×</button>
+                <input value={shot.caption} onChange={e => updateCaseCaption(idx, e.target.value)} placeholder="Подпись" className="w-full px-2 py-1 bg-input border-t border-border text-foreground font-body text-xs focus:outline-none" />
+              </div>
+            ))}
+          </div>
+        )}
+        {caseScreenshots.length === 0 && <p className="text-xs text-muted-foreground font-body">Нет загруженных фото кейса</p>}
+      </div>
+
       <div className="flex gap-3">
         <button onClick={() => onSave(form)} className="px-6 py-2.5 bg-primary text-primary-foreground rounded font-body text-sm">Сохранить</button>
         <button onClick={onCancel} className="px-6 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm">Отмена</button>
