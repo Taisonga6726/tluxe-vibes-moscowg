@@ -1,0 +1,74 @@
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ShoppingBag, Check } from 'lucide-react';
+import { useCart } from '@/contexts/CartContext';
+import DiamondIcon from './DiamondIcon';
+import type { Tables } from '@/integrations/supabase/types';
+
+type Service = Tables<'services'>;
+
+const categoryLabels: Record<string, string> = {
+  development: 'Разработка сайтов',
+  ai: 'AI / Vibe-coding',
+  digital: 'Полный цикл digital',
+};
+
+const ServiceCard = ({ service }: { service: Service }) => {
+  const { addItem, items } = useCart();
+  const isInCart = items.some(i => i.service.id === service.id);
+
+  return (
+    <motion.div
+      className="group relative rounded-lg overflow-hidden glossy-black border border-border hover:border-primary/50 transition-all duration-500"
+      whileHover={{ y: -4 }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+    >
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 glow-gold rounded-lg pointer-events-none" />
+
+      <div className="relative p-6 flex flex-col gap-4">
+        <div className="flex items-start justify-between">
+          <span className="text-xs uppercase tracking-[0.2em] text-primary/70 font-body flex items-center gap-1.5">
+            <DiamondIcon className="w-3 h-3" />
+            {categoryLabels[service.category] || service.category}
+          </span>
+        </div>
+
+        <Link to={`/service/${service.id}`}>
+          <h3 className="font-display text-xl text-foreground group-hover:text-gold-gradient transition-colors cursor-pointer">
+            {service.name}
+          </h3>
+        </Link>
+
+        <p className="text-sm text-muted-foreground font-body line-clamp-2 leading-relaxed">
+          {service.description}
+        </p>
+
+        <div className="flex items-end justify-between mt-auto pt-4 border-t border-border/50">
+          <div>
+            <span className="text-xs text-muted-foreground font-body">от</span>
+            <span className="text-2xl font-display text-3d-gold ml-1">
+              {service.price.toLocaleString('ru-RU')}
+            </span>
+            <span className="text-sm text-muted-foreground ml-1">₽</span>
+          </div>
+
+          <button
+            onClick={() => !isInCart && addItem(service)}
+            className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-body transition-all duration-300 ${
+              isInCart
+                ? 'bg-primary/20 text-primary cursor-default'
+                : 'bg-primary text-primary-foreground hover:glow-gold-strong'
+            }`}
+          >
+            {isInCart ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+            {isInCart ? 'В корзине' : 'Добавить'}
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+export default ServiceCard;
