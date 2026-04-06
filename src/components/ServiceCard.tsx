@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import DiamondIcon from './DiamondIcon';
-import { getServiceImage } from '@/lib/serviceImages';
+import { getServiceImage, getServiceCase } from '@/lib/serviceImages';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Service = Tables<'services'>;
