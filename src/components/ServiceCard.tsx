@@ -47,11 +47,14 @@ const ServiceCard = ({ service }: { service: Service }) => {
       )}
 
       {serviceCase && (
-        <Link to={`/case/${service.id}`} className="block px-6 pt-3 pb-0 group/case">
-          <p className="text-[11px] font-body text-primary/60 uppercase tracking-wide flex items-center gap-1.5">
-            <Eye className="w-3 h-3" /> Пример: {serviceCase.client}
-          </p>
-        </Link>
+        <div className="px-6 pt-3 pb-0">
+          <Link
+            to={`/case/${service.id}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/30 text-primary/80 hover:bg-primary/10 hover:text-primary transition-all text-[11px] font-body uppercase tracking-wide"
+          >
+            <Eye className="w-3 h-3" /> Смотреть кейс
+          </Link>
+        </div>
       )}
 
       <div className="relative p-6 flex flex-col gap-4">
