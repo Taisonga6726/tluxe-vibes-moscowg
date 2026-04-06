@@ -46,6 +46,17 @@ const ServiceCard = ({ service }: { service: Service }) => {
         </Link>
       )}
 
+      {serviceCase && (
+        <div className="px-6 pt-4 pb-0">
+          <p className="text-xs font-body text-primary/80 font-semibold uppercase tracking-wide">
+            {serviceCase.client}
+          </p>
+          <p className="text-xs font-body text-muted-foreground mt-1 leading-relaxed">
+            {serviceCase.result}
+          </p>
+        </div>
+      )}
+
       <div className="relative p-6 flex flex-col gap-4">
         <div className="flex items-start justify-between">
           <span className="text-xs uppercase tracking-[0.2em] text-primary/70 font-body flex items-center gap-1.5">
