@@ -34,7 +34,10 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <TGLogo size="lg" />
+            <div className="relative">
+              <Sparkles count={24} />
+              <TGLogo size="lg" />
+            </div>
           </motion.div>
 
           <motion.h1
