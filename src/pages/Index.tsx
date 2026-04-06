@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Zap, Sparkles, Layers } from 'lucide-react';
+import { ArrowRight, Zap, Sparkles as SparklesIcon, Layers } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import TGLogo from '@/components/TGLogo';
