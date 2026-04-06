@@ -17,7 +17,8 @@ const categoryLabels: Record<string, string> = {
 const ServiceCard = ({ service }: { service: Service }) => {
   const { addItem, items } = useCart();
   const isInCart = items.some(i => i.service.id === service.id);
-  const imageUrl = service.image_url || getServiceImage(service.name);
+  const serviceCase = getServiceCase(service.name);
+  const imageUrl = service.image_url || serviceCase?.image || null;
 
   return (
     <motion.div
