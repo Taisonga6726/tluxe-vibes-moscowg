@@ -29,16 +29,16 @@ type GhostCursorProps = {
 const GhostCursor = ({
   className,
   style,
-  trailLength = 42,
-  inertia = 0.45,
-  grainIntensity = 0.035,
-  bloomStrength = 0.18,
-  bloomRadius = 0.9,
-  bloomThreshold = 0.02,
-  brightness = 1.65,
-  color = '#0B8F57',
+  trailLength = 40,
+  inertia = 0.42,
+  grainIntensity = 0.028,
+  bloomStrength = 0.24,
+  bloomRadius = 1.05,
+  bloomThreshold = 0.018,
+  brightness = 1.9,
+  color = '#C89B2A',
   mixBlendMode = 'screen',
-  edgeIntensity = 0.12,
+  edgeIntensity = 0.1,
   maxDevicePixelRatio = 0.7,
   targetPixels,
   fadeDelayMs,
@@ -116,14 +116,14 @@ const GhostCursor = ({
       return v;
     }
 
-    vec3 tint1(vec3 base){ return mix(base, vec3(1.0, 0.88, 0.54), 0.12); }
-    vec3 tint2(vec3 base){ return mix(base, vec3(0.92, 0.72, 0.28), 0.2); }
+    vec3 tint1(vec3 base){ return mix(base, vec3(1.0, 0.95, 0.82), 0.32); }
+    vec3 tint2(vec3 base){ return mix(base, vec3(0.95, 0.76, 0.32), 0.42); }
 
     vec4 blob(vec2 p, vec2 mousePos, float intensity, float activity) {
       vec2 q = vec2(fbm(p * iScale + iTime * 0.1), fbm(p * iScale + vec2(5.2,1.3) + iTime * 0.1));
       vec2 r = vec2(fbm(p * iScale + q * 1.5 + iTime * 0.15), fbm(p * iScale + q * 1.5 + vec2(8.3,2.8) + iTime * 0.15));
       float smoke = fbm(p * iScale + r * 0.8);
-      float radius = 0.42 + 0.22 * (1.0 / iScale);
+      float radius = 0.38 + 0.2 * (1.0 / iScale);
       float distFactor = 1.0 - smoothstep(0.0, radius * activity, length(p - mousePos));
       float alpha = pow(smoke, 2.6) * distFactor;
       vec3 c1 = tint1(iBaseColor);
@@ -147,7 +147,7 @@ const GhostCursor = ({
         float t = 1.0 - float(i) / float(MAX_TRAIL_LENGTH);
         t = pow(t, 2.15);
         if (t > 0.01) {
-          vec4 bt = blob(uv, pm, t * 0.72, iOpacity);
+          vec4 bt = blob(uv, pm, t * 0.68, iOpacity);
           colorAcc += bt.rgb;
           alphaAcc += bt.a;
         }
