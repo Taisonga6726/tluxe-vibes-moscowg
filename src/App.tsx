@@ -12,6 +12,7 @@ import Cart from "./pages/Cart";
 
 import Privacy from "./pages/Privacy";
 import Offer from "./pages/Offer";
+import Delivery from "./pages/Delivery";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
