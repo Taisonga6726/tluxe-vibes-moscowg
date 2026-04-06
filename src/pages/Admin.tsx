@@ -202,18 +202,30 @@ const Admin = () => {
             )}
 
             <div className="space-y-4">
-              {services?.map(s => (
-                <div key={s.id} className="glossy-black border border-border rounded-lg p-5 flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-body font-semibold text-foreground">{s.name}</p>
-                    <p className="text-xs text-muted-foreground font-body">{s.category} · {s.price.toLocaleString('ru-RU')} ₽</p>
+              {services?.map(s => {
+                const imgSrc = s.image_url || getServiceImage(s.name);
+                return (
+                  <div key={s.id} className="glossy-black border border-border rounded-lg p-5 flex items-center gap-4">
+                    <div className="w-20 h-14 rounded overflow-hidden flex-shrink-0 bg-secondary/30">
+                      {imgSrc ? (
+                        <img src={imgSrc} alt={s.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                          <ImageIcon className="w-6 h-6" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-body font-semibold text-foreground">{s.name}</p>
+                      <p className="text-xs text-muted-foreground font-body">{s.category} · {s.price.toLocaleString('ru-RU')} ₽</p>
+                    </div>
+                    <div className="flex gap-2 flex-shrink-0">
+                      <button onClick={() => setEditingService(s)} className="p-2 text-muted-foreground hover:text-primary"><Pencil className="w-4 h-4" /></button>
+                      <button onClick={() => { if (confirm('Удалить?')) deleteService.mutate(s.id); }} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
+                    </div>
                   </div>
-                  <div className="flex gap-2">
-                    <button onClick={() => setEditingService(s)} className="p-2 text-muted-foreground hover:text-primary"><Pencil className="w-4 h-4" /></button>
-                    <button onClick={() => { if (confirm('Удалить?')) deleteService.mutate(s.id); }} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
