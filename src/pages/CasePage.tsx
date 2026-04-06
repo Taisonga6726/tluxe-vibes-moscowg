@@ -42,6 +42,10 @@ const CasePage = () => {
   const serviceCase = getServiceCase(service.name);
   const isInCart = items.some(i => i.service.id === service.id);
 
+  // Use DB case_screenshots if available, otherwise fall back to hardcoded
+  const dbScreenshots = (service as any).case_screenshots as { src: string; caption: string }[] | null;
+  const screenshotsToShow = (dbScreenshots && dbScreenshots.length > 0) ? dbScreenshots : serviceCase?.screenshots || [];
+
   if (!serviceCase) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
@@ -105,7 +109,7 @@ const CasePage = () => {
         </div>
 
         {/* Screenshots Gallery */}
-        {serviceCase.screenshots && serviceCase.screenshots.length > 0 && (
+        {screenshotsToShow && screenshotsToShow.length > 0 && (
           <motion.div
             className="mb-10"
             initial={{ opacity: 0, y: 20 }}
@@ -117,7 +121,7 @@ const CasePage = () => {
               Страницы проекта
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {serviceCase.screenshots.map((shot, i) => (
+              {screenshotsToShow.map((shot, i) => (
                 <motion.div
                   key={i}
                   className="group/shot relative rounded-lg overflow-hidden border border-border hover:border-primary/50 transition-all cursor-pointer"

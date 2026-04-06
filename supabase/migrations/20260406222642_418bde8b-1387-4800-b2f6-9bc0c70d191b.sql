@@ -1,0 +1,1 @@
+ALTER TABLE public.services ADD COLUMN case_screenshots jsonb DEFAULT '[]'::jsonb;
