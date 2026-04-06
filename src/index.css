@@ -58,6 +58,11 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Montserrat', sans-serif;
+    cursor: default;
+  }
+
+  a, button, [role="button"], input, textarea, select, summary {
+    cursor: pointer;
   }
 
   h1, h2, h3, h4, h5, h6 {
