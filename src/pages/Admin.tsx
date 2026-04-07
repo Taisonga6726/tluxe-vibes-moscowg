@@ -230,13 +230,15 @@ const Admin = () => {
   );
 };
 
-const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service> & { case_screenshots?: any }; onSave: (s: any) => void; onCancel: () => void }) => {
+const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service> & { case_screenshots?: any; case_video_url?: string | null }; onSave: (s: any) => void; onCancel: () => void }) => {
   const [form, setForm] = useState<any>(service);
   const [benefitsText, setBenefitsText] = useState((service.benefits || []).join('\n'));
   const [uploading, setUploading] = useState(false);
   const [uploadingCase, setUploadingCase] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const caseFileRef = useRef<HTMLInputElement>(null);
+  const videoFileRef = useRef<HTMLInputElement>(null);
   const imgPreview = form.image_url || getServiceImage(form.name || '');
   const caseScreenshots: { src: string; caption: string }[] = form.case_screenshots || [];
 
