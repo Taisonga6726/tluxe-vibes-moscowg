@@ -2,16 +2,18 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ShoppingBag, Check, CheckCircle2, Images } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, Check, CheckCircle2, Images, Volume2, VolumeX } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { getServiceCase } from '@/lib/serviceImages';
 import DiamondIcon from '@/components/DiamondIcon';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 const CasePage = () => {
   const { id } = useParams();
   const { addItem, items } = useCart();
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const { data: service, isLoading } = useQuery({
     queryKey: ['service', id],
