@@ -47,6 +47,7 @@ const CasePage = () => {
   // Use DB case_screenshots if available, otherwise fall back to hardcoded
   const dbScreenshots = (service as any).case_screenshots as { src: string; caption: string }[] | null;
   const screenshotsToShow = (dbScreenshots && dbScreenshots.length > 0) ? dbScreenshots : serviceCase?.screenshots || [];
+  const caseVideoUrl = (service as any).case_video_url as string | null;
 
   if (!serviceCase) {
     return (
