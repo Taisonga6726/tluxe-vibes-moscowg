@@ -110,6 +110,7 @@ export default {
         shimmer: "shimmer 3s ease-in-out infinite",
         "spin-slow": "spin-slow 12s linear infinite",
         "pulse-gold": "pulse-gold 3s ease-in-out infinite",
+        "rainbow-spin": "rainbow-spin 3s linear infinite",
       },
     },
   },
