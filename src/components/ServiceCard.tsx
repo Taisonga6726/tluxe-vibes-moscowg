@@ -4,6 +4,7 @@ import { ShoppingBag, Check, Eye } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import DiamondIcon from './DiamondIcon';
 import { getServiceImage, getServiceCase } from '@/lib/serviceImages';
+import { RainbowButton } from '@/components/ui/rainbow-borders-button';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Service = Tables<'services'>;
