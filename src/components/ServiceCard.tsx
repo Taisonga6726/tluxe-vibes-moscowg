@@ -90,8 +90,8 @@ const ServiceCard = ({ service }: { service: Service }) => {
             </span>
           ) : (
             <RainbowButton
+              variant="filled"
               onClick={() => addItem(service)}
-              className="px-4 py-2 text-sm"
             >
               <ShoppingBag className="w-4 h-4" /> Добавить
             </RainbowButton>
