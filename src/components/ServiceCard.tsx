@@ -84,17 +84,18 @@ const ServiceCard = ({ service }: { service: Service }) => {
             <span className="text-sm text-muted-foreground ml-1">₽</span>
           </div>
 
-          <button
-            onClick={() => !isInCart && addItem(service)}
-            className={`flex items-center gap-2 px-4 py-2 rounded text-sm font-body transition-all duration-300 ${
-              isInCart
-                ? 'bg-primary/20 text-primary cursor-default'
-                : 'bg-primary text-primary-foreground hover:glow-gold-strong'
-            }`}
-          >
-            {isInCart ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-            {isInCart ? 'В корзине' : 'Добавить'}
-          </button>
+          {isInCart ? (
+            <span className="flex items-center gap-2 px-4 py-2 rounded text-sm font-body bg-primary/20 text-primary cursor-default">
+              <Check className="w-4 h-4" /> В корзине
+            </span>
+          ) : (
+            <RainbowButton
+              onClick={() => addItem(service)}
+              className="px-4 py-2 text-sm"
+            >
+              <ShoppingBag className="w-4 h-4" /> Добавить
+            </RainbowButton>
+          )}
         </div>
       </div>
     </motion.div>
