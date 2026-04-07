@@ -80,6 +80,7 @@ const Admin = () => {
         benefits: s.benefits!,
         image_url: s.image_url || null,
         case_screenshots: s.case_screenshots || [],
+        case_video_url: s.case_video_url || null,
       };
       if (s.id) {
         await supabase.from('services').update(payload).eq('id', s.id);
