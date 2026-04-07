@@ -352,6 +352,50 @@ const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service> 
         {caseScreenshots.length === 0 && <p className="text-xs text-muted-foreground font-body">Нет загруженных фото кейса</p>}
       </div>
 
+      {/* Case Video Section */}
+      <div className="border border-border rounded-lg p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h4 className="font-body font-semibold text-sm text-foreground flex items-center gap-2">
+            <Video className="w-4 h-4 text-primary" /> Видео кейса
+          </h4>
+          <button type="button" onClick={() => videoFileRef.current?.click()} disabled={uploadingVideo} className="flex items-center gap-2 px-3 py-1.5 bg-primary/20 text-primary rounded font-body text-xs hover:bg-primary/30 transition-colors disabled:opacity-50">
+            <Upload className="w-3 h-3" />
+            {uploadingVideo ? 'Загрузка...' : 'Загрузить видео'}
+          </button>
+          <input ref={videoFileRef} type="file" accept="video/mp4,video/webm,video/mov" onChange={async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (file.size > 20 * 1024 * 1024) {
+              toast.error('Видео слишком большое. Максимум 20 МБ');
+              return;
+            }
+            setUploadingVideo(true);
+            try {
+              const url = await uploadFile(file);
+              setForm((f: any) => ({ ...f, case_video_url: url }));
+              toast.success('Видео загружено');
+            } catch (err: any) {
+              toast.error('Ошибка загрузки: ' + err.message);
+            } finally {
+              setUploadingVideo(false);
+              if (videoFileRef.current) videoFileRef.current.value = '';
+            }
+          }} className="hidden" />
+        </div>
+        {form.case_video_url && (
+          <div className="relative rounded overflow-hidden border border-border">
+            <video src={form.case_video_url} className="w-full h-40 object-cover" muted />
+            <button onClick={() => setForm((f: any) => ({ ...f, case_video_url: null }))} className="absolute top-2 right-2 w-6 h-6 bg-destructive/90 text-destructive-foreground rounded-full flex items-center justify-center text-xs">×</button>
+          </div>
+        )}
+        {!form.case_video_url && (
+          <div className="flex gap-3">
+            <input placeholder="или вставьте URL видео" value={form.case_video_url || ''} onChange={e => setForm((f: any) => ({ ...f, case_video_url: e.target.value || null }))} className="flex-1 px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+          </div>
+        )}
+        <p className="text-xs text-muted-foreground font-body">MP4, до 20 МБ, 15–30 сек, 720p</p>
+      </div>
+
       <div className="flex gap-3">
         <button onClick={() => onSave(form)} className="px-6 py-2.5 bg-primary text-primary-foreground rounded font-body text-sm">Сохранить</button>
         <button onClick={onCancel} className="px-6 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm">Отмена</button>
