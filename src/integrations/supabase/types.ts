@@ -57,6 +57,7 @@ export type Database = {
         Row: {
           benefits: string[]
           case_screenshots: Json | null
+          case_video_url: string | null
           category: string
           created_at: string
           description: string
@@ -69,6 +70,7 @@ export type Database = {
         Insert: {
           benefits?: string[]
           case_screenshots?: Json | null
+          case_video_url?: string | null
           category?: string
           created_at?: string
           description?: string
@@ -81,6 +83,7 @@ export type Database = {
         Update: {
           benefits?: string[]
           case_screenshots?: Json | null
+          case_video_url?: string | null
           category?: string
           created_at?: string
           description?: string
