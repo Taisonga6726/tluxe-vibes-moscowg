@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon, Upload, Images } from 'lucide-react';
+import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon, Upload, Images, Video } from 'lucide-react';
 import { getServiceImage } from '@/lib/serviceImages';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -80,6 +80,7 @@ const Admin = () => {
         benefits: s.benefits!,
         image_url: s.image_url || null,
         case_screenshots: s.case_screenshots || [],
+        case_video_url: s.case_video_url || null,
       };
       if (s.id) {
         await supabase.from('services').update(payload).eq('id', s.id);
@@ -229,13 +230,15 @@ const Admin = () => {
   );
 };
 
-const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service> & { case_screenshots?: any }; onSave: (s: any) => void; onCancel: () => void }) => {
+const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service> & { case_screenshots?: any; case_video_url?: string | null }; onSave: (s: any) => void; onCancel: () => void }) => {
   const [form, setForm] = useState<any>(service);
   const [benefitsText, setBenefitsText] = useState((service.benefits || []).join('\n'));
   const [uploading, setUploading] = useState(false);
   const [uploadingCase, setUploadingCase] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const caseFileRef = useRef<HTMLInputElement>(null);
+  const videoFileRef = useRef<HTMLInputElement>(null);
   const imgPreview = form.image_url || getServiceImage(form.name || '');
   const caseScreenshots: { src: string; caption: string }[] = form.case_screenshots || [];
 
@@ -347,6 +350,50 @@ const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service> 
           </div>
         )}
         {caseScreenshots.length === 0 && <p className="text-xs text-muted-foreground font-body">Нет загруженных фото кейса</p>}
+      </div>
+
+      {/* Case Video Section */}
+      <div className="border border-border rounded-lg p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h4 className="font-body font-semibold text-sm text-foreground flex items-center gap-2">
+            <Video className="w-4 h-4 text-primary" /> Видео кейса
+          </h4>
+          <button type="button" onClick={() => videoFileRef.current?.click()} disabled={uploadingVideo} className="flex items-center gap-2 px-3 py-1.5 bg-primary/20 text-primary rounded font-body text-xs hover:bg-primary/30 transition-colors disabled:opacity-50">
+            <Upload className="w-3 h-3" />
+            {uploadingVideo ? 'Загрузка...' : 'Загрузить видео'}
+          </button>
+          <input ref={videoFileRef} type="file" accept="video/mp4,video/webm,video/mov" onChange={async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (file.size > 20 * 1024 * 1024) {
+              toast.error('Видео слишком большое. Максимум 20 МБ');
+              return;
+            }
+            setUploadingVideo(true);
+            try {
+              const url = await uploadFile(file);
+              setForm((f: any) => ({ ...f, case_video_url: url }));
+              toast.success('Видео загружено');
+            } catch (err: any) {
+              toast.error('Ошибка загрузки: ' + err.message);
+            } finally {
+              setUploadingVideo(false);
+              if (videoFileRef.current) videoFileRef.current.value = '';
+            }
+          }} className="hidden" />
+        </div>
+        {form.case_video_url && (
+          <div className="relative rounded overflow-hidden border border-border">
+            <video src={form.case_video_url} className="w-full h-40 object-cover" muted />
+            <button onClick={() => setForm((f: any) => ({ ...f, case_video_url: null }))} className="absolute top-2 right-2 w-6 h-6 bg-destructive/90 text-destructive-foreground rounded-full flex items-center justify-center text-xs">×</button>
+          </div>
+        )}
+        {!form.case_video_url && (
+          <div className="flex gap-3">
+            <input placeholder="или вставьте URL видео" value={form.case_video_url || ''} onChange={e => setForm((f: any) => ({ ...f, case_video_url: e.target.value || null }))} className="flex-1 px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm focus:outline-none focus:ring-1 focus:ring-primary" />
+          </div>
+        )}
+        <p className="text-xs text-muted-foreground font-body">MP4, до 20 МБ, 15–30 сек, 720p</p>
       </div>
 
       <div className="flex gap-3">

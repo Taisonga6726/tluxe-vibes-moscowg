@@ -2,16 +2,18 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ShoppingBag, Check, CheckCircle2, Images } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, Check, CheckCircle2, Images, Volume2, VolumeX } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { getServiceCase } from '@/lib/serviceImages';
 import DiamondIcon from '@/components/DiamondIcon';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 const CasePage = () => {
   const { id } = useParams();
   const { addItem, items } = useCart();
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const { data: service, isLoading } = useQuery({
     queryKey: ['service', id],
@@ -45,6 +47,7 @@ const CasePage = () => {
   // Use DB case_screenshots if available, otherwise fall back to hardcoded
   const dbScreenshots = (service as any).case_screenshots as { src: string; caption: string }[] | null;
   const screenshotsToShow = (dbScreenshots && dbScreenshots.length > 0) ? dbScreenshots : serviceCase?.screenshots || [];
+  const caseVideoUrl = (service as any).case_video_url as string | null;
 
   if (!serviceCase) {
     return (
@@ -84,6 +87,35 @@ const CasePage = () => {
             </h1>
           </div>
         </motion.div>
+
+        {/* Case Video */}
+        {caseVideoUrl && (
+          <motion.div
+            className="relative rounded-lg overflow-hidden mb-10 border border-border"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+          >
+            <video
+              ref={videoRef}
+              src={caseVideoUrl}
+              autoPlay
+              loop
+              muted={muted}
+              playsInline
+              className="w-full max-h-[500px] object-contain bg-black"
+            />
+            <button
+              onClick={() => {
+                setMuted(!muted);
+                if (videoRef.current) videoRef.current.muted = !muted;
+              }}
+              className="absolute bottom-4 right-4 w-10 h-10 rounded-full bg-card/80 border border-border backdrop-blur-sm flex items-center justify-center text-foreground hover:bg-card transition-colors"
+            >
+              {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+            </button>
+          </motion.div>
+        )}
 
         {/* Task & Result */}
         <div className="grid md:grid-cols-2 gap-6 mb-10">
