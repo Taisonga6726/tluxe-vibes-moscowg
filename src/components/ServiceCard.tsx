@@ -4,6 +4,7 @@ import { ShoppingBag, Check, Eye } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import DiamondIcon from './DiamondIcon';
 import { getServiceImage, getServiceCase } from '@/lib/serviceImages';
+import { RainbowButton } from '@/components/ui/rainbow-borders-button';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Service = Tables<'services'>;
@@ -48,11 +49,10 @@ const ServiceCard = ({ service }: { service: Service }) => {
 
       {serviceCase && (
         <div className="px-6 pt-3 pb-0">
-          <Link
-            to={`/case/${service.id}`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/30 text-primary/80 hover:bg-primary/10 hover:text-primary transition-all text-[11px] font-body uppercase tracking-wide"
-          >
-            <Eye className="w-3 h-3" /> Смотреть кейс
+          <Link to={`/case/${service.id}`}>
+            <RainbowButton>
+              <Eye className="w-3 h-3" /> Смотреть кейс
+            </RainbowButton>
           </Link>
         </div>
       )}
