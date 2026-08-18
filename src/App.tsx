@@ -26,20 +26,6 @@ const App = () => (
         <Toaster />
         <BrowserRouter>
           <Header />
-          <GhostCursor
-            color="#C89B2A"
-            brightness={1.95}
-            edgeIntensity={0.1}
-            trailLength={40}
-            inertia={0.42}
-            grainIntensity={0.028}
-            bloomStrength={0.24}
-            bloomRadius={1.05}
-            bloomThreshold={0.018}
-            fadeDelayMs={850}
-            fadeDurationMs={1350}
-            zIndex={20}
-          />
           <main>
             <Routes>
               <Route path="/" element={<Index />} />
