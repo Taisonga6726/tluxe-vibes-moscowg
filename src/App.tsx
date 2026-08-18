@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
 import Header from "@/components/Header";
-import GhostCursor from '@/components/GhostCursor';
+
 import Footer from '@/components/Footer';
 import Index from "./pages/Index";
 import Catalog from "./pages/Catalog";
