@@ -16,12 +16,13 @@
   isolation: isolate;
 }
 .catalog-page {
-  --catalog-card-pearl: 174 30% 73%;
-  --catalog-card-highlight: 169 34% 81%;
-  --catalog-card-fold: 177 27% 60%;
-  --catalog-card-sheen: 155 25% 76%;
+  --catalog-card-pearl: 43 60% 74%;
+  --catalog-card-highlight: 46 72% 83%;
+  --catalog-card-fold: 40 47% 59%;
+  --catalog-card-sheen: 45 64% 77%;
   --catalog-card-text: 178 68% 16%;
   --catalog-card-text-active: 183 80% 12%;
+  --catalog-card-title-glow: 180 78% 34%;
   --catalog-card-copy: 177 32% 22%;
   --catalog-card-gold: 40 67% 23%;
   --catalog-card-silk: linear-gradient(128deg, hsl(var(--catalog-card-highlight)), hsl(var(--catalog-card-pearl)) 23%, hsl(var(--catalog-card-fold)) 42%, hsl(var(--catalog-card-sheen)) 59%, hsl(var(--catalog-card-pearl)) 77%, hsl(var(--catalog-card-fold)));
@@ -44,13 +45,15 @@
 }
 .catalog-service:nth-child(even) { --catalog-card-edge: var(--catalog-fuchsia); }
 .catalog-service:hover { box-shadow: inset 0 2px 4px hsl(var(--catalog-card-highlight)), inset 0 -3px 7px hsl(var(--catalog-shadow) / .13), 0 14px 28px hsl(var(--catalog-shadow) / .35), 0 0 12px hsl(var(--catalog-card-edge) / .18); }
-.catalog-service h2, .catalog-service:hover h2 { color: hsl(var(--catalog-card-text)); }
-.catalog-service .catalog-title-link:is(:hover, :active, :focus-visible) h2 { color: hsl(var(--catalog-card-text-active)); }
+.catalog-service h2, .catalog-service:hover h2, .catalog-turnkey h2 { color: hsl(var(--catalog-card-text)); font-weight: 700; }
+.catalog-service h2 { transition: color .25s, text-shadow .25s; }
+.catalog-service .catalog-title-link:is(:hover, :active, :focus-visible) h2 { color: hsl(var(--catalog-card-text-active)); text-shadow: 0 0 10px hsl(var(--catalog-card-title-glow) / .4), 0 0 20px hsl(var(--catalog-card-title-glow) / .18); }
 .catalog-title-link:focus-visible { outline: 2px solid hsl(var(--catalog-card-text-active)); outline-offset: 5px; border-radius: 2px; }
 .catalog-service .catalog-description { color: hsl(var(--catalog-card-copy)); }
 .catalog-service .catalog-number, .catalog-service .catalog-price, .catalog-service dt { color: hsl(var(--catalog-card-gold)); }
 .catalog-number { color: hsl(var(--catalog-gold) / .8); }
 .catalog-price { color: hsl(var(--catalog-gold-light)); }
+.catalog-page .catalog-price { font-weight: 700; }
 .catalog-service-icon {
   color: hsl(var(--catalog-gold-light));
   border: 1px solid hsl(var(--catalog-gold) / .8);
