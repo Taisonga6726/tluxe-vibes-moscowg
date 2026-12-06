@@ -14,6 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
+      cases: {
+        Row: {
+          created_at: string
+          id: string
+          is_published: boolean
+          project_type: string
+          project_url: string | null
+          screenshots: NonNullable<Json>
+          sections: NonNullable<Json>
+          service_id: string | null
+          slug: string
+          sort_order: number
+          status_label: string
+          summary: string
+          title: string
+          updated_at: string
+          video_poster_url: string | null
+          video_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          project_type?: string
+          project_url?: string | null
+          screenshots?: NonNullable<Json>
+          sections?: NonNullable<Json>
+          service_id?: string | null
+          slug: string
+          sort_order?: number
+          status_label?: string
+          summary?: string
+          title: string
+          updated_at?: string
+          video_poster_url?: string | null
+          video_url?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          project_type?: string
+          project_url?: string | null
+          screenshots?: NonNullable<Json>
+          sections?: NonNullable<Json>
+          service_id?: string | null
+          slug?: string
+          sort_order?: number
+          status_label?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+          video_poster_url?: string | null
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cases_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           comment: string | null
