@@ -9,5 +9,5 @@ const serviceIcons = [screen, tiles, chart, documents, brain, bulb];
 
 export default function BrandServiceIcon({ number, className = '' }: { number: number | null; className?: string }) {
   const icon = serviceIcons[(number ?? 1) - 1] ?? screen;
-  return <img src={icon.url} alt="" aria-hidden="true" className={`brand-service-icon h-20 w-20 shrink-0 object-contain ${className}`} />;
+  return <img src={icon.url} alt="" aria-hidden="true" className={`brand-service-icon h-12 w-12 shrink-0 object-contain ${className}`} />;
 }

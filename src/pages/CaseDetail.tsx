@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Images, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import BrandPortfolioHeader from '@/components/BrandPortfolioHeader';
+import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
 import CaseGallery from '@/components/case/CaseGallery';
 import CaseVideo from '@/components/case/CaseVideo';
@@ -49,6 +50,7 @@ const CaseDetail = () => {
 
   return (
     <div className="brand-portfolio min-h-screen pt-16 pb-20">
+      <BrandSilkBackground />
       <BrandPortfolioHeader title={item.title} label="Пример работы">
           {(item.project_type || item.status_label) && (
             <div className="flex flex-wrap gap-3 mb-6">

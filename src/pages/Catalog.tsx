@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import CatalogServiceCard from '@/components/CatalogServiceCard';
-import { Gem } from 'lucide-react';
-import TGLogo from '@/components/TGLogo';
-import silkAsset from '@/assets/catalog-silk.png.asset.json';
+import BrandSilkBackground from '@/components/BrandSilkBackground';
+import turnkeyGem from '@/assets/brand-icons/turnkey-gem.png.asset.json';
 import '@/styles/catalog.css';
 import { formatFromPrice, PRICE_NOTE, TURNKEY_OFFER } from '@/lib/catalog';
 
@@ -23,13 +22,9 @@ const Catalog = () => {
 
   return (
     <div className="catalog-page min-h-screen pt-16 pb-16">
+      <BrandSilkBackground />
       <section className="catalog-masthead relative overflow-hidden">
-        <img src={silkAsset.url} alt="" className="catalog-masthead-image absolute inset-0 h-full w-full object-cover" />
-        <div className="catalog-masthead-shade absolute inset-0" />
         <div className="container relative mx-auto px-4 py-10 md:py-12">
-          <div className="catalog-brand-label mb-5 flex items-center gap-4 font-body text-xs sm:text-sm">
-            <TGLogo size="sm" /><span>Таня Гайдук · Тонкая Грань</span>
-          </div>
           <h1 className="catalog-heading font-display text-4xl leading-tight md:text-5xl">Каталог услуг</h1>
           <p className="catalog-subtitle mt-4 max-w-md font-body text-base leading-relaxed md:text-lg">Премиальные digital-решения для вашего бизнеса</p>
         </div>
@@ -59,7 +54,7 @@ const Catalog = () => {
             >
               <div className="min-w-0">
                 <h2 id="turnkey-title" className="font-display text-2xl md:text-3xl text-foreground flex items-start gap-3">
-                  <Gem className="catalog-turnkey-icon w-7 h-7 mt-1 shrink-0" strokeWidth={1.3} />
+                  <img src={turnkeyGem.url} alt="" aria-hidden="true" className="brand-service-icon w-10 h-10 shrink-0 object-contain" />
                   {TURNKEY_OFFER.title}
                 </h2>
                 <p className="catalog-description mt-3 font-body leading-relaxed md:pl-10">{TURNKEY_OFFER.text}</p>

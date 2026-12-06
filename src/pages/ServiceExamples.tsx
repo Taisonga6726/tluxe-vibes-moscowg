@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import BrandPortfolioHeader from '@/components/BrandPortfolioHeader';
 import BrandServiceIcon from '@/components/BrandServiceIcon';
+import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
 import { formatServiceNumber } from '@/lib/catalog';
 import { visibleScreenshots } from '@/lib/cases';
@@ -57,6 +58,7 @@ const ServiceExamples = () => {
 
   return (
     <div className="brand-portfolio min-h-screen pt-16 pb-20">
+      <BrandSilkBackground />
       <BrandPortfolioHeader title="Примеры работ" label={`Услуга ${formatServiceNumber(service.number)} · ${service.name}`} icon={<BrandServiceIcon number={service.number} />} />
       <div className="brand-portfolio-content px-4 pt-8 md:pt-10">
       <div className="container mx-auto max-w-5xl">

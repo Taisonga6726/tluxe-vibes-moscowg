@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -66,7 +67,7 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
         ))}
       </div>
 
-      {current && (
+      {current && createPortal(
         <div
           role="dialog"
           aria-modal="true"
@@ -119,11 +120,11 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
             <p className="text-sm text-muted-foreground font-body mt-1">{current.caption}</p>
             {count > 1 && (
               <p className="text-xs text-muted-foreground/70 font-body mt-2">
-                {open! + 1} / {count}
+                {(open ?? 0) + 1} / {count}
               </p>
             )}
           </div>
-        </div>
+        </div>, document.body
       )}
     </>
   );
