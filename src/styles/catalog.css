@@ -16,10 +16,10 @@
   isolation: isolate;
 }
 .catalog-page {
-  --catalog-card-pearl: 43 60% 74%;
-  --catalog-card-highlight: 46 72% 83%;
-  --catalog-card-fold: 40 47% 59%;
-  --catalog-card-sheen: 45 64% 77%;
+  --catalog-card-pearl: 45 64% 84%;
+  --catalog-card-highlight: 47 72% 89%;
+  --catalog-card-fold: 43 52% 77%;
+  --catalog-card-sheen: 46 66% 86%;
   --catalog-card-text: 178 68% 16%;
   --catalog-card-text-active: 183 80% 12%;
   --catalog-card-title-glow: 180 78% 34%;
