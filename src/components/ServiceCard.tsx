@@ -1,29 +1,19 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Check, Eye } from 'lucide-react';
-import { useCart } from '@/contexts/CartContext';
-import DiamondIcon from './DiamondIcon';
-import { getServiceImage, getServiceCase } from '@/lib/serviceImages';
+import { Images } from 'lucide-react';
 import { RainbowButton } from '@/components/ui/rainbow-borders-button';
+import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catalog';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Service = Tables<'services'>;
 
-const categoryLabels: Record<string, string> = {
-  development: 'Разработка сайтов',
-  ai: 'AI / Vibe-coding',
-  digital: 'Полный цикл digital',
-};
-
 const ServiceCard = ({ service }: { service: Service }) => {
-  const { addItem, items } = useCart();
-  const isInCart = items.some(i => i.service.id === service.id);
-  const serviceCase = getServiceCase(service.name);
-  const imageUrl = service.image_url || serviceCase?.image || null;
+  const blocks = serviceBlocks(service);
+  const number = formatServiceNumber(service.number);
 
   return (
-    <motion.div
-      className="group relative rounded-lg overflow-hidden glossy-black border border-border hover:border-primary/50 transition-all duration-500"
+    <motion.article
+      className="group relative flex flex-col rounded-lg overflow-hidden glossy-black border border-border hover:border-primary/50 transition-all duration-500"
       whileHover={{ y: -4 }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -31,74 +21,50 @@ const ServiceCard = ({ service }: { service: Service }) => {
     >
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 glow-gold rounded-lg pointer-events-none" />
 
-      {imageUrl && (
-        <Link to={`/service/${service.id}`}>
-          <div className="relative h-44 overflow-hidden">
-            <img
-              src={imageUrl}
-              alt={service.name}
-              loading="lazy"
-              width={800}
-              height={600}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
-          </div>
+      {service.image_url && (
+        <Link to={`/service/${service.id}`} className="relative block h-44 overflow-hidden">
+          <img
+            src={service.image_url}
+            alt={service.name}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
         </Link>
       )}
 
-      {serviceCase && (
-        <div className="px-6 pt-3 pb-0">
-          <Link to={`/case/${service.id}`}>
-            <RainbowButton>
-              <Eye className="w-3 h-3" /> Смотреть кейс
+      <div className="relative p-6 flex flex-col gap-4 flex-1">
+        <div className="flex items-start justify-between gap-4">
+          <span className="font-display text-3xl text-primary/60 leading-none">{number}</span>
+          <span className="font-display text-xl text-3d-gold whitespace-nowrap">{formatFromPrice(service.price)}</span>
+        </div>
+
+        <Link to={`/service/${service.id}`}>
+          <h3 className="font-display text-xl text-foreground hover:text-primary transition-colors">{service.name}</h3>
+        </Link>
+
+        <p className="text-sm text-muted-foreground font-body leading-relaxed">{service.description}</p>
+
+        {blocks.length > 0 && (
+          <dl className="flex flex-col gap-3 pt-4 border-t border-border/50">
+            {blocks.map((b) => (
+              <div key={b.heading}>
+                <dt className="text-xs uppercase tracking-[0.15em] text-primary/80 font-body mb-1">{b.heading}</dt>
+                <dd className="text-sm text-foreground/85 font-body leading-relaxed whitespace-pre-line">{b.body}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className="mt-auto pt-4 border-t border-border/50">
+          <Link to={`/service/${service.id}/examples`}>
+            <RainbowButton variant="filled">
+              <Images className="w-4 h-4" /> Примеры работ
             </RainbowButton>
           </Link>
         </div>
-      )}
-
-      <div className="relative p-6 flex flex-col gap-4">
-        <div className="flex items-start justify-between">
-          <span className="text-xs uppercase tracking-[0.2em] text-primary/70 font-body flex items-center gap-1.5">
-            <DiamondIcon className="w-3 h-3" />
-            {categoryLabels[service.category] || service.category}
-          </span>
-        </div>
-
-        <Link to={`/service/${service.id}`}>
-          <h3 className="font-display text-xl text-foreground group-hover:text-gold-gradient transition-colors cursor-pointer">
-            {service.name}
-          </h3>
-        </Link>
-
-        <p className="text-sm text-muted-foreground font-body line-clamp-2 leading-relaxed">
-          {service.description}
-        </p>
-
-        <div className="flex items-end justify-between mt-auto pt-4 border-t border-border/50">
-          <div>
-            <span className="text-xs text-muted-foreground font-body">от</span>
-            <span className="text-2xl font-display text-3d-gold ml-1">
-              {service.price.toLocaleString('ru-RU')}
-            </span>
-            <span className="text-sm text-muted-foreground ml-1">₽</span>
-          </div>
-
-          {isInCart ? (
-            <span className="flex items-center gap-2 px-4 py-2 rounded text-sm font-body bg-primary/20 text-primary cursor-default">
-              <Check className="w-4 h-4" /> В корзине
-            </span>
-          ) : (
-            <RainbowButton
-              variant="filled"
-              onClick={() => addItem(service)}
-            >
-              <ShoppingBag className="w-4 h-4" /> Добавить
-            </RainbowButton>
-          )}
-        </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 };
 

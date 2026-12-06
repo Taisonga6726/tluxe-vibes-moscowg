@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
@@ -14,7 +14,7 @@ import Cart from "./pages/Cart";
 import Privacy from "./pages/Privacy";
 import Offer from "./pages/Offer";
 import Admin from "./pages/Admin";
-import CasePage from "./pages/CasePage";
+import ServiceExamples from "./pages/ServiceExamples";
 import CaseDetail from "./pages/CaseDetail";
 import NotFound from "./pages/NotFound";
 
@@ -33,7 +33,8 @@ const App = () => (
               <Route path="/catalog" element={<Catalog />} />
               <Route path="/service/:id" element={<ServiceDetail />} />
               <Route path="/cart" element={<Cart />} />
-              <Route path="/case/:id" element={<CasePage />} />
+              <Route path="/service/:id/examples" element={<ServiceExamples />} />
+              <Route path="/case/:id" element={<Navigate to="/catalog" replace />} />
               <Route path="/cases/:slug" element={<CaseDetail />} />
               
               <Route path="/privacy" element={<Privacy />} />

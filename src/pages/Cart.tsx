@@ -6,6 +6,7 @@ import DiamondIcon from '@/components/DiamondIcon';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
+import { formatFromPrice } from '@/lib/catalog';
 
 const Cart = () => {
   const { items, removeItem, clearCart, totalPrice, allBenefits } = useCart();
@@ -92,7 +93,7 @@ const Cart = () => {
                         {item.service.name}
                       </Link>
                       <p className="text-sm text-muted-foreground font-body mt-1 line-clamp-1">{item.service.description}</p>
-                      <p className="text-xl font-display text-3d-gold mt-2">{item.service.price.toLocaleString('ru-RU')} ₽</p>
+                      <p className="text-xl font-display text-3d-gold mt-2">{formatFromPrice(item.service.price)}</p>
                     </div>
                     <button onClick={() => removeItem(item.service.id)} className="text-muted-foreground hover:text-destructive transition-colors p-2">
                       <Trash2 className="w-5 h-5" />
@@ -125,7 +126,7 @@ const Cart = () => {
               <div className="sticky top-24 glossy-black border border-border rounded-lg p-6">
                 <div className="flex items-baseline justify-between mb-6 pb-4 border-b border-border">
                   <span className="text-muted-foreground font-body">Итого:</span>
-                  <span className="text-3xl font-display text-3d-gold">{totalPrice.toLocaleString('ru-RU')} ₽</span>
+                  <span className="text-3xl font-display text-3d-gold">{formatFromPrice(totalPrice)}</span>
                 </div>
 
                 <form onSubmit={handleSubmit} className="flex flex-col gap-4">

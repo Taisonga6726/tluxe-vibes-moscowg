@@ -12,7 +12,7 @@ const Index = () => {
   const { data: services } = useQuery({
     queryKey: ['featured-services'],
     queryFn: async () => {
-      const { data } = await supabase.from('services').select('*').limit(4);
+      const { data } = await supabase.from('services').select('*').eq('is_active', true).order('number').limit(4);
       return data || [];
     },
   });

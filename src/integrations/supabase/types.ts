@@ -126,12 +126,19 @@ export type Database = {
           case_screenshots: Json | null
           case_video_url: string | null
           category: string
+          client_gets: string
           created_at: string
+          creates: string
           description: string
+          for_what: string
+          for_whom: string
           id: string
           image_url: string | null
+          is_active: boolean
           name: string
+          number: number | null
           price: number
+          task: string
           updated_at: string
         }
         ComputedFields: never
@@ -140,12 +147,19 @@ export type Database = {
           case_screenshots?: Json | null
           case_video_url?: string | null
           category?: string
+          client_gets?: string
           created_at?: string
+          creates?: string
           description?: string
+          for_what?: string
+          for_whom?: string
           id?: string
           image_url?: string | null
+          is_active?: boolean
           name: string
+          number?: number | null
           price?: number
+          task?: string
           updated_at?: string
         }
         Update: {
@@ -153,12 +167,19 @@ export type Database = {
           case_screenshots?: Json | null
           case_video_url?: string | null
           category?: string
+          client_gets?: string
           created_at?: string
+          creates?: string
           description?: string
+          for_what?: string
+          for_whom?: string
           id?: string
           image_url?: string | null
+          is_active?: boolean
           name?: string
+          number?: number | null
           price?: number
+          task?: string
           updated_at?: string
         }
         Relationships: []

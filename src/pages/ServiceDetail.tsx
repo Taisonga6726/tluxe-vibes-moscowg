@@ -2,38 +2,48 @@ import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useCart } from '@/contexts/CartContext';
-import { ShoppingBag, Check, ArrowLeft, Star } from 'lucide-react';
-import DiamondIcon from '@/components/DiamondIcon';
+import { ShoppingBag, Check, ArrowLeft, Images } from 'lucide-react';
 import { motion } from 'framer-motion';
-
-const categoryLabels: Record<string, string> = {
-  development: 'Разработка сайтов',
-  ai: 'AI / Vibe-coding',
-  digital: 'Полный цикл digital',
-};
+import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catalog';
+import { isUuid } from '@/lib/utils';
 
 const ServiceDetail = () => {
   const { id } = useParams();
   const { addItem, items } = useCart();
+  const validId = isUuid(id);
 
-  const { data: service, isLoading } = useQuery({
+  const { data: service, isLoading, isError } = useQuery({
     queryKey: ['service', id],
     queryFn: async () => {
-      const { data } = await supabase.from('services').select('*').eq('id', id!).single();
+      const { data, error } = await supabase
+        .from('services')
+        .select('*')
+        .eq('id', id!)
+        .eq('is_active', true)
+        .maybeSingle();
+      if (error) throw error;
       return data;
     },
-    enabled: !!id,
+    enabled: validId,
   });
 
-  if (isLoading) {
+  if (validId && isLoading) {
     return <div className="min-h-screen pt-24 flex items-center justify-center"><div className="w-12 h-12 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>;
   }
 
   if (!service) {
-    return <div className="min-h-screen pt-24 text-center text-muted-foreground font-body text-lg">Услуга не найдена</div>;
+    return (
+      <div className="min-h-screen pt-24 flex flex-col items-center gap-4 text-center px-4">
+        <p className="text-muted-foreground font-body text-lg">
+          {isError ? 'Не удалось загрузить услугу. Обновите страницу.' : 'Услуга не найдена'}
+        </p>
+        <Link to="/catalog" className="text-primary font-body hover:underline">← Назад к каталогу</Link>
+      </div>
+    );
   }
 
   const isInCart = items.some(i => i.service.id === service.id);
+  const blocks = serviceBlocks(service);
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4">
@@ -47,29 +57,36 @@ const ServiceDetail = () => {
           animate={{ opacity: 1, y: 0 }}
           className="glossy-black rounded-lg border border-border p-8 md:p-12"
         >
-          <div className="flex items-center gap-2 mb-4">
-            <DiamondIcon className="w-4 h-4" />
-            <span className="text-xs uppercase tracking-[0.2em] text-primary/70 font-body">
-              {categoryLabels[service.category] || service.category}
-            </span>
+          <div className="flex items-start justify-between gap-4 mb-6">
+            <span className="font-display text-4xl text-primary/60 leading-none">{formatServiceNumber(service.number)}</span>
+            <span className="font-display text-2xl md:text-3xl text-3d-gold whitespace-nowrap">{formatFromPrice(service.price)}</span>
           </div>
 
           <h1 className="font-display text-3xl md:text-5xl text-3d-gold mb-6">{service.name}</h1>
 
-          <p className="text-foreground font-body leading-relaxed text-lg mb-8">{service.description}</p>
+          <p className="text-foreground font-body leading-relaxed text-lg">{service.description}</p>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 py-6 border-t border-b border-border">
-            <div>
-              <span className="text-sm text-muted-foreground font-body">Стоимость от</span>
-              <div className="flex items-baseline gap-1">
-                <span className="text-4xl font-display text-3d-gold">{service.price.toLocaleString('ru-RU')}</span>
-                <span className="text-lg text-muted-foreground">₽</span>
-              </div>
-            </div>
+          {blocks.length > 0 && (
+            <dl className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 pt-8 border-t border-border">
+              {blocks.map((b) => (
+                <div key={b.heading} className="min-w-0">
+                  <dt className="font-display text-base text-primary mb-2">{b.heading}</dt>
+                  <dd className="text-sm text-foreground/85 font-body leading-relaxed whitespace-pre-line">{b.body}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
+          <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row gap-4">
+            <Link
+              to={`/service/${service.id}/examples`}
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded border border-primary/40 text-primary font-body font-semibold tracking-widest uppercase text-sm hover:border-primary hover:bg-primary/10 transition-colors"
+            >
+              <Images className="w-5 h-5" /> Примеры работ
+            </Link>
             <button
               onClick={() => !isInCart && addItem(service)}
-              className={`flex items-center gap-2 px-8 py-4 rounded font-body font-semibold tracking-widest uppercase text-sm transition-all duration-300 ${
+              className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded font-body font-semibold tracking-widest uppercase text-sm transition-all duration-300 ${
                 isInCart
                   ? 'bg-primary/20 text-primary cursor-default'
                   : 'bg-primary text-primary-foreground hover:glow-gold-strong hover:scale-105'
@@ -79,30 +96,6 @@ const ServiceDetail = () => {
               {isInCart ? 'Уже в корзине' : 'В корзину'}
             </button>
           </div>
-
-          {/* Benefits */}
-          {service.benefits && service.benefits.length > 0 && (
-            <div className="mt-10">
-              <h2 className="font-display text-2xl text-primary mb-6 flex items-center gap-2">
-                <Star className="w-5 h-5" />
-                Выгоды клиента
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {service.benefits.map((b, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-3 p-4 rounded bg-secondary/50 border border-border/50"
-                  >
-                    <DiamondIcon className="w-4 h-4 mt-0.5 shrink-0" />
-                    <span className="text-sm text-foreground font-body">{b}</span>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          )}
         </motion.div>
       </div>
     </div>
