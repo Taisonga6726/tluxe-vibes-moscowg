@@ -14,7 +14,8 @@ const CaseDetail = () => {
   const { data: item, isLoading, isError } = useQuery({
     queryKey: ['case', slug],
     queryFn: async () => {
-      const { data, error } = await supabase.from('cases').select('*').eq('slug', slug!).maybeSingle();
+      if (!slug) return null;
+      const { data, error } = await supabase.from('cases').select('*').eq('slug', slug).maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -89,22 +90,22 @@ const CaseDetail = () => {
 
         {/* Описание проекта */}
         {sections.length > 0 && (
-          <section className="mb-16" aria-labelledby="case-description">
-            <h2 id="case-description" className="font-display text-2xl md:text-3xl text-foreground mb-6">
+          <section className="mb-12 rounded-lg border border-primary/30 bg-card/80 p-5 sm:p-6" aria-labelledby="case-description">
+            <h2 id="case-description" className="font-display text-2xl text-foreground border-b border-primary/20 pb-4 mb-5">
               Описание проекта
             </h2>
-            <div className="glossy-black border border-border rounded-lg divide-y divide-border/60">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
               {sections.map((section, i) => (
                 <motion.div
                   key={section.heading}
-                  className="grid md:grid-cols-[220px_1fr] gap-3 md:gap-8 p-6 md:p-8"
+                  className="min-w-0"
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <h3 className="font-display text-lg text-primary">{section.heading}</h3>
-                  <p className="text-sm md:text-base text-foreground/85 font-body leading-relaxed whitespace-pre-line">
+                  <h3 className="font-display text-base text-primary mb-2">{section.heading}</h3>
+                  <p className="text-sm text-foreground/85 font-body leading-relaxed whitespace-pre-line break-words">
                     {section.body}
                   </p>
                 </motion.div>
