@@ -25,6 +25,13 @@
   --catalog-card-title-glow: 180 78% 34%;
   --catalog-card-copy: 177 32% 22%;
   --catalog-card-gold: 40 67% 23%;
+  --catalog-card-heading: 183 80% 14%;
+  --catalog-card-body: 180 14% 7%;
+  --catalog-card-accent: 322 78% 32%;
+  --catalog-accent-light: 326 92% 74%;
+  --catalog-card-aqua: 166 42% 85%;
+  --catalog-card-aqua-fold: 170 38% 78%;
+  --catalog-card-aqua-silk: linear-gradient(128deg, hsl(var(--catalog-card-highlight)), hsl(var(--catalog-card-aqua)) 24%, hsl(var(--catalog-card-pearl)) 44%, hsl(var(--catalog-card-aqua-fold)) 62%, hsl(var(--catalog-card-highlight)) 80%, hsl(var(--catalog-card-aqua)));
   --catalog-card-silk: linear-gradient(128deg, hsl(var(--catalog-card-highlight)), hsl(var(--catalog-card-pearl)) 23%, hsl(var(--catalog-card-fold)) 42%, hsl(var(--catalog-card-sheen)) 59%, hsl(var(--catalog-card-pearl)) 77%, hsl(var(--catalog-card-fold)));
 }
 .catalog-page {
@@ -39,7 +46,7 @@
 .catalog-services { background: transparent; }
 .catalog-service {
   --catalog-card-edge: var(--catalog-turquoise);
-  --foreground: var(--catalog-card-text);
+  --foreground: var(--catalog-card-body);
   background: var(--catalog-card-silk);
   border: 1px solid hsl(var(--catalog-card-edge));
   box-shadow: inset 0 2px 3px hsl(var(--catalog-card-highlight) / .95), inset 2px 0 4px hsl(var(--catalog-card-highlight) / .65), inset 0 -3px 7px hsl(var(--catalog-shadow) / .13), 0 12px 24px hsl(var(--catalog-shadow) / .3), 0 2px 4px hsl(var(--catalog-shadow) / .2);
@@ -47,12 +54,12 @@
 }
 .catalog-service:nth-child(even) { --catalog-card-edge: var(--catalog-fuchsia); }
 .catalog-service:hover { box-shadow: inset 0 2px 4px hsl(var(--catalog-card-highlight)), inset 0 -3px 7px hsl(var(--catalog-shadow) / .13), 0 14px 28px hsl(var(--catalog-shadow) / .35), 0 0 12px hsl(var(--catalog-card-edge) / .18); }
-.catalog-service h2, .catalog-service:hover h2, .catalog-turnkey h2 { color: hsl(var(--catalog-card-text)); font-weight: 700; }
+.catalog-service h2, .catalog-service:hover h2, .catalog-turnkey h2, .catalog-service dt { color: hsl(var(--catalog-card-heading)); font-weight: 700; }
 .catalog-service h2 { transition: color .25s, text-shadow .25s; }
 .catalog-service .catalog-title-link:is(:hover, :active, :focus-visible) h2 { color: hsl(var(--catalog-card-text-active)); text-shadow: 0 0 10px hsl(var(--catalog-card-title-glow) / .4), 0 0 20px hsl(var(--catalog-card-title-glow) / .18); }
 .catalog-title-link:focus-visible { outline: 2px solid hsl(var(--catalog-card-text-active)); outline-offset: 5px; border-radius: 2px; }
-.catalog-service .catalog-description { color: hsl(var(--catalog-card-copy)); }
-.catalog-service .catalog-number, .catalog-service .catalog-price, .catalog-service dt { color: hsl(var(--catalog-card-gold)); }
+.catalog-service .catalog-description { color: hsl(var(--catalog-card-body)); }
+.catalog-service .catalog-number, .catalog-service .catalog-price { color: hsl(var(--catalog-card-gold)); }
 .catalog-number { color: hsl(var(--catalog-gold) / .8); }
 .catalog-price { color: hsl(var(--catalog-gold-light)); }
 .catalog-page .catalog-price { font-weight: 700; }
@@ -70,9 +77,9 @@
 }
 .catalog-work-button { color: hsl(var(--catalog-button-ink)); background: var(--catalog-metal); border-radius: 5px; }
 .catalog-work-button:hover { background: var(--catalog-metal); filter: brightness(1.08); }
-.catalog-turnkey { position: relative; isolation: isolate; border: 0; background: transparent; --foreground: var(--catalog-card-text); }
+.catalog-turnkey { position: relative; isolation: isolate; border: 0; background: transparent; --foreground: var(--catalog-card-body); }
 .catalog-turnkey::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--catalog-card-silk); mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent), linear-gradient(180deg, transparent, black 12%, black 88%, transparent); mask-composite: intersect; }
-.catalog-turnkey .catalog-description { color: hsl(var(--catalog-card-copy)); }
+.catalog-turnkey .catalog-description { color: hsl(var(--catalog-card-body)); }
 .catalog-turnkey .catalog-price { color: hsl(var(--catalog-card-gold)); }
 .catalog-turnkey-icon { color: hsl(var(--catalog-gold-light)); }
 .catalog-note { color: hsl(var(--catalog-copy) / .8); }
@@ -84,18 +91,21 @@
 .brand-portfolio { background: linear-gradient(160deg, hsl(var(--catalog-ink)), hsl(var(--catalog-teal) / .32) 45%, hsl(var(--catalog-ink)) 85%), hsl(var(--catalog-ink)); }
 .brand-portfolio-content { background: transparent; }
 .brand-case-card, .brand-case-description, .brand-case-shot, .brand-light-card {
-  --foreground: var(--catalog-card-text);
-  --muted-foreground: var(--catalog-card-copy);
+  --foreground: var(--catalog-card-body);
+  --muted-foreground: var(--catalog-card-body);
   --border: var(--catalog-card-fold);
-  color: hsl(var(--catalog-card-text));
+  color: hsl(var(--catalog-card-body));
   background: var(--catalog-card-silk);
   border: 1px solid hsl(var(--catalog-turquoise) / .8);
   box-shadow: inset 0 2px 3px hsl(var(--catalog-card-highlight) / .95), inset 2px 0 4px hsl(var(--catalog-card-highlight) / .65), inset 0 -3px 7px hsl(var(--catalog-shadow) / .13), 0 12px 24px hsl(var(--catalog-shadow) / .3), 0 2px 4px hsl(var(--catalog-shadow) / .2);
 }
 .brand-case-card:hover, .brand-case-shot:hover { border-color: hsl(var(--catalog-gold) / .8); }
 .brand-case-description { border-top: 2px solid hsl(var(--catalog-gold) / .75); }
-.brand-case-description h2, .brand-case-description h3, .brand-case-card h2, .brand-case-shot h3, .brand-light-card h1, .brand-light-card dt { color: hsl(var(--catalog-card-text)); font-weight: 700; text-shadow: none; }
-.brand-case-card .text-primary, .brand-case-shot .text-primary\/80 { color: hsl(var(--catalog-card-text)); }
+.brand-case-description h2, .brand-case-description h3, .brand-case-card h2, .brand-case-shot h3, .brand-light-card h1, .brand-light-card dt { color: hsl(var(--catalog-card-heading)); font-weight: 700; text-shadow: none; }
+.brand-case-card .text-primary, .brand-case-shot .text-primary\/80 { color: hsl(var(--catalog-card-accent)); font-weight: 600; }
+.brand-case-card { background: var(--catalog-card-aqua-silk); }
+.brand-case-description > h2 { border-color: hsl(var(--catalog-card-accent) / .55); }
+.brand-portfolio .catalog-brand-label, .brand-accent-label { color: hsl(var(--catalog-accent-light)); }
 .brand-case-card:hover h2 { text-shadow: 0 0 10px hsl(var(--catalog-card-title-glow) / .4); }
 .brand-light-card .catalog-price, .brand-light-card .catalog-number { color: hsl(var(--catalog-card-gold)); font-weight: 700; }
 .brand-light-card .brand-back-button { color: hsl(var(--catalog-card-text)); border-color: hsl(var(--catalog-card-text) / .4); background: transparent; }
@@ -108,11 +118,11 @@
 .catalog-masthead, .catalog-services, .brand-portfolio-header, .brand-portfolio-content { position: relative; z-index: 2; }
 .brand-silk-background { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .brand-silk-viewport { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.brand-silk-edge { position: absolute; top: -5%; height: 110%; width: clamp(40px, 3.3vw, 50px); mix-blend-mode: screen; mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / .12) 18%, rgb(0 0 0 / .55) 48%, black 82%); }
+.brand-silk-edge { position: absolute; top: -5%; height: 110%; width: clamp(44px, 4.4vw, 64px); }
 .brand-silk-right { right: 0; }
 .brand-silk-left { left: 0; transform: scaleX(-1); }
 .brand-silk-wave { height: 100%; width: 100%; }
-.brand-silk-ribbon { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: right center; }
+.brand-silk-ribbon { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: fill; }
 .brand-silk-flow { height: 124%; top: -12%; opacity: 0; animation: silk-flow 8s linear infinite; will-change: transform, opacity; }
 .brand-silk-flow-next { animation-delay: -4s; }
 .brand-silk-glint { mix-blend-mode: screen; opacity: .8; mask-image: linear-gradient(180deg, transparent 39%, black 49%, transparent 59%); mask-size: 100% 300%; mask-repeat: no-repeat; animation: silk-glint 8s linear infinite; }
@@ -132,7 +142,7 @@
   .brand-portfolio-header > .container, .brand-portfolio-content > .container { max-width: min(1024px, calc(100% - 64px)); }
 }
 @media (max-width: 639px) {
-  .brand-silk-edge { width: 18px; opacity: .85; }
+  .brand-silk-edge { width: 22px; opacity: .9; }
   .catalog-masthead-image { object-position: 62% center; }
   .catalog-masthead-shade { background: hsl(var(--catalog-ink) / .55); }
 }

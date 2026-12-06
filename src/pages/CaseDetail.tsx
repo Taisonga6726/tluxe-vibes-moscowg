@@ -75,21 +75,21 @@ const CaseDetail = () => {
       <div className="container mx-auto max-w-5xl">
         {/* Описание проекта */}
         {sections.length > 0 && (
-          <section className="brand-case-description mb-12 rounded-lg p-5 sm:p-7" aria-labelledby="case-description">
-            <h2 id="case-description" className="font-display text-2xl text-foreground border-b border-primary/20 pb-4 mb-5">
+          <section className="brand-case-description mb-8 rounded-lg p-4 sm:p-6" aria-labelledby="case-description">
+            <h2 id="case-description" className="font-display text-2xl text-foreground border-b border-primary/20 pb-3 mb-4">
               Описание проекта
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+            <div className="md:columns-2 gap-x-8">
               {sections.map((section, i) => (
                 <motion.div
                   key={section.heading}
-                  className="min-w-0"
+                  className="min-w-0 break-inside-avoid pb-4 last:pb-0"
                   initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
                 >
-                  <h3 className="font-display text-base text-primary mb-2">{section.heading}</h3>
+                  <h3 className="font-display text-base text-primary mb-1">{section.heading}</h3>
                   <p className="text-sm text-foreground/85 font-body leading-relaxed whitespace-pre-line break-words">
                     {section.body}
                   </p>
@@ -108,7 +108,7 @@ const CaseDetail = () => {
 
             {screenshots.length > 0 && (
               <div className="mb-12">
-                <h3 className="font-body text-sm uppercase tracking-[0.2em] text-primary/80 flex items-center gap-2 mb-5">
+                <h3 className="font-body text-sm uppercase tracking-[0.2em] brand-accent-label flex items-center gap-2 mb-5">
                   <Images className="w-4 h-4" /> Скриншоты
                 </h3>
                 <CaseGallery screenshots={screenshots} />
@@ -117,7 +117,7 @@ const CaseDetail = () => {
 
             {item.video_url && (
               <div className="mb-12">
-                <h3 className="font-body text-sm uppercase tracking-[0.2em] text-primary/80 flex items-center gap-2 mb-5">
+                <h3 className="font-body text-sm uppercase tracking-[0.2em] brand-accent-label flex items-center gap-2 mb-5">
                   <PlayCircle className="w-4 h-4" /> Видеодемонстрация
                 </h3>
                 <CaseVideo src={item.video_url} poster={item.video_poster_url} title={item.title} />

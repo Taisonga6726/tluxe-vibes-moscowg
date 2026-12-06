@@ -15,3 +15,5 @@
 - Public pages read only `services` rows with `is_active = true`, ordered by `number`; a retired service is hidden with `is_active = false`, never deleted. Why: old rows are kept as source material.
 - Price format, service numbering, shown blocks, the turnkey offer and the price note live in `src/lib/catalog.ts` with tests. Why: the owner's display rules must not regress.
 - Service → examples → cases: `/service/:id/examples` lists published `cases` by `service_id`. Why: a service can have several cases without code changes.
+- The edge ornament image is a transparent cut-out (ribbons only), drawn with normal blending above the page background and below content. Why: an opaque image shows as a rectangular slab over the background.
+- Light-card headings, body text and accent labels read the shared `--catalog-card-heading`, `--catalog-card-body` and `--catalog-card-accent` tokens. Why: one heading colour and one text colour across catalog, service, examples and case cards.

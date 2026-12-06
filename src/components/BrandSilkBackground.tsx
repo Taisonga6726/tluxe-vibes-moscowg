@@ -1,4 +1,4 @@
-import silk from '@/assets/brand-side-silk.webp.asset.json';
+import silk from '@/assets/brand-side-ornament.webp.asset.json';
 
 export default function BrandSilkBackground() {
   return (
