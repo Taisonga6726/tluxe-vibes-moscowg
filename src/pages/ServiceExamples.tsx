@@ -3,7 +3,9 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import DiamondIcon from '@/components/DiamondIcon';
+import BrandPortfolioHeader from '@/components/BrandPortfolioHeader';
+import BrandServiceIcon from '@/components/BrandServiceIcon';
+import { Button } from '@/components/ui/button';
 import { formatServiceNumber } from '@/lib/catalog';
 import { visibleScreenshots } from '@/lib/cases';
 import { isUuid } from '@/lib/utils';
@@ -15,10 +17,11 @@ const ServiceExamples = () => {
   const { data, isLoading, isError } = useQuery({
     queryKey: ['service-examples', id],
     queryFn: async () => {
+      if (!id) return null;
       const { data: service, error } = await supabase
         .from('services')
         .select('id, name, number')
-        .eq('id', id!)
+        .eq('id', id)
         .eq('is_active', true)
         .maybeSingle();
       if (error) throw error;
@@ -53,28 +56,16 @@ const ServiceExamples = () => {
   const { service, cases } = data;
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-4">
+    <div className="brand-portfolio min-h-screen pt-16 pb-20">
+      <BrandPortfolioHeader title="Примеры работ" label={`Услуга ${formatServiceNumber(service.number)} · ${service.name}`} icon={<BrandServiceIcon number={service.number} />} />
+      <div className="brand-portfolio-content px-4 pt-8 md:pt-10">
       <div className="container mx-auto max-w-5xl">
-        <Link to="/catalog" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary font-body text-sm mb-8 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Назад в каталог услуг
-        </Link>
-
-        <motion.header className="mb-10" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <span className="text-xs uppercase tracking-[0.2em] text-primary/80 font-body flex items-center gap-1.5 mb-4">
-            <DiamondIcon className="w-3 h-3" /> Услуга {formatServiceNumber(service.number)} · {service.name}
-          </span>
-          <h1 className="font-display text-3xl md:text-5xl text-3d-gold leading-tight">Примеры работ</h1>
-        </motion.header>
-
         {cases.length === 0 ? (
-          <div className="rounded-lg border border-primary/30 bg-card/80 p-8 text-center">
+          <div className="py-12 text-center">
             <p className="text-foreground/90 font-body text-lg mb-6">Примеры работ готовятся</p>
-            <Link
-              to="/catalog"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded border border-primary/40 text-primary font-body text-sm uppercase tracking-wider hover:border-primary hover:bg-primary/10 transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" /> Назад в каталог услуг
-            </Link>
+            <Button asChild variant="outline" className="brand-back-button h-auto whitespace-normal py-3 font-body">
+              <Link to="/catalog"><ArrowLeft className="w-4 h-4" /> Назад в каталог услуг</Link>
+            </Button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -83,7 +74,7 @@ const ServiceExamples = () => {
               return (
                 <motion.article
                   key={c.id}
-                  className="group flex flex-col rounded-lg overflow-hidden glossy-black border border-border hover:border-primary/50 transition-colors duration-500"
+                  className="group flex flex-col rounded-lg overflow-hidden brand-case-card transition-colors duration-500"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 }}
@@ -100,18 +91,18 @@ const ServiceExamples = () => {
                     )}
                     {c.status_label && <p className="text-xs text-muted-foreground font-body">{c.status_label}</p>}
                     {c.summary && <p className="text-sm text-foreground/85 font-body leading-relaxed">{c.summary}</p>}
-                    <Link
-                      to={`/cases/${c.slug}`}
-                      className="mt-auto inline-flex items-center gap-2 pt-3 text-primary font-body text-sm uppercase tracking-wider hover:text-gold-light transition-colors"
-                    >
-                      Смотреть кейс <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <div className="catalog-button-frame relative mt-auto rounded-md p-px">
+                      <Button asChild className="catalog-work-button relative z-10 h-11 w-full justify-between font-body">
+                        <Link to={`/cases/${c.slug}`}>Смотреть кейс <ArrowRight className="w-4 h-4" /></Link>
+                      </Button>
+                    </div>
                   </div>
                 </motion.article>
               );
             })}
           </div>
         )}
+      </div>
       </div>
     </div>
   );

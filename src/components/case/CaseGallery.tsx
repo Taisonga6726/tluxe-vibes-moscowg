@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import type { CaseScreenshot } from '@/lib/cases';
 
 const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
@@ -35,18 +36,15 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
     <>
       <div className={`grid grid-cols-1 ${cols} gap-5`}>
         {screenshots.map((shot, i) => (
-          <motion.button
-            type="button"
+          <motion.div
             key={shot.src}
-            onClick={() => setOpen(i)}
-            aria-label={`Увеличить скриншот ${i + 1}: ${shot.title}`}
-            className="group text-left rounded-lg overflow-hidden glossy-black border border-border hover:border-primary/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group text-left rounded-lg overflow-hidden brand-case-shot transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.08 }}
           >
-            <div className="relative aspect-[16/10] overflow-hidden bg-background">
+            <Button variant="ghost" onClick={() => setOpen(i)} aria-label={`Увеличить скриншот ${i + 1}: ${shot.title}`} className="relative block h-auto w-full overflow-hidden rounded-none p-0 aspect-[16/10] bg-background">
               <img
                 src={shot.src}
                 alt={shot.title}
@@ -56,7 +54,7 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
               <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-background/80 border border-primary/40 flex items-center justify-center text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                 <ZoomIn className="w-4 h-4" />
               </span>
-            </div>
+            </Button>
             <div className="p-5">
               <p className="text-xs uppercase tracking-[0.2em] text-primary/80 font-body mb-1.5">
                 Скриншот {i + 1}
@@ -64,7 +62,7 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
               <h3 className="font-display text-lg text-foreground mb-2">{shot.title}</h3>
               <p className="text-sm text-muted-foreground font-body leading-relaxed">{shot.caption}</p>
             </div>
-          </motion.button>
+          </motion.div>
         ))}
       </div>
 
@@ -76,33 +74,33 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
           className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-sm flex flex-col items-center justify-center p-4 md:p-10"
           onClick={() => setOpen(null)}
         >
-          <button
+          <Button
             type="button"
             aria-label="Закрыть"
             onClick={() => setOpen(null)}
             className="absolute top-4 right-4 w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:border-primary transition-colors"
           >
             <X className="w-5 h-5" />
-          </button>
+          </Button>
 
           {count > 1 && (
             <>
-              <button
+              <Button
                 type="button"
                 aria-label="Предыдущий скриншот"
                 onClick={(e) => { e.stopPropagation(); step(-1); }}
                 className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:border-primary transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 aria-label="Следующий скриншот"
                 onClick={(e) => { e.stopPropagation(); step(1); }}
                 className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:border-primary transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
-              </button>
+              </Button>
             </>
           )}
 

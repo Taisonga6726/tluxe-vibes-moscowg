@@ -7,7 +7,8 @@
 - Schema changes go through `lov_database--migration` (drizzle/migrations). Why: it is the applied migration history.
 
 ## Services catalog
-- Catalog-specific visual styles and cards are isolated from shared service cards so catalog restyling does not alter the home page.
+- Catalog and portfolio visual styles are scoped to their page wrappers; shared service cards and home-page branding stay independent. Why: one brand system across the catalog-to-case flow without restyling the home page.
+- Use BrandServiceIcon for numbered service imagery and BrandPortfolioHeader for examples/case headers. Why: new cases inherit consistent brand presentation without per-case layout changes.
 - Public pages read only `services` rows with `is_active = true`, ordered by `number`; a retired service is hidden with `is_active = false`, never deleted. Why: old rows are kept as source material.
 - Price format, service numbering, shown blocks, the turnkey offer and the price note live in `src/lib/catalog.ts` with tests. Why: the owner's display rules must not regress.
 - Service → examples → cases: `/service/:id/examples` lists published `cases` by `service_id`. Why: a service can have several cases without code changes.

@@ -1,15 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, PanelsTopLeft, LayoutGrid, SlidersHorizontal, Files, AppWindow, Workflow, Images } from 'lucide-react';
+import { ArrowUpRight, Images } from 'lucide-react';
+import BrandServiceIcon from '@/components/BrandServiceIcon';
 import { Button } from '@/components/ui/button';
 import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catalog';
 import type { Tables } from '@/integrations/supabase/types';
 
-const icons = [PanelsTopLeft, LayoutGrid, SlidersHorizontal, Files, AppWindow, Workflow];
-
 export default function CatalogServiceCard({ service }: { service: Tables<'services'> }) {
   const reducedMotion = useReducedMotion();
-  const Icon = icons[(service.number ?? 1) - 1] ?? PanelsTopLeft;
   const blocks = serviceBlocks(service);
   return (
     <motion.article className="catalog-service group relative flex min-w-0 flex-col rounded-lg p-6 md:p-7"
@@ -19,9 +17,7 @@ export default function CatalogServiceCard({ service }: { service: Tables<'servi
         <span className="catalog-number font-display text-xl">{formatServiceNumber(service.number)}</span>
         <span className="catalog-price whitespace-nowrap font-display text-xl">{formatFromPrice(service.price)}</span>
       </div>
-      <div className="catalog-service-icon mt-6 flex h-14 w-14 items-center justify-center rounded-full" aria-hidden="true">
-        <Icon className="h-6 w-6" strokeWidth={1.4} />
-      </div>
+      <BrandServiceIcon number={service.number} className="mt-5" />
       <Link to={`/service/${service.id}`} className="mt-5 block focus-visible:outline-primary">
         <h2 className="font-display text-2xl leading-snug text-foreground transition-colors group-hover:text-primary">{service.name}</h2>
       </Link>

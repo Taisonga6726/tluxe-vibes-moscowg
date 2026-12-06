@@ -3,7 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ExternalLink, Images, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import DiamondIcon from '@/components/DiamondIcon';
+import BrandPortfolioHeader from '@/components/BrandPortfolioHeader';
+import { Button } from '@/components/ui/button';
 import CaseGallery from '@/components/case/CaseGallery';
 import CaseVideo from '@/components/case/CaseVideo';
 import { projectLink, visibleScreenshots, visibleSections } from '@/lib/cases';
@@ -47,27 +48,8 @@ const CaseDetail = () => {
   const hasDemo = screenshots.length > 0 || !!item.video_url || !!link;
 
   return (
-    <div className="min-h-screen pt-24 pb-20 px-4">
-      <div className="container mx-auto max-w-5xl">
-        <Link
-          to="/catalog"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary font-body text-sm mb-8 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> Назад в каталог услуг
-        </Link>
-
-        {/* Заголовок */}
-        <motion.header
-          className="mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="text-xs uppercase tracking-[0.2em] text-primary/80 font-body flex items-center gap-1.5 mb-4">
-            <DiamondIcon className="w-3 h-3" /> Пример работы
-          </span>
-          <h1 className="font-display text-3xl md:text-5xl text-3d-gold leading-tight mb-6">{item.title}</h1>
-
+    <div className="brand-portfolio min-h-screen pt-16 pb-20">
+      <BrandPortfolioHeader title={item.title} label="Пример работы">
           {(item.project_type || item.status_label) && (
             <div className="flex flex-wrap gap-3 mb-6">
               {item.project_type && (
@@ -86,11 +68,12 @@ const CaseDetail = () => {
           {item.summary && (
             <p className="text-lg md:text-xl text-foreground/90 font-body leading-relaxed max-w-3xl">{item.summary}</p>
           )}
-        </motion.header>
-
+      </BrandPortfolioHeader>
+      <div className="brand-portfolio-content px-4 pt-8 md:pt-10">
+      <div className="container mx-auto max-w-5xl">
         {/* Описание проекта */}
         {sections.length > 0 && (
-          <section className="mb-12 rounded-lg border border-primary/30 bg-card/80 p-5 sm:p-6" aria-labelledby="case-description">
+          <section className="brand-case-description mb-12 rounded-lg p-5 sm:p-7" aria-labelledby="case-description">
             <h2 id="case-description" className="font-display text-2xl text-foreground border-b border-primary/20 pb-4 mb-5">
               Описание проекта
             </h2>
@@ -117,7 +100,7 @@ const CaseDetail = () => {
         {/* Визуальная демонстрация */}
         {hasDemo && (
           <section aria-labelledby="case-demo">
-            <h2 id="case-demo" className="font-display text-2xl md:text-3xl text-foreground mb-8">
+            <h2 id="case-demo" className="brand-case-demo-heading font-display text-2xl md:text-3xl mb-8">
               Визуальная демонстрация проекта
             </h2>
 
@@ -141,24 +124,19 @@ const CaseDetail = () => {
 
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-4 pt-2">
               {link && (
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded bg-primary text-primary-foreground font-body text-sm font-semibold uppercase tracking-wider hover:glow-gold-strong transition-all duration-300"
-                >
-                  Посмотреть проект <ExternalLink className="w-4 h-4" />
-                </a>
+                <div className="catalog-button-frame relative rounded-md p-px">
+                  <Button asChild className="catalog-work-button relative z-10 h-auto w-full whitespace-normal px-6 py-3 font-body">
+                    <a href={link} target="_blank" rel="noopener noreferrer">Посмотреть проект <ExternalLink className="w-4 h-4" /></a>
+                  </Button>
+                </div>
               )}
-              <Link
-                to="/catalog"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded border border-primary/40 text-primary font-body text-sm uppercase tracking-wider hover:border-primary hover:bg-primary/10 transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4" /> Назад в каталог услуг
-              </Link>
+              <Button asChild variant="outline" className="brand-back-button h-auto whitespace-normal px-6 py-3 font-body">
+                <Link to="/catalog"><ArrowLeft className="w-4 h-4" /> Назад в каталог услуг</Link>
+              </Button>
             </div>
           </section>
         )}
+      </div>
       </div>
     </div>
   );

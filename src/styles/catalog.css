@@ -1,4 +1,4 @@
-.catalog-page {
+.catalog-page, .brand-portfolio {
   --catalog-teal: 184 100% 28%;
   --catalog-turquoise: 183 77% 52%;
   --catalog-fuchsia: 326 96% 56%;
@@ -45,11 +45,29 @@
 .catalog-turnkey { border-top: 1px solid hsl(var(--catalog-gold) / .5); border-bottom: 1px solid hsl(var(--catalog-gold) / .5); background: linear-gradient(100deg, hsl(var(--catalog-teal) / .24), hsl(var(--catalog-surface) / .5)); }
 .catalog-turnkey-icon { color: hsl(var(--catalog-gold-light)); }
 .catalog-note { color: hsl(var(--catalog-copy) / .8); }
-.catalog-page * { letter-spacing: 0; }
+.catalog-page *, .brand-portfolio * { letter-spacing: 0; }
+.brand-service-icon { filter: drop-shadow(0 3px 8px hsl(var(--catalog-shadow) / .4)); }
+.brand-portfolio-header { background: hsl(var(--catalog-surface)); }
+.brand-portfolio-silk { object-position: center 42%; opacity: .65; }
+.brand-portfolio-shade { background: linear-gradient(90deg, hsl(var(--catalog-ink) / .96), hsl(var(--catalog-ink) / .76) 65%, hsl(var(--catalog-ink) / .35)); }
+.brand-portfolio-content { background: linear-gradient(180deg, hsl(var(--catalog-teal) / .12), transparent 650px); }
+.brand-case-card, .brand-case-description, .brand-case-shot {
+  background: linear-gradient(135deg, hsl(var(--catalog-teal) / .28), hsl(var(--catalog-surface)) 65%, hsl(var(--catalog-ink)));
+  border: 1px solid hsl(var(--catalog-gold) / .4);
+  box-shadow: inset 0 1px 0 hsl(var(--catalog-gold-light) / .12), 0 8px 25px hsl(var(--catalog-shadow) / .2);
+}
+.brand-case-card:hover, .brand-case-shot:hover { border-color: hsl(var(--catalog-gold) / .8); }
+.brand-case-description { border-top: 2px solid hsl(var(--catalog-gold) / .75); }
+.brand-case-description h2, .brand-case-description h3 { color: hsl(var(--catalog-gold-light)); }
+.brand-case-demo-heading { color: hsl(var(--catalog-gold-light)); border-bottom: 1px solid hsl(var(--catalog-gold) / .3); padding-bottom: 1.25rem; }
+.brand-case-video { background: hsl(var(--catalog-ink)); border: 1px solid hsl(var(--catalog-gold) / .5); box-shadow: 0 8px 28px hsl(var(--catalog-shadow) / .35); }
+.brand-case-video video { background: hsl(var(--catalog-ink)); }
+.brand-back-button { border-color: hsl(var(--catalog-gold) / .5); color: hsl(var(--catalog-gold-light)); background: transparent; }
+.brand-back-button:hover { background: hsl(var(--catalog-teal) / .25); color: hsl(var(--catalog-gold-light)); }
 @media (max-width: 639px) {
   .catalog-masthead-image { object-position: 62% center; }
   .catalog-masthead-shade { background: hsl(var(--catalog-ink) / .55); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .catalog-page *, .catalog-page *::before { animation: none !important; transition: none !important; }
+  .catalog-page *, .catalog-page *::before, .brand-portfolio *, .brand-portfolio *::before { animation: none !important; transition: none !important; }
 }
