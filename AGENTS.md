@@ -11,6 +11,7 @@
 - Catalog and portfolio visual styles are scoped to their page wrappers; shared service cards and home-page branding stay independent. Why: one brand system across the catalog-to-case flow without restyling the home page.
 - Use BrandServiceIcon for numbered service imagery and BrandPortfolioHeader for examples/case headers. Why: new cases inherit consistent brand presentation without per-case layout changes.
 - Use BrandSilkBackground only inside catalog/portfolio wrappers, with noninteractive sticky decorative layers and reduced-motion fallback. Why: continuous edge ornament stays behind content without affecting other pages or controls.
+- Share light-card surface and text tokens across catalog, service detail and portfolio wrappers, with ornament composited above the page background and below content. Why: all catalog-to-case transitions remain visually consistent without changing the global theme.
 - Public pages read only `services` rows with `is_active = true`, ordered by `number`; a retired service is hidden with `is_active = false`, never deleted. Why: old rows are kept as source material.
 - Price format, service numbering, shown blocks, the turnkey offer and the price note live in `src/lib/catalog.ts` with tests. Why: the owner's display rules must not regress.
 - Service → examples → cases: `/service/:id/examples` lists published `cases` by `service_id`. Why: a service can have several cases without code changes.
