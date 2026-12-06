@@ -4,6 +4,8 @@
 - Case media lives in the `service-images` bucket under `cases/<slug>/`. Why: one place for admin-managed media.
 - Display rules for a case (empty blocks hidden, project link only for a real URL) live in `src/lib/cases.ts` with tests. Why: the owner's rules must not regress.
 - Render the enlarged case gallery through a document-body portal. Why: page decoration stacking contexts must not put gallery controls behind the site header.
+- Portfolio navigation uses published cases belonging to active services in service-number/sort-order sequence, cycling to the first; reset scroll and media on navigation. Why: visitors can browse projects consecutively without stale playback or returning to the catalog.
+- Hydrate the admin view from the real auth session and subscribe to session changes, never a browser-storage flag. Why: existing signed-in sessions must open the panel without bypassing authentication.
 - Legacy `src/pages/CasePage.tsx` + `src/lib/serviceImages.ts` (invented demo cases) are retired: `/case/:id` redirects to `/catalog`; keep the files, never import them. Why: the owner asked not to delete source materials.
 - Schema changes go through `lov_database--migration` (drizzle/migrations). Why: it is the applied migration history.
 

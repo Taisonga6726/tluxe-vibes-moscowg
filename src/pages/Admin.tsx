@@ -20,8 +20,14 @@ const Admin = () => {
   const qc = useQueryClient();
 
   useEffect(() => {
-    const s = sessionStorage.getItem('tg-admin');
-    if (s === 'true') setAuthed(true);
+    let active = true;
+    void supabase.auth.getSession().then(({ data }) => {
+      if (active) setAuthed(Boolean(data.session));
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (active) setAuthed(Boolean(session));
+    });
+    return () => { active = false; subscription.unsubscribe(); };
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -35,13 +41,11 @@ const Admin = () => {
       toast.error('Неверный пароль');
       return;
     }
-    sessionStorage.setItem('tg-admin', 'true');
     setAuthed(true);
   };
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    sessionStorage.removeItem('tg-admin');
     setAuthed(false);
   };
 

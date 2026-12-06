@@ -14,7 +14,7 @@ export default function BrandPortfolioHeader({ title, label, icon, children }: {
           {icon}
           <div className="min-w-0">
             <p className="catalog-brand-label mb-3 font-body text-xs leading-relaxed sm:text-sm">{label}</p>
-            <h1 className="catalog-heading break-words font-display text-3xl leading-tight md:text-5xl">{title}</h1>
+            <h1 className={`catalog-heading ${title === 'Примеры работ' ? 'portfolio-examples-heading' : 'portfolio-project-heading'} break-words font-display text-3xl leading-tight md:text-5xl`}>{title}</h1>
           </div>
         </div>
         {children && <div className="mt-6">{children}</div>}

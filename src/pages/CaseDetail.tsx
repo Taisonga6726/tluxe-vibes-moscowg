@@ -1,23 +1,42 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, Images, PlayCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Images, PlayCircle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import BrandPortfolioHeader from '@/components/BrandPortfolioHeader';
 import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
 import CaseGallery from '@/components/case/CaseGallery';
 import CaseVideo from '@/components/case/CaseVideo';
-import { projectLink, visibleScreenshots, visibleSections } from '@/lib/cases';
+import { nextPortfolioProject, projectLink, visibleScreenshots, visibleSections } from '@/lib/cases';
 
 const CaseDetail = () => {
   const { slug } = useParams();
+
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [slug]);
+
+  const { data: portfolio = [] } = useQuery({
+    queryKey: ['portfolio-navigation'],
+    queryFn: async () => {
+      const { data: services, error: servicesError } = await supabase.from('services').select('id, number').eq('is_active', true);
+      if (servicesError) throw servicesError;
+      if (!services?.length) return [];
+      const { data: projects, error } = await supabase.from('cases').select('slug, title, service_id, sort_order, is_published').eq('is_published', true).in('service_id', services.map(service => service.id));
+      if (error) throw error;
+      return (projects ?? []).map(project => ({
+        slug: project.slug, title: project.title, sortOrder: project.sort_order,
+        isPublished: project.is_published,
+        serviceNumber: services.find(service => service.id === project.service_id)?.number ?? Number.MAX_SAFE_INTEGER,
+      }));
+    },
+  });
 
   const { data: item, isLoading, isError } = useQuery({
     queryKey: ['case', slug],
     queryFn: async () => {
       if (!slug) return null;
-      const { data, error } = await supabase.from('cases').select('*').eq('slug', slug).maybeSingle();
+      const { data, error } = await supabase.from('cases').select('*').eq('slug', slug).eq('is_published', true).maybeSingle();
       if (error) throw error;
       return data;
     },
@@ -46,6 +65,7 @@ const CaseDetail = () => {
   const sections = visibleSections(item.sections);
   const screenshots = visibleScreenshots(item.screenshots);
   const link = projectLink(item.project_url);
+  const next = nextPortfolioProject(portfolio, item.slug);
   const hasDemo = screenshots.length > 0 || !!item.video_url || !!link;
 
   return (
@@ -55,7 +75,7 @@ const CaseDetail = () => {
           {(item.project_type || item.status_label) && (
             <div className="flex flex-wrap gap-3 mb-6">
               {item.project_type && (
-                <span className="px-4 py-2 rounded border border-primary/40 text-primary font-body text-xs uppercase tracking-wider">
+                <span className="brand-accent-label px-4 py-2 rounded border border-primary/40 font-body text-xs uppercase tracking-wider">
                   {item.project_type}
                 </span>
               )}
@@ -111,7 +131,7 @@ const CaseDetail = () => {
                 <h3 className="font-body text-sm uppercase tracking-[0.2em] brand-accent-label flex items-center gap-2 mb-5">
                   <Images className="w-4 h-4" /> Скриншоты
                 </h3>
-                <CaseGallery screenshots={screenshots} />
+                <CaseGallery key={item.slug} screenshots={screenshots} />
               </div>
             )}
 
@@ -120,7 +140,7 @@ const CaseDetail = () => {
                 <h3 className="font-body text-sm uppercase tracking-[0.2em] brand-accent-label flex items-center gap-2 mb-5">
                   <PlayCircle className="w-4 h-4" /> Видеодемонстрация
                 </h3>
-                <CaseVideo src={item.video_url} poster={item.video_poster_url} title={item.title} />
+                <CaseVideo key={item.video_url} src={item.video_url} poster={item.video_poster_url} title={item.title} />
               </div>
             )}
 
@@ -135,6 +155,9 @@ const CaseDetail = () => {
               <Button asChild variant="outline" className="brand-back-button h-auto whitespace-normal px-6 py-3 font-body">
                 <Link to="/catalog"><ArrowLeft className="w-4 h-4" /> Назад в каталог услуг</Link>
               </Button>
+              {next && <Button asChild variant="outline" className="brand-next-button h-auto whitespace-normal px-6 py-3 font-body">
+                <Link to={`/cases/${next.slug}`} title={next.title}>Следующий проект <ArrowRight className="w-4 h-4" /></Link>
+              </Button>}
             </div>
           </section>
         )}
