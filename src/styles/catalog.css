@@ -70,36 +70,28 @@
 .catalog-masthead, .catalog-services, .brand-portfolio-header, .brand-portfolio-content { position: relative; z-index: 1; }
 .brand-silk-background { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .brand-silk-viewport { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-.brand-silk-edge { position: absolute; top: -5%; height: 110%; width: clamp(140px, 26vw, 420px); mask-image: linear-gradient(90deg, transparent, black 42%); }
-.brand-silk-right { right: -10vw; }
-.brand-silk-left { left: -10vw; transform: scaleX(-1); }
-.brand-silk-wave { height: 100%; width: 100%; animation: silk-wave 20s ease-in-out infinite; transform-origin: right center; will-change: transform; }
-.brand-silk-left .brand-silk-wave { animation-duration: 26s; animation-delay: -9s; }
+.brand-silk-edge { position: absolute; top: -5%; height: 110%; width: clamp(70px, 7.5vw, 90px); mask-image: linear-gradient(90deg, transparent, black 65%); }
+.brand-silk-right { right: 0; }
+.brand-silk-left { left: 0; transform: scaleX(-1); }
+.brand-silk-wave { height: 100%; width: 100%; }
 .brand-silk-ribbon { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: right center; }
-.brand-silk-glint { mix-blend-mode: screen; opacity: .45; mask-image: linear-gradient(180deg, transparent 35%, black 49%, transparent 63%); mask-size: 100% 300%; animation: silk-glint 14s linear infinite; }
+.brand-silk-glint { mix-blend-mode: screen; opacity: .45; mask-image: linear-gradient(180deg, transparent 35%, black 49%, transparent 63%); mask-size: 100% 300%; mask-repeat: no-repeat; animation: silk-glint 14s linear infinite; }
 .brand-silk-left .brand-silk-glint { animation-delay: -7s; }
-@keyframes silk-wave {
-  0%, 100% { transform: translate3d(0, -1%, 0) scale(1.02) rotate(-1deg); }
-  50% { transform: translate3d(-8px, 1%, 0) scale(1.05) rotate(1deg); }
-}
 @keyframes silk-glint {
-  0% { mask-position: 0 150%; opacity: .2; }
-  50% { opacity: .5; }
-  100% { mask-position: 0 -50%; opacity: .2; }
+  0% { mask-position: 0 100%; opacity: 0; }
+  15%, 85% { opacity: .45; }
+  100% { mask-position: 0 0%; opacity: 0; }
 }
 @media (min-width: 768px) {
   .catalog-masthead > .container, .catalog-services > .container { max-width: min(1280px, calc(100% - 80px)); }
   .brand-portfolio-header > .container, .brand-portfolio-content > .container { max-width: min(1024px, calc(100% - 64px)); }
 }
 @media (max-width: 639px) {
-  .brand-silk-edge { width: 110px; opacity: .65; }
-  .brand-silk-right { right: -74px; }
-  .brand-silk-left { left: -74px; }
+  .brand-silk-edge { width: 26px; opacity: .65; }
   .catalog-masthead-image { object-position: 62% center; }
   .catalog-masthead-shade { background: hsl(var(--catalog-ink) / .55); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brand-silk-wave { will-change: auto; }
   .brand-silk-glint { display: none; }
   .catalog-page *, .catalog-page *::before, .brand-portfolio *, .brand-portfolio *::before { animation: none !important; transition: none !important; }
 }
