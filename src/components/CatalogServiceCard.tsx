@@ -18,8 +18,8 @@ export default function CatalogServiceCard({ service }: { service: Tables<'servi
         <span className="catalog-price whitespace-nowrap font-display text-xl">{formatFromPrice(service.price)}</span>
       </div>
       <BrandServiceIcon number={service.number} className="mt-5" />
-      <Link to={`/service/${service.id}`} className="mt-5 block focus-visible:outline-primary">
-        <h2 className="font-display text-2xl leading-snug text-foreground transition-colors group-hover:text-primary">{service.name}</h2>
+      <Link to={`/service/${service.id}`} className="catalog-title-link mt-5 block">
+        <h2 className="font-display text-2xl leading-snug transition-colors">{service.name}</h2>
       </Link>
       <p className="catalog-description mt-4 font-body text-sm leading-7">{service.description}</p>
       {blocks.length > 0 && <dl className="mt-5 space-y-4 border-t border-primary/20 pt-5">
