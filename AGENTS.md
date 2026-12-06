@@ -10,6 +10,7 @@
 - Schema changes go through `lov_database--migration` (drizzle/migrations). Why: it is the applied migration history.
 
 ## Services catalog
+- All live-page actions use the shared Button variants and global button tokens; page wrappers must not override button colours. Why: primary, secondary and icon actions remain visually consistent across dark and light surfaces.
 - Catalog and portfolio visual styles are scoped to their page wrappers; shared service cards and home-page branding stay independent. Why: one brand system across the catalog-to-case flow without restyling the home page.
 - Use BrandServiceIcon for numbered service imagery and BrandPortfolioHeader for examples/case headers. Why: new cases inherit consistent brand presentation without per-case layout changes.
 - Use BrandSilkBackground only inside catalog/portfolio wrappers, with noninteractive sticky decorative layers and reduced-motion fallback. Why: continuous edge ornament stays behind content without affecting other pages or controls.

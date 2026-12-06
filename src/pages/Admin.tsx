@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { LogOut, Plus, Pencil, Trash2, Package, ClipboardList, ImageIcon, Upload } from 'lucide-react';
 import { formatFromPrice, formatServiceNumber } from '@/lib/catalog';
+import { Button } from '@/components/ui/button';
 import type { Tables } from '@/integrations/supabase/types';
 
 type Service = Tables<'services'>;
@@ -126,9 +127,9 @@ const Admin = () => {
             onChange={e => setPassword(e.target.value)}
             className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm mb-4 focus:outline-none focus:ring-1 focus:ring-primary"
           />
-          <button type="submit" className="w-full py-3 bg-primary text-primary-foreground rounded font-body font-semibold tracking-widest uppercase text-sm">
+          <Button type="submit" className="w-full">
             Войти
-          </button>
+          </Button>
         </form>
       </div>
     );
@@ -139,18 +140,18 @@ const Admin = () => {
       <div className="container mx-auto">
         <div className="flex items-center justify-between mb-8">
           <h1 className="font-display text-3xl text-3d-gold">Админ-панель</h1>
-          <button onClick={handleLogout} className="flex items-center gap-2 text-muted-foreground hover:text-primary font-body text-sm">
+          <Button onClick={handleLogout} variant="outline">
             <LogOut className="w-4 h-4" /> Выйти
-          </button>
+          </Button>
         </div>
 
-        <div className="flex gap-4 mb-8">
-          <button onClick={() => setTab('orders')} className={`flex items-center gap-2 px-5 py-2.5 rounded font-body text-sm ${tab === 'orders' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'}`}>
+        <div className="flex flex-wrap gap-3 mb-8">
+          <Button onClick={() => setTab('orders')} variant={tab === 'orders' ? 'default' : 'outline'} aria-pressed={tab === 'orders'}>
             <ClipboardList className="w-4 h-4" /> Заявки
-          </button>
-          <button onClick={() => setTab('services')} className={`flex items-center gap-2 px-5 py-2.5 rounded font-body text-sm ${tab === 'services' ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground'}`}>
+          </Button>
+          <Button onClick={() => setTab('services')} variant={tab === 'services' ? 'default' : 'outline'} aria-pressed={tab === 'services'}>
             <Package className="w-4 h-4" /> Услуги
-          </button>
+          </Button>
         </div>
 
         {tab === 'orders' && (
@@ -191,12 +192,12 @@ const Admin = () => {
 
         {tab === 'services' && (
           <div>
-            <button
+            <Button
               onClick={() => setEditingService({ number: (services?.length || 0) + 1, name: '', description: '', price: 0 })}
-              className="mb-6 flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground rounded font-body text-sm"
+              className="mb-6"
             >
               <Plus className="w-4 h-4" /> Добавить услугу
-            </button>
+            </Button>
 
             {editingService && (
               <ServiceForm
@@ -226,8 +227,8 @@ const Admin = () => {
                       <p className="text-xs text-muted-foreground font-body">{formatServiceNumber(s.number)} · {formatFromPrice(s.price)}</p>
                     </div>
                     <div className="flex gap-2 flex-shrink-0">
-                      <button onClick={() => setEditingService(s)} className="p-2 text-muted-foreground hover:text-primary"><Pencil className="w-4 h-4" /></button>
-                      <button onClick={() => { if (confirm('Удалить?')) deleteService.mutate(s.id); }} className="p-2 text-muted-foreground hover:text-destructive"><Trash2 className="w-4 h-4" /></button>
+                      <Button onClick={() => setEditingService(s)} variant="outline" size="icon" aria-label="Редактировать услугу" title="Редактировать услугу"><Pencil className="w-4 h-4" /></Button>
+                      <Button onClick={() => { if (confirm('Удалить?')) deleteService.mutate(s.id); }} variant="destructive" size="icon" aria-label="Удалить услугу" title="Удалить услугу"><Trash2 className="w-4 h-4" /></Button>
                     </div>
                   </div>
                 );
@@ -280,15 +281,15 @@ const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>;
       {form.image_url && (
         <div className="relative w-full h-40 rounded overflow-hidden">
           <img src={form.image_url} alt="Превью" className="w-full h-full object-cover" />
-          <button type="button" aria-label="Убрать фото" onClick={() => setForm((f: any) => ({ ...f, image_url: null }))} className="absolute top-2 right-2 w-6 h-6 bg-destructive/90 text-destructive-foreground rounded-full flex items-center justify-center text-xs">×</button>
+          <Button type="button" aria-label="Убрать фото" onClick={() => setForm((f: any) => ({ ...f, image_url: null }))} variant="destructive" size="icon" className="absolute top-2 right-2">×</Button>
         </div>
       )}
 
-      <div className="flex gap-3">
-        <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className="flex items-center gap-2 px-4 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm hover:bg-secondary/80 transition-colors disabled:opacity-50">
+      <div className="flex flex-wrap gap-3">
+        <Button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} variant="outline">
           <Upload className="w-4 h-4" />
           {uploading ? 'Загрузка...' : 'Загрузить фото услуги'}
-        </button>
+        </Button>
         <input ref={fileRef} type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
       </div>
 
@@ -315,9 +316,9 @@ const ServiceForm = ({ service, onSave, onCancel }: { service: Partial<Service>;
       ))}
       <p className="text-xs text-muted-foreground font-body">Пустые блоки на сайте не показываются.</p>
 
-      <div className="flex gap-3">
-        <button onClick={() => onSave(form)} disabled={!form.name?.trim()} className="px-6 py-2.5 bg-primary text-primary-foreground rounded font-body text-sm disabled:opacity-50">Сохранить</button>
-        <button onClick={onCancel} className="px-6 py-2.5 bg-secondary text-secondary-foreground rounded font-body text-sm">Отмена</button>
+      <div className="flex flex-wrap gap-3">
+        <Button onClick={() => onSave(form)} disabled={!form.name?.trim()} >Сохранить</Button>
+        <Button onClick={onCancel} variant="outline">Отмена</Button>
       </div>
     </div>
   );

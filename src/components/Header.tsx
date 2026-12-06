@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { useCart } from '@/contexts/CartContext';
+import { Button } from '@/components/ui/button';
 import TGLogo from './TGLogo';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -49,9 +50,9 @@ const Header = () => {
           </Link>
         </nav>
 
-        <button className="md:hidden text-primary" onClick={() => setMenuOpen(!menuOpen)}>
+        <Button variant="outline" size="icon" className="md:hidden" aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        </Button>
       </div>
 
       <AnimatePresence>

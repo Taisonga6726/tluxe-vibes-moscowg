@@ -6,6 +6,7 @@ import DiamondIcon from '@/components/DiamondIcon';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
 import { formatFromPrice } from '@/lib/catalog';
 
 const Cart = () => {
@@ -53,9 +54,7 @@ const Cart = () => {
           <CheckCircle className="w-20 h-20 text-primary mx-auto mb-6" />
           <h2 className="font-display text-3xl text-3d-gold mb-4">Заявка отправлена!</h2>
           <p className="text-muted-foreground font-body mb-8">Мы свяжемся с вами в течение часа</p>
-          <Link to="/catalog" className="inline-flex px-8 py-3 bg-primary text-primary-foreground rounded font-body tracking-widest uppercase text-sm">
-            Вернуться в каталог
-          </Link>
+          <Button asChild><Link to="/catalog">Вернуться в каталог</Link></Button>
         </motion.div>
       </div>
     );
@@ -72,9 +71,7 @@ const Cart = () => {
         {items.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-muted-foreground font-body text-lg mb-6">Корзина пуста</p>
-            <Link to="/catalog" className="inline-flex px-8 py-3 bg-primary text-primary-foreground rounded font-body tracking-widest uppercase text-sm">
-              Перейти в каталог
-            </Link>
+            <Button asChild><Link to="/catalog">Перейти в каталог</Link></Button>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -95,9 +92,9 @@ const Cart = () => {
                       <p className="text-sm text-muted-foreground font-body mt-1 line-clamp-1">{item.service.description}</p>
                       <p className="text-xl font-display text-3d-gold mt-2">{formatFromPrice(item.service.price)}</p>
                     </div>
-                    <button onClick={() => removeItem(item.service.id)} className="text-muted-foreground hover:text-destructive transition-colors p-2">
+                    <Button variant="destructive" size="icon" aria-label="Удалить из корзины" title="Удалить из корзины" onClick={() => removeItem(item.service.id)}>
                       <Trash2 className="w-5 h-5" />
-                    </button>
+                    </Button>
                   </motion.div>
                 ))}
               </AnimatePresence>
@@ -160,14 +157,14 @@ const Cart = () => {
                     className="w-full px-4 py-3 bg-input border border-border rounded text-foreground font-body text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none h-24"
                     maxLength={500}
                   />
-                  <button
+                  <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-primary text-primary-foreground rounded font-body font-semibold tracking-widest uppercase text-sm glow-gold hover:glow-gold-strong transition-all duration-300 disabled:opacity-50"
+                    className="w-full"
                   >
                     <Send className="w-4 h-4" />
                     {submitting ? 'Отправка...' : 'Оставить заявку'}
-                  </button>
+                  </Button>
                 </form>
               </div>
             </div>

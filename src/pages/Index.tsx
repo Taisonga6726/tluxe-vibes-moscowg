@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import TGLogo from '@/components/TGLogo';
 import Sparkles from '@/components/Sparkles';
 import DiamondIcon from '@/components/DiamondIcon';
+import { Button } from '@/components/ui/button';
 import ServiceCard from '@/components/ServiceCard';
 
 const Index = () => {
@@ -65,13 +66,7 @@ const Index = () => {
             transition={{ delay: 0.9, duration: 0.6 }}
             className="mt-10"
           >
-            <Link
-              to="/catalog"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-body font-semibold tracking-widest uppercase text-sm rounded glow-gold-strong hover:scale-105 transition-transform duration-300"
-            >
-              Каталог услуг
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <Button asChild size="lg"><Link to="/catalog">Каталог услуг <ArrowRight className="w-4 h-4" /></Link></Button>
           </motion.div>
         </div>
       </section>
@@ -146,12 +141,7 @@ const Index = () => {
           <p className="text-muted-foreground font-body mb-10 text-lg">
             Выберите услуги и оставьте заявку — мы свяжемся в течение часа
           </p>
-          <Link
-            to="/catalog"
-            className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-primary-foreground font-body font-semibold tracking-widest uppercase text-sm rounded glow-gold-strong hover:scale-105 transition-transform duration-300"
-          >
-            Выбрать услуги <ArrowRight className="w-4 h-4" />
-          </Link>
+          <Button asChild size="lg"><Link to="/catalog">Выбрать услуги <ArrowRight className="w-4 h-4" /></Link></Button>
         </motion.div>
       </section>
     </div>

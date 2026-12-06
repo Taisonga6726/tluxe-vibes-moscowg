@@ -79,7 +79,7 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
             type="button"
             aria-label="Закрыть"
             onClick={() => setOpen(null)}
-            className="absolute top-4 right-4 w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:border-primary transition-colors"
+            variant="outline" size="icon" title="Закрыть" className="absolute top-4 right-4"
           >
             <X className="w-5 h-5" />
           </Button>
@@ -90,7 +90,7 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
                 type="button"
                 aria-label="Предыдущий скриншот"
                 onClick={(e) => { e.stopPropagation(); step(-1); }}
-                className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:border-primary transition-colors"
+                variant="outline" size="icon" title="Предыдущий скриншот" className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2"
               >
                 <ChevronLeft className="w-5 h-5" />
               </Button>
@@ -98,7 +98,7 @@ const CaseGallery = ({ screenshots }: { screenshots: CaseScreenshot[] }) => {
                 type="button"
                 aria-label="Следующий скриншот"
                 onClick={(e) => { e.stopPropagation(); step(1); }}
-                className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-foreground hover:border-primary transition-colors"
+                variant="outline" size="icon" title="Следующий скриншот" className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2"
               >
                 <ChevronRight className="w-5 h-5" />
               </Button>

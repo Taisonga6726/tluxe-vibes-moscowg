@@ -88,11 +88,8 @@ const ServiceDetail = () => {
             </Button>
             <Button
               onClick={() => !isInCart && addItem(service)}
-              className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded font-body font-semibold tracking-widest uppercase text-sm transition-all duration-300 ${
-                isInCart
-                  ? 'bg-primary/20 text-primary cursor-default'
-                  : 'bg-primary text-primary-foreground hover:glow-gold-strong hover:scale-105'
-              }`}
+              variant={isInCart ? "outline" : "default"}
+              aria-pressed={isInCart}
             >
               {isInCart ? <Check className="w-5 h-5" /> : <ShoppingBag className="w-5 h-5" />}
               {isInCart ? 'Уже в корзине' : 'В корзину'}

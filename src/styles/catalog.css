@@ -69,14 +69,8 @@
   background: linear-gradient(145deg, hsl(var(--catalog-teal) / .65), hsl(var(--catalog-ink)));
   box-shadow: inset 0 0 0 3px hsl(var(--catalog-ink)), inset 0 0 0 4px hsl(var(--catalog-gold) / .2), 2px 2px 10px hsl(var(--catalog-turquoise) / .12);
 }
-.catalog-button-frame { overflow: hidden; background: hsl(var(--catalog-gold)); }
-.catalog-button-frame::before {
-  content: ''; position: absolute; inset: -200%;
-  background: conic-gradient(hsl(var(--catalog-gold)), hsl(var(--catalog-turquoise)), hsl(var(--catalog-gold-light)), hsl(var(--catalog-fuchsia)), hsl(var(--catalog-gold)));
-  animation: rainbow-spin 8s linear infinite;
-}
-.catalog-work-button { color: hsl(var(--catalog-button-ink)); background: var(--catalog-metal); border-radius: 5px; }
-.catalog-work-button:hover { background: var(--catalog-metal); filter: brightness(1.08); }
+.catalog-button-frame { background: transparent; }
+.catalog-button-frame::before { display: none; }
 .catalog-turnkey { position: relative; isolation: isolate; border: 0; background: transparent; --foreground: var(--catalog-card-body); }
 .catalog-turnkey::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--catalog-card-silk); mask-image: linear-gradient(90deg, transparent, black 3%, black 97%, transparent), linear-gradient(180deg, transparent, black 12%, black 88%, transparent); mask-composite: intersect; }
 .catalog-turnkey .catalog-description { color: hsl(var(--catalog-card-body)); }
@@ -122,15 +116,9 @@
 .brand-case-description > h2 { border-color: hsl(var(--catalog-card-accent) / .55); }
 .brand-case-card:hover h2 { text-shadow: 0 0 10px hsl(var(--catalog-card-title-glow) / .4); }
 .brand-light-card .catalog-price, .brand-light-card .catalog-number { color: hsl(var(--catalog-card-gold)); font-weight: 700; }
-.brand-light-card .brand-back-button { color: hsl(var(--catalog-card-text)); border-color: hsl(var(--catalog-card-text) / .4); background: transparent; }
-.brand-light-card .brand-back-button:hover { color: hsl(var(--catalog-card-text-active)); background: hsl(var(--catalog-card-title-glow) / .12); }
 .brand-case-demo-heading { border-bottom: 1px solid hsl(var(--portfolio-title-glow) / .3); padding-bottom: 1.25rem; }
 .brand-case-video { background: hsl(var(--catalog-ink)); border: 1px solid hsl(var(--catalog-gold) / .5); box-shadow: 0 8px 28px hsl(var(--catalog-shadow) / .35); }
 .brand-case-video video { background: hsl(var(--catalog-ink)); }
-.brand-back-button { border-color: hsl(var(--catalog-gold) / .5); color: hsl(var(--catalog-gold-light)); background: transparent; }
-.brand-back-button:hover { background: hsl(var(--catalog-teal) / .25); color: hsl(var(--catalog-gold-light)); }
-.brand-next-button { color: hsl(var(--portfolio-title-light)); border-color: hsl(var(--portfolio-title-glow) / .55); background: hsl(var(--catalog-ink)); }
-.brand-next-button:hover { color: hsl(var(--portfolio-title-edge)); background: hsl(var(--catalog-teal) / .3); box-shadow: 0 0 14px hsl(var(--portfolio-title-glow) / .18); }
 .catalog-masthead, .catalog-services, .brand-portfolio-header, .brand-portfolio-content { position: relative; z-index: 2; }
 .brand-silk-background { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .brand-silk-viewport { position: sticky; top: 0; height: 100vh; overflow: hidden; }

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Images } from 'lucide-react';
-import { RainbowButton } from '@/components/ui/rainbow-borders-button';
+import { Button } from '@/components/ui/button';
 import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catalog';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -57,11 +57,9 @@ const ServiceCard = ({ service }: { service: Service }) => {
         )}
 
         <div className="mt-auto pt-4 border-t border-border/50">
-          <Link to={`/service/${service.id}/examples`}>
-            <RainbowButton variant="filled">
+          <Button asChild className="w-full"><Link to={`/service/${service.id}/examples`}>
               <Images className="w-4 h-4" /> Примеры работ
-            </RainbowButton>
-          </Link>
+            </Link></Button>
         </div>
       </div>
     </motion.article>
