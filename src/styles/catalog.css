@@ -23,12 +23,24 @@
 .catalog-subtitle, .catalog-description { color: hsl(var(--catalog-copy)); }
 .catalog-services { background: linear-gradient(180deg, hsl(var(--catalog-teal) / .15), transparent 650px); }
 .catalog-service {
-  background: linear-gradient(135deg, hsl(var(--catalog-surface)), hsl(var(--catalog-ink)));
-  border: 1px solid hsl(var(--catalog-gold) / .42);
-  box-shadow: inset 0 1px 0 hsl(var(--catalog-gold-light) / .14), 0 8px 22px hsl(var(--catalog-shadow) / .22);
+  --catalog-card-pearl: 42 36% 93%;
+  --catalog-card-highlight: 45 45% 98%;
+  --catalog-card-fold: 42 16% 78%;
+  --catalog-card-text: 178 68% 16%;
+  --catalog-card-copy: 177 24% 28%;
+  --catalog-card-gold: 40 67% 29%;
+  --catalog-card-edge: var(--catalog-turquoise);
+  --foreground: var(--catalog-card-text);
+  background: linear-gradient(128deg, hsl(var(--catalog-card-highlight)) 0%, hsl(var(--catalog-card-pearl)) 23%, hsl(var(--catalog-card-fold)) 42%, hsl(var(--catalog-card-highlight)) 59%, hsl(var(--catalog-card-pearl)) 77%, hsl(var(--catalog-card-fold)) 100%);
+  border: 1px solid hsl(var(--catalog-card-edge));
+  box-shadow: inset 0 2px 3px hsl(var(--catalog-card-highlight) / .95), inset 2px 0 4px hsl(var(--catalog-card-highlight) / .65), inset 0 -3px 7px hsl(var(--catalog-shadow) / .13), 0 12px 24px hsl(var(--catalog-shadow) / .3), 0 2px 4px hsl(var(--catalog-shadow) / .2);
   transition: border-color .3s, box-shadow .3s;
 }
-.catalog-service:hover { border-color: hsl(var(--catalog-gold) / .85); box-shadow: inset 0 1px 0 hsl(var(--catalog-gold-light) / .22), 0 8px 28px hsl(var(--catalog-turquoise) / .1); }
+.catalog-service:nth-child(even) { --catalog-card-edge: var(--catalog-fuchsia); }
+.catalog-service:hover { box-shadow: inset 0 2px 4px hsl(var(--catalog-card-highlight)), inset 0 -3px 7px hsl(var(--catalog-shadow) / .13), 0 14px 28px hsl(var(--catalog-shadow) / .35), 0 0 12px hsl(var(--catalog-card-edge) / .18); }
+.catalog-service h2, .catalog-service:hover h2 { color: hsl(var(--catalog-card-text)); }
+.catalog-service .catalog-description { color: hsl(var(--catalog-card-copy)); }
+.catalog-service .catalog-number, .catalog-service .catalog-price, .catalog-service dt { color: hsl(var(--catalog-card-gold)); }
 .catalog-number { color: hsl(var(--catalog-gold) / .8); }
 .catalog-price { color: hsl(var(--catalog-gold-light)); }
 .catalog-service-icon {
