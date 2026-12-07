@@ -20,9 +20,6 @@ const Header = () => {
             <span className="brand-header-title font-display text-sm font-semibold italic tracking-wide text-gold-gradient-3d">
               Искусство технологий
             </span>
-            <span className="hidden sm:block font-body text-[0.7rem] font-light tracking-wider text-muted-foreground">
-              Специалист по нейросетям Таня Гайдук
-            </span>
           </span>
         </Link>
 

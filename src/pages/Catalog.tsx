@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import CatalogServiceCard from '@/components/CatalogServiceCard';
 import GoldSparks from '@/components/GoldSparks';
+import ContactIcons from '@/components/ContactIcons';
 import BrandSilkBackground from '@/components/BrandSilkBackground';
 import turnkeyGem from '@/assets/brand-icons/turnkey-gem.png.asset.json';
 import '@/styles/catalog.css';
@@ -69,6 +70,7 @@ const Catalog = () => {
             </section>
 
             <p className="catalog-note mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed font-body">{PRICE_NOTE}</p>
+            <ContactIcons className="catalog-subtitle mt-8" />
           </>
         )}
       </div>

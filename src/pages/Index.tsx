@@ -8,12 +8,14 @@ import Sparkles from '@/components/Sparkles';
 import DiamondIcon from '@/components/DiamondIcon';
 import { Button } from '@/components/ui/button';
 import GoldSparks from '@/components/GoldSparks';
+import BrandRoundIcon from '@/components/BrandRoundIcon';
+import ContactIcons from '@/components/ContactIcons';
 import HeroLivingRibbons from '@/components/HeroLivingRibbons';
 import HeroBannerText from '@/components/HeroBannerText';
 import HeroLogoRibbons from '@/components/HeroLogoRibbons';
 import { formatFromPrice, formatServiceNumber } from '@/lib/catalog';
 import {
-  HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SERVICES_LEAD, HOME_SERVICES_ACTION, HOME_SKILLS, HOME_TOOLS,
+  type HomeIcon, HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SERVICES_LEAD, HOME_SERVICES_ACTION, HOME_SKILLS, HOME_TOOLS,
 } from '@/lib/home';
 import heroBanner from '@/assets/home/tanya-gaiduk-hero-clean.jpg.asset.json';
 
@@ -28,12 +30,15 @@ const SectionTitle = ({ children }: { children: string }) => (
   <h2 className="text-center font-display text-3xl md:text-4xl text-3d-gold text-balance">{children}</h2>
 );
 
-const TextCard = ({ title, text, index, badge }: { title: string; text: string; index: number; badge?: string }) => (
+const TextCard = ({ title, text, index, badge, icon }: { title: string; text: string; index: number; badge?: string; icon: HomeIcon }) => (
   <motion.div className="home-card p-7 rounded-lg" {...fadeUp(index)}>
     <GoldSparks />
-    {badge && <span className="mb-3 block font-display text-3xl leading-none text-primary/60">{badge}</span>}
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <BrandRoundIcon name={icon} />
+      {badge && <span className="font-display text-3xl leading-none text-primary/70">{badge}</span>}
+    </div>
     <h3 className="home-card-title font-display text-xl mb-3">{title}</h3>
-    <p className="text-sm text-foreground/85 font-body leading-relaxed">{text}</p>
+    <p className="home-card-text text-sm font-body leading-relaxed">{text}</p>
   </motion.div>
 );
 
@@ -87,6 +92,9 @@ const Index = () => {
                   {Array.from({ length: 7 }, (_, k) => <span key={k} className="home-spark" />)}
                 </span>
                 <span className="home-banner-underline" aria-hidden="true" />
+                <span className="home-banner-tint" aria-hidden="true" />
+                <span className="home-banner-sunset" aria-hidden="true" />
+                <span className="home-banner-sunset" data-side="right" aria-hidden="true" />
               </div>
               <HeroBannerText />
             </div>
@@ -116,7 +124,7 @@ const Index = () => {
           <SectionTitle>{HOME_ABOUT.title}</SectionTitle>
           <p className="mt-4 text-center font-body text-sm uppercase tracking-[0.2em] text-primary/80">{HOME_ABOUT.subtitle}</p>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {HOME_ABOUT.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} index={i} />)}
+            {HOME_ABOUT.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} icon={c.icon} index={i} />)}
           </div>
           <Note>{HOME_ABOUT.note}</Note>
           <p className="mt-6 text-center font-display text-xl italic text-3d-gold">{HOME_ABOUT.motto}</p>
@@ -135,7 +143,7 @@ const Index = () => {
                 <Link to={`/service/${s.id}`} className="relative z-[3] block h-full p-7">
                   <span className="mb-3 block font-display text-3xl leading-none text-primary/60">{formatServiceNumber(s.number)}</span>
                   <h3 className="home-card-title font-display text-xl mb-3">{s.name}</h3>
-                  <p className="text-sm text-foreground/85 font-body leading-relaxed">{s.description}</p>
+                  <p className="home-card-text text-sm font-body leading-relaxed">{s.description}</p>
                 </Link>
               </motion.div>
             ))}
@@ -148,7 +156,7 @@ const Index = () => {
         <div className="container mx-auto">
           <SectionTitle>{HOME_SKILLS.title}</SectionTitle>
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {HOME_SKILLS.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} index={i} />)}
+            {HOME_SKILLS.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} icon={c.icon} index={i} />)}
           </div>
           <Note>{HOME_SKILLS.note}</Note>
         </div>
@@ -160,7 +168,7 @@ const Index = () => {
           <SectionTitle>{HOME_PROCESS.title}</SectionTitle>
           <ol className="mt-8 grid list-none grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {HOME_PROCESS.steps.map((c, i) => (
-              <li key={c.title} className="[&>*]:h-full"><TextCard title={c.title} text={c.text} index={i} badge={String(i + 1).padStart(2, '0')} /></li>
+              <li key={c.title} className="[&>*]:h-full"><TextCard title={c.title} text={c.text} icon={c.icon} index={i} badge={String(i + 1).padStart(2, '0')} /></li>
             ))}
           </ol>
           <Note>{HOME_PROCESS.note}</Note>
@@ -174,7 +182,7 @@ const Index = () => {
             <SectionTitle>{HOME_SERVICES_TITLE}</SectionTitle>
             <motion.div className="home-card mx-auto mt-8 max-w-3xl rounded-lg p-6 md:p-9" {...fadeUp()}>
               <GoldSparks />
-              <p className="text-center font-body text-foreground/85">{HOME_SERVICES_LEAD}</p>
+              <p className="home-card-text text-center font-body">{HOME_SERVICES_LEAD}</p>
               <ul className="mt-6 list-none divide-y divide-primary/20">
                 {services.map(s => (
                   <li key={s.id}>
@@ -212,20 +220,23 @@ const Index = () => {
           <GoldSparks />
           <h2 className="font-display text-3xl md:text-4xl text-3d-gold">{HOME_CONTACT.title}</h2>
           <p className="mt-4 font-display text-xl italic text-foreground">{HOME_CONTACT.motto}</p>
-          <p className="mx-auto mt-5 max-w-2xl font-body text-base leading-relaxed text-foreground/85">{HOME_CONTACT.text}</p>
+          <p className="home-card-text mx-auto mt-5 max-w-2xl font-body text-base leading-relaxed">{HOME_CONTACT.text}</p>
 
-          <h3 className="mt-10 font-body text-xs uppercase tracking-[0.2em] text-primary/80">{HOME_CONTACT.extraTitle}</h3>
-          <ul className="mt-4 flex list-none flex-wrap justify-center gap-x-5 gap-y-2">
-            {HOME_CONTACT.extra.map(e => <li key={e} className="font-body text-sm text-foreground/85">{e}</li>)}
+          <h3 className="home-card-title mt-10 font-display text-2xl font-bold">{HOME_CONTACT.extraTitle}</h3>
+          <ul className="home-directions relative z-[3] mt-6">
+            {HOME_CONTACT.extra.map(e => {
+              const body = <><BrandRoundIcon name={e.icon} size="lg" /><span className="home-card-text font-body text-sm font-bold leading-snug">{e.label}</span></>;
+              return (
+                <li key={e.label}>
+                  {e.href
+                    ? <a href={e.href} target="_blank" rel="noopener noreferrer" className="home-direction contact-icons-link">{body}</a>
+                    : <span className="home-direction">{body}</span>}
+                </li>
+              );
+            })}
           </ul>
 
-          <div className="relative z-[3] mt-10 flex flex-wrap justify-center gap-4">
-            {HOME_CONTACT.links.map(l => (
-              <Button key={l.label} asChild variant="outline" className="h-11 px-6">
-                <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
-              </Button>
-            ))}
-          </div>
+          <ContactIcons className="relative z-[3] mt-10" />
           <p className="mt-10 font-body text-xs uppercase tracking-[0.2em] text-foreground/60">{HOME_CONTACT.tagline}</p>
         </motion.div>
       </section>

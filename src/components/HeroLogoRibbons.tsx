@@ -1,6 +1,4 @@
 import { useEffect, useRef } from 'react';
-import ribbonLeft from '@/assets/home/hero-ribbon-left.png.asset.json';
-import ribbonRight from '@/assets/home/hero-ribbon-right.png.asset.json';
 
 type Pt = [number, number];
 /** Centre lines of the banner's painted ribbons (1659×948 picture) that the logo ribbons flow into. */
@@ -9,6 +7,14 @@ const RIGHT_ARC: Pt[] = [[1290, -34], [1392, -10], [1505, 43], [1590, 113]];
 const ART_W = 1659;
 const ART_H = 948;
 const SAMPLES = 24;
+/** Ribbon width in picture pixels where it meets the banner. */
+const RIBBON = 84;
+/** Light strands per side: colour token, offset across the ribbon, width and strength. Right side carries no gold body, only a thin glint. */
+type Strand = [token: string, shift: number, width: number, strength: number];
+const STRANDS: Strand[][] = [
+  [['--gold-light', -.34, .34, .5], ['--home-arc-turquoise', 0, .42, .6], ['--home-arc-fuchsia', .34, .38, .62]],
+  [['--home-arc-fuchsia', -.3, .46, .68], ['--home-arc-turquoise', .26, .44, .62], ['--gold-light', 0, .08, .4]],
+];
 
 /** Catmull-Rom spline through the points, sampled evenly per segment. */
 const spline = (pts: Pt[]): Pt[] => {
@@ -24,7 +30,7 @@ const spline = (pts: Pt[]): Pt[] => {
   return out;
 };
 
-/** Satin ribbons cut from the banner's own texture, rising from the logo and flowing into the banner's arcs. */
+/** Soft ribbons of light rising from the logo and melting into the banner's arcs; the canvas is blurred in CSS, so no edge stays sharp. */
 const HeroLogoRibbons = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -34,8 +40,10 @@ const HeroLogoRibbons = () => {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !host || !ctx) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const gold = getComputedStyle(canvas).getPropertyValue('--gold-light').trim();
-    const textures: (HTMLImageElement | null)[] = [null, null];
+    const style = getComputedStyle(canvas);
+    const colors: Record<string, string> = {};
+    STRANDS.flat().forEach(([token]) => { colors[token] = style.getPropertyValue(token).trim(); });
+    const gold = colors['--gold-light'];
     let paths: Pt[][] = [];
     let origin: Pt = [0, 0];
     let glowR = 0, scale = 1, band = 0, ratio = 1, w = 0, h = 0;
@@ -86,9 +94,9 @@ const HeroLogoRibbons = () => {
       ctx.fillStyle = glow;
       ctx.fillRect(origin[0] - glowR, origin[1] - glowR, glowR * 2, glowR * 2);
 
+      ctx.lineCap = 'butt';
+      ctx.globalCompositeOperation = 'lighter';
       paths.forEach((path, side) => {
-        const tex = textures[side];
-        if (!tex) return;
         const n = path.length - 1;
         // Fabric sway: the bend travels from the logo toward the banner and dies out where the ribbons join.
         const pts = path.map((p, i): Pt => {
@@ -99,33 +107,30 @@ const HeroLogoRibbons = () => {
           return [p[0] - dy / len * off, p[1] + dx / len * off];
         });
         const light = ((elapsed * .2 + side * .45) % 1.5) - .25;
-        const slice = tex.width / n;
-        const drift = elapsed * 26;
         for (let i = 0; i < n; i++) {
           const t = i / n;
           const a = pts[i], b = pts[i + 1];
-          const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-          const angle = Math.atan2(b[1] - a[1], b[0] - a[0]);
+          const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+          const nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
           const grow = Math.min(1, t / .6);
-          const height = tex.height * band * (.1 + .9 * grow * grow * (3 - 2 * grow));
-          const alpha = Math.min(1, t / .1) * Math.min(1, (1 - t) / .28);
-          const cos = Math.cos(angle) * ratio, sin = Math.sin(angle) * ratio;
-          ctx.setTransform(cos, sin, -sin, cos, a[0] * ratio, a[1] * ratio);
-          const sx = (((i * slice - drift) % tex.width) + tex.width) % tex.width;
-          const sw = Math.min(slice, tex.width - sx);
-          ctx.globalCompositeOperation = 'source-over';
-          ctx.globalAlpha = alpha;
-          ctx.drawImage(tex, sx, 0, sw, tex.height, -.6, -height / 2, len + 1.2, height);
-          const shine = Math.max(0, 1 - Math.abs(t - light) / .14);
-          if (shine > 0) {
-            ctx.globalCompositeOperation = 'lighter';
-            ctx.globalAlpha = alpha * shine * .7;
-            ctx.drawImage(tex, sx, 0, sw, tex.height, -.6, -height / 2, len + 1.2, height);
-          }
+          const height = RIBBON * band * (.12 + .88 * grow * grow * (3 - 2 * grow));
+          // Faint at the logo, strongest toward the banner, melting away where the painted arcs take over.
+          const rise = Math.min(1, t / .55);
+          const alpha = (.3 + .7 * rise * rise) * Math.min(1, t / .1) * Math.min(1, (1 - t) / .25);
+          const shine = Math.max(0, 1 - Math.abs(t - light) / .16);
+          STRANDS[side].forEach(([token, shift, width, strength], k) => {
+            const weave = Math.sin(t * 9 + elapsed * .9 + k * 2.1) * .12;
+            const ox = nx * height * (shift + weave), oy = ny * height * (shift + weave);
+            ctx.strokeStyle = `hsl(${colors[token]} / ${Math.min(1, alpha * strength * (1 + shine * .8))})`;
+            ctx.lineWidth = height * width;
+            ctx.beginPath();
+            ctx.moveTo(a[0] + ox, a[1] + oy);
+            ctx.lineTo(b[0] + ox + (b[0] - a[0]) / len * .6, b[1] + oy + (b[1] - a[1]) / len * .6);
+            ctx.stroke();
+          });
         }
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'source-over';
       });
+      ctx.globalCompositeOperation = 'source-over';
     };
 
     const draw = (now: number) => {
@@ -155,11 +160,7 @@ const HeroLogoRibbons = () => {
     reduced.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     sync();
-    [ribbonLeft.url, ribbonRight.url].forEach((url, side) => {
-      const img = new Image();
-      img.onload = () => { if (disposed) return; textures[side] = img; canvas.dataset.ready = String(textures.every(Boolean)); sync(); };
-      img.src = url;
-    });
+    canvas.dataset.ready = 'true';
 
     return () => {
       disposed = true;

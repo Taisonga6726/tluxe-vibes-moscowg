@@ -33,13 +33,4 @@
 - Site-level title, description and language live in `index.html`; each page sets its tab title through `usePageTitle`. Why: crawlers read only the static head, visitors see the page name in the tab.
 
 ## Home page
-- Home cards: `.home-card`, `--home-card-*` tokens, not catalog tokens. Why: own look.
-- Hero picture: text-free CDN pointer; live `HeroBannerText` over it from 1024px, below otherwise. Why: text animates.
-- Hero edge mask on `.home-banner-art`; card glints CSS-only, reduced-motion safe. Why: owner's look.
-- Hero ribbons: `HeroLivingRibbons` warps only ribbon zones, never portrait or name. Why: person still.
-- Logo ribbons: `HeroLogoRibbons` maps banner-cut satin textures from logo to banner arcs. Why: same fabric.
-- Menu: `siteMenu` (`src/lib/home.ts`, tested), services only via «Каталог услуг». Why: no duplicate.
-- Hero `VIBE CODE` 3D: extrusion on a `data-text` copy under the face. Why: clip-text has no shadow.
-- Home background: once on `.home-page`; `.home-section` only spaces. Why: seamless.
-- Home copy: `src/lib/home.ts`; services from `services` rows. Why: one source.
-- Gold text: thin dark edge, no extrusion/glow. Why: sharp.
+- Home page rules live in `src/AGENTS.md`. Why: root file budget.

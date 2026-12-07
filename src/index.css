@@ -40,8 +40,14 @@
     --home-card-deep: 182 70% 10%;
     --home-card-mid: 184 78% 16%;
     --home-card-light: 182 66% 21%;
-    --home-card-heading: 180 72% 72%;
+    --home-card-heading: 176 90% 80%;
     --home-card-label: 182 62% 52%;
+    --home-surface-deep: 184 70% 17%;
+    --home-surface-mid: 185 76% 25%;
+    --home-surface-light: 181 64% 33%;
+    --home-card-text: 45 50% 96%;
+    --home-sunset: 26 100% 60%;
+    --home-sunset-rose: 338 96% 64%;
     --home-banner-cyan: 184 95% 68%;
     --gold: 43 80% 55%;
     --spark-deep: 36 88% 36%;
@@ -143,9 +149,9 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(128deg, hsl(var(--home-card-mid)), hsl(var(--home-card-deep)) 30%, hsl(var(--home-card-light)) 52%, hsl(var(--home-card-deep)) 74%, hsl(var(--home-card-mid)));
+    background: linear-gradient(128deg, hsl(var(--home-surface-mid)), hsl(var(--home-surface-deep)) 30%, hsl(var(--home-surface-light)) 52%, hsl(var(--home-surface-deep)) 74%, hsl(var(--home-surface-mid)));
     border: 1px solid hsl(var(--gold) / .5);
-    box-shadow: inset 0 1px 0 hsl(var(--gold-light) / .35), inset 0 -2px 6px hsl(var(--home-card-deep) / .8), 0 12px 26px hsl(var(--home-card-deep) / .6);
+    box-shadow: inset 0 1px 0 hsl(var(--gold-light) / .45), inset 0 0 26px hsl(var(--home-arc-turquoise) / .1), inset 0 -2px 6px hsl(var(--home-card-deep) / .6), 0 12px 26px hsl(var(--home-card-deep) / .6);
     transition: border-color .4s, box-shadow .4s;
   }
   .home-card::before {
@@ -154,7 +160,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(115deg, transparent 30%, hsl(var(--gold-light) / .16) 46%, hsl(var(--gold) / .05) 56%, transparent 70%);
+    background: linear-gradient(115deg, transparent 30%, hsl(var(--gold-light) / .24) 46%, hsl(var(--home-arc-turquoise) / .1) 56%, transparent 70%);
     background-size: 220% 100%;
     background-position: 30% 0;
     transition: background-position .9s ease;
@@ -210,6 +216,7 @@
 /* One background for the whole home page; sections carry spacing only. */
 .home-card-title { color: hsl(var(--home-card-heading)); font-weight: 600; letter-spacing: .01em; }
 .home-card-label { color: hsl(var(--home-card-label)); }
+.home-card-text { color: hsl(var(--home-card-text)); }
 .home-page { background: hsl(var(--background)); overflow-x: clip; }
 .home-section { padding: 1.75rem 1rem; }
 @media (min-width: 768px) { .home-section { padding: 2.5rem 1rem; } }
@@ -272,6 +279,58 @@
 @keyframes home-underline-draw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
 @keyframes home-underline-glow { 0%, 100% { background-position: 100% 0; filter: brightness(.85); } 50% { background-position: 0 0; filter: brightness(1.5); } }
 
+/* The banner's painted right arc is brownish gold: recolour it to fuchsia and turquoise, keeping its light and shade. */
+.home-banner-tint {
+  position: absolute; left: 76.55%; right: 0; top: 0; height: 42.2%; pointer-events: none; mix-blend-mode: color;
+  background: linear-gradient(160deg, hsl(var(--home-arc-fuchsia)) 15%, hsl(var(--home-arc-turquoise)) 55%, hsl(var(--home-arc-fuchsia)) 90%);
+  -webkit-mask-image: radial-gradient(circle at 0 100%, transparent 21cqw, black 23.5cqw, black 28cqw, transparent 31cqw);
+  mask-image: radial-gradient(circle at 0 100%, transparent 21cqw, black 23.5cqw, black 28cqw, transparent 31cqw);
+}
+/* Table lights: a low sun on water, a bright line with a rippling warm path under it. */
+.home-banner-sunset {
+  position: absolute; left: 3%; top: 68.4%; width: 30%; height: 9cqw; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 50% 5% at 50% 26%, hsl(0 0% 100%), hsl(var(--gold-light) / .95) 30%, hsl(var(--home-sunset) / .6) 62%, transparent);
+  animation: home-sunset-breathe 4.2s ease-in-out infinite;
+}
+.home-banner-sunset[data-side='right'] { left: 84%; width: 15%; animation-delay: -2s; }
+.home-banner-sunset::before, .home-banner-sunset::after { content: ''; position: absolute; inset: 0; }
+.home-banner-sunset::before {
+  background: radial-gradient(ellipse 48% 34% at 50% 26%, hsl(var(--home-sunset) / .5), hsl(var(--home-sunset-rose) / .28) 45%, transparent 75%);
+}
+.home-banner-sunset::after {
+  top: 28%;
+  background: repeating-linear-gradient(180deg, hsl(var(--gold-light)) 0 .16cqw, hsl(var(--home-sunset) / .6) .16cqw .3cqw, transparent .3cqw .62cqw);
+  -webkit-mask-image: radial-gradient(ellipse 40% 100% at 50% 0, black 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 40% 100% at 50% 0, black 20%, transparent 80%);
+  animation: home-sunset-ripple 1.6s linear infinite, home-sunset-sway 5s ease-in-out infinite;
+}
+@keyframes home-sunset-breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@keyframes home-sunset-ripple { to { background-position: 0 .62cqw; } }
+@keyframes home-sunset-sway { 0%, 100% { transform: scaleX(.86); } 50% { transform: scaleX(1.08); } }
+
+/* Round brand icon: dark turquoise sphere, gold rim, gold sign. */
+.brand-round-icon {
+  display: inline-grid; place-items: center; flex: none; width: 3.25rem; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent;
+  color: hsl(var(--button-gold-highlight));
+  background: radial-gradient(circle at 32% 24%, hsl(var(--home-arc-turquoise) / .75), hsl(var(--home-surface-mid)) 42%, hsl(var(--home-card-deep)) 88%) padding-box, var(--button-metal) border-box;
+  box-shadow: inset 0 2px 3px hsl(0 0% 100% / .35), inset 0 -4px 7px hsl(var(--button-ink) / .55), 0 0 0 1px hsl(var(--gold-dark) / .7), 0 4px 10px hsl(var(--button-ink) / .45), 0 0 14px hsl(var(--home-arc-turquoise) / .3);
+}
+.brand-round-icon svg { width: 46%; height: 46%; filter: drop-shadow(0 1px 1px hsl(var(--button-ink) / .8)); }
+.brand-round-icon[data-size='lg'] { width: 4rem; }
+.contact-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2rem; list-style: none; padding: 0; }
+.contact-icons-link { display: flex; flex-direction: column; align-items: center; gap: .55rem; min-width: 5rem; font-family: 'Montserrat', sans-serif; font-size: .85rem; letter-spacing: .04em; color: inherit; }
+.contact-icons-link .brand-round-icon { transition: transform .25s, box-shadow .25s; }
+.contact-icons-link:hover .brand-round-icon, .contact-icons-link:focus-visible .brand-round-icon {
+  transform: translateY(-3px);
+  box-shadow: inset 0 2px 3px hsl(0 0% 100% / .45), inset 0 -4px 7px hsl(var(--button-ink) / .5), 0 0 0 1px hsl(var(--gold-light)), 0 8px 14px hsl(var(--button-ink) / .5), 0 0 22px hsl(var(--gold-light) / .6);
+}
+.contact-icons-link:hover .contact-icons-label { color: hsl(var(--gold-light)); }
+@media (prefers-reduced-motion: reduce) { .contact-icons-link .brand-round-icon { transition: none; } }
+.home-directions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; list-style: none; padding: 0; }
+@media (min-width: 640px) { .home-directions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .home-directions { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.home-direction { display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; }
+
 .home-banner-text { margin-top: 1rem; text-align: center; }
 .home-banner-vibe {
   display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.9rem; letter-spacing: .28em; line-height: 1;
@@ -327,7 +386,7 @@
 .home-note-sparks .home-spark:nth-child(2) { top: auto; bottom: -.9em; left: 38%; right: auto; animation-delay: 1.5s; }
 .home-note-sparks .home-spark:nth-child(3) { top: -.6em; left: 67%; right: auto; bottom: auto; animation-delay: 2.3s; }
 .home-note-sparks .home-spark:nth-child(4) { top: auto; bottom: -.9em; left: 92%; right: auto; animation-delay: 3.1s; }
-.home-logo-ribbons { position: absolute; top: 0; left: 0; z-index: 1; width: 100%; pointer-events: none; mix-blend-mode: screen; }
+.home-logo-ribbons { position: absolute; top: 0; left: 0; z-index: 1; width: 100%; pointer-events: none; mix-blend-mode: screen; filter: blur(clamp(7px, 1.1vw, 16px)); }
 .home-typed-ghost { visibility: hidden; }
 .home-typed-live { position: absolute; inset: 0; }
 .home-typed-term { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 1.2em; color: hsl(var(--home-banner-cyan)); }
@@ -339,21 +398,21 @@
 @media (min-width: 1024px) {
   .home-banner-text { position: absolute; inset: 0; margin: 0; text-align: left; pointer-events: none; }
   .home-banner-text > * { position: absolute; margin: 0; }
-  .home-banner-vibe { left: 3.4cqw; top: 20.4%; writing-mode: vertical-rl; text-orientation: upright; font-size: 3.4cqw; letter-spacing: -.12em; line-height: 1; }
+  .home-banner-vibe { left: 3.4cqw; top: 20.4%; writing-mode: vertical-rl; text-orientation: upright; font-size: 2.95cqw; letter-spacing: -.12em; line-height: 1; }
   .home-vibe-word + .home-vibe-word { margin-inline-start: .3em; }
   .home-banner-vibe-line {
-    display: block; left: 8.05cqw; top: 20.5%; width: max(2px, .16cqw); height: 54%; border-radius: 999px;
+    display: block; left: 8.05cqw; top: 20.5%; width: max(2px, .16cqw); height: 47%; border-radius: 999px;
     background: linear-gradient(180deg, transparent, hsl(var(--home-banner-cyan)) 12%, hsl(0 0% 100%) 50%, hsl(var(--home-banner-cyan)) 88%, transparent);
     background-size: 100% 300%;
     box-shadow: 0 0 .5cqw hsl(var(--home-banner-cyan) / .9);
     animation: home-vibe-flow 3.5s linear infinite;
   }
-  .home-banner-headline { left: 9.7cqw; top: 20.6%; width: 36cqw; font-size: 2.2cqw; line-height: 1.22; text-wrap: wrap; text-shadow: 0 .1cqw .3cqw hsl(var(--button-ink) / .6); }
+  .home-banner-headline { left: 9.7cqw; top: 21%; width: 24.6cqw; font-size: 1.8cqw; line-height: 1.22; text-wrap: wrap; text-shadow: 0 .1cqw .3cqw hsl(var(--button-ink) / .6); }
   .home-banner-lead { left: 9.7cqw; top: 36%; width: 24.6cqw; max-width: none; font-size: 1.27cqw; line-height: 1.44; text-shadow: 0 .08cqw .25cqw hsl(var(--button-ink) / .7); }
   .home-banner-note { left: 3.4cqw; right: 2cqw; top: 85.8%; max-width: none; font-size: 1.05cqw; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; text-shadow: 0 .08cqw .25cqw hsl(var(--button-ink) / .85); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-banner-orb, .home-banner-glint, .home-banner-underline, .home-vibe-face, .home-banner-vibe-line, .home-banner-word, .home-banner-accent, .home-typed-caret, .home-typed-underline, .home-banner-note::before { animation: none; }
+  .home-banner-sunset, .home-banner-sunset::before, .home-banner-sunset::after, .home-banner-orb, .home-banner-glint, .home-banner-underline, .home-vibe-face, .home-banner-vibe-line, .home-banner-word, .home-banner-accent, .home-typed-caret, .home-typed-underline, .home-banner-note::before { animation: none; }
   .home-banner-glint, .home-typed-caret { display: none; }
 }
 
