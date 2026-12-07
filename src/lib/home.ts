@@ -1,5 +1,16 @@
 /** Home page copy supplied by the owner. Service names, descriptions and prices are NOT here: they come from the catalog. */
 
+/** Wording of the hero banner, shown as live text over the picture. */
+export const HOME_BANNER = {
+  vibe: 'VIBE CODE',
+  headline: 'Создаю сайты, интерфейсы',
+  headlineJoin: 'и',
+  headlineAccent: 'digital-проекты',
+  lead: 'Соединяю творческий подход, дизайн и возможности нейросетей. Разрабатываю решения, которые помогают бизнесу ярко и эффективно представлять идеи, продукты и услуги в digital-среде.',
+  noteTerm: 'Вайб-кодинг',
+  note: ' (англ. vibe coding, on vibe — «ощущение, атмосфера») — метод программирования, использующий большие языковые модели (LLM) и искусственный интеллект.',
+};
+
 export const HOME_INTRO = [
   'Разрабатываю цифровые решения для бизнеса, профессиональной деятельности и личных брендов с использованием искусственного интеллекта.',
   'Объединяю маркетинг, визуальную концепцию, контент и функциональную разработку, превращая бизнес-идеи в сайты, интерактивные сервисы и прикладные веб-инструменты.',

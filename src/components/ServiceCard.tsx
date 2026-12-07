@@ -51,7 +51,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
           <dl className="flex flex-col gap-3 pt-4 border-t border-border/50">
             {blocks.map((b) => (
               <div key={b.heading}>
-                <dt className="text-xs uppercase tracking-[0.15em] text-primary/80 font-body mb-1">{b.heading}</dt>
+                <dt className="home-card-label text-xs uppercase tracking-[0.15em] font-body mb-1">{b.heading}</dt>
                 <dd className="text-sm text-foreground/85 font-body leading-relaxed whitespace-pre-line">{b.body}</dd>
               </div>
             ))}

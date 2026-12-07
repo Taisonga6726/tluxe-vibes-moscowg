@@ -34,9 +34,9 @@
 
 ## Home page
 - Home cards (reasons and `ServiceCard`) use the `.home-card` surface and `--home-card-*` tokens in `src/index.css`, separate from catalog tokens. Why: the home page keeps its own dark-turquoise gold look without coupling to catalog wrappers.
-- The hero image is a CDN asset pointer in `src/assets/home/`; the page keeps a visually hidden `h1` because the heading text is baked into the image. Why: the owner's banner replaces the text title without losing the page heading.
-- Home hero picture: edge mask, no frame; card gold outline/glints CSS-only, reduced-motion safe. Why: owner's look.
-- Home hero motion: `HeroArcLight` on the banner arcs (unmasked SVG), no side ribbons. Why: owner's request.
+- Hero picture: text-free CDN pointer (name block painted); wording is live text in `HeroBannerText`, over the picture from 1024px, below it otherwise. Why: text animates, stays readable.
+- Hero edge mask on `.home-banner-art`; card outline/glints CSS-only, reduced-motion safe. Why: owner's look.
+- Hero ribbons: `HeroLivingRibbons` warps only feathered ribbon zones, never portrait or name. Why: ribbons alive, person still.
 - Home background: once on `.home-page`; `.home-section` only spaces. Why: seamless.
 - Home copy: `src/lib/home.ts`; service text/prices from `services` rows. Why: one source.
 - Gold text: thin dark edge, no extrusion/glow. Why: sharp.

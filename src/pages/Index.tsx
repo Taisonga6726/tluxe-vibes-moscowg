@@ -9,12 +9,13 @@ import DiamondIcon from '@/components/DiamondIcon';
 import { Button } from '@/components/ui/button';
 import ServiceCard from '@/components/ServiceCard';
 import GoldSparks from '@/components/GoldSparks';
-import HeroArcLight from '@/components/HeroArcLight';
+import HeroLivingRibbons from '@/components/HeroLivingRibbons';
+import HeroBannerText from '@/components/HeroBannerText';
 import { formatServiceNumber } from '@/lib/catalog';
 import {
   HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SKILLS, HOME_TOOLS,
 } from '@/lib/home';
-import heroPortrait from '@/assets/home/tanya-gaiduk-art-of-technology.jpg.asset.json';
+import heroBanner from '@/assets/home/tanya-gaiduk-hero-clean.jpg.asset.json';
 
 const fadeUp = (i = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -70,15 +71,24 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
-            <div className="relative">
-            <img
-              src={heroPortrait.url}
-              alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий. Создаю сайты, интерфейсы и digital-проекты"
-              width={1659}
-              height={948}
-              className="home-hero-image block h-auto w-full"
-            />
-            <HeroArcLight />
+            <div className="home-banner">
+              <div className="home-banner-art">
+                <img
+                  src={heroBanner.url}
+                  alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий"
+                  width={1659}
+                  height={948}
+                  className="block h-auto w-full"
+                />
+                <HeroLivingRibbons src={heroBanner.url} />
+                <span className="home-banner-orb" aria-hidden="true" />
+                <span className="home-banner-glint" aria-hidden="true" />
+                <span className="home-banner-sparks" aria-hidden="true">
+                  {Array.from({ length: 7 }, (_, k) => <span key={k} className="home-spark" />)}
+                </span>
+                <span className="home-banner-underline" aria-hidden="true" />
+              </div>
+              <HeroBannerText />
             </div>
           </motion.div>
 
