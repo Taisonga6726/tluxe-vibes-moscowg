@@ -7,7 +7,7 @@ import BrandPortfolioHeader from '@/components/BrandPortfolioHeader';
 import BrandServiceIcon from '@/components/BrandServiceIcon';
 import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
-import { formatServiceNumber } from '@/lib/catalog';
+import { formatServiceNumber, nextService } from '@/lib/catalog';
 import { visibleScreenshots } from '@/lib/cases';
 import { isUuid } from '@/lib/utils';
 import { usePageTitle } from '@/hooks/use-page-title';
@@ -35,7 +35,13 @@ const ServiceExamples = () => {
         .eq('is_published', true)
         .order('sort_order');
       if (casesError) throw casesError;
-      return { service, cases: cases || [] };
+      const { data: services, error: servicesError } = await supabase
+        .from('services')
+        .select('id, name, number')
+        .eq('is_active', true)
+        .order('number');
+      if (servicesError) throw servicesError;
+      return { service, cases: cases || [], next: nextService(services || [], service.id) };
     },
     enabled: validId,
   });
@@ -57,7 +63,7 @@ const ServiceExamples = () => {
     );
   }
 
-  const { service, cases } = data;
+  const { service, cases, next } = data;
 
   return (
     <div className="brand-portfolio min-h-screen pt-16 pb-20">
@@ -106,6 +112,21 @@ const ServiceExamples = () => {
               );
             })}
           </div>
+        )}
+        {cases.length > 0 && (
+          <nav aria-label="Навигация по услугам" className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-stretch sm:justify-between">
+            <Button asChild variant="outline" className="brand-back-button h-auto min-h-11 whitespace-normal px-6 py-3 font-body">
+              <Link to="/catalog"><ArrowLeft className="w-4 h-4 shrink-0" /> Назад в каталог</Link>
+            </Button>
+            {next && (
+              <Button asChild className="h-auto min-h-11 whitespace-normal px-6 py-3 text-left font-body">
+                <Link to={`/service/${next.id}/examples`}>
+                  <span>Следующая услуга: {next.name}</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </Link>
+              </Button>
+            )}
+          </nav>
         )}
       </div>
       </div>

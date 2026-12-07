@@ -16,10 +16,15 @@ const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-dark">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex min-w-0 items-center gap-3">
           <TGLogo size="sm" />
-          <span className="hidden sm:block font-body text-sm font-light tracking-[0.3em] text-foreground uppercase">
-            Luxury Digital
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="brand-header-title font-display text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-gold-gradient-3d">
+              Искусство технологий
+            </span>
+            <span className="hidden sm:block font-body text-[0.7rem] font-light tracking-wider text-muted-foreground">
+              Специалист по нейросетям Таня Гайдук
+            </span>
           </span>
         </Link>
 

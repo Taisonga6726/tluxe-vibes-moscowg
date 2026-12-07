@@ -17,6 +17,7 @@
 - Share light-card surface and text tokens across catalog, service detail and portfolio wrappers, with ornament composited above the page background and below content. Why: all catalog-to-case transitions remain visually consistent without changing the global theme.
 - Public pages read only `services` rows with `is_active = true`, ordered by `number`; a retired service is hidden with `is_active = false`, never deleted. Why: old rows are kept as source material.
 - Price format, service numbering, shown blocks, the turnkey offer and the price note live in `src/lib/catalog.ts` with tests. Why: the owner's display rules must not regress.
+- The examples page ends with «Назад в каталог» and the next active service by number (wrapping to the first) via `nextService` in `src/lib/catalog.ts`. Why: visitors browse services consecutively from the bottom of the page.
 - Service → examples → cases: `/service/:id/examples` lists published `cases` by `service_id`. Why: a service can have several cases without code changes.
 - The edge ornament image is a transparent cut-out (ribbons only), drawn with normal blending above the page background and below content. Why: an opaque image shows as a rectangular slab over the background.
 - Animate the side ornament with separate original-colour transparent ribbon layers and downward travelling canvas deformation; pause offscreen, in hidden tabs and for reduced motion. Why: the ribbons must bend independently without hue transformation or shifted duplicate overlays.

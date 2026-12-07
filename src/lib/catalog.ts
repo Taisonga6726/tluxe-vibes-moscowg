@@ -42,3 +42,14 @@ export const serviceBlocks = (service: ServiceBlockSource): ServiceBlock[] =>
   ]
     .map((b) => ({ heading: b.heading, body: (b.body ?? '').trim() }))
     .filter((b) => b.body !== '');
+
+/** The service after the current one by number; the last one leads back to the first. */
+export const nextService = <T extends { id: string; number: number | null }>(
+  services: T[],
+  currentId: string,
+): T | null => {
+  const ordered = [...services].sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
+  const index = ordered.findIndex((s) => s.id === currentId);
+  if (index === -1 || ordered.length < 2) return null;
+  return ordered[(index + 1) % ordered.length];
+};

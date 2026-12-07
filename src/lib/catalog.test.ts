@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatFromPrice, formatServiceNumber, serviceBlocks, TURNKEY_OFFER } from './catalog';
+import { formatFromPrice, formatServiceNumber, serviceBlocks, nextService, TURNKEY_OFFER } from './catalog';
 
 const plain = (s: string) => s.replace(/\u00A0/g, ' ');
 
@@ -22,5 +22,13 @@ describe('catalog rules', () => {
     const blocks = serviceBlocks({ for_whom: '', for_what: 'Для продаж', task: '  ', creates: 'Сайт', client_gets: null });
     expect(blocks.map((b) => b.heading)).toEqual(['Для чего', 'Что создаю']);
     expect(serviceBlocks({})).toEqual([]);
+  });
+
+  it('leads to the next service by number and from the last back to the first', () => {
+    const services = [{ id: 'c', number: 3 }, { id: 'a', number: 1 }, { id: 'b', number: 2 }];
+    expect(nextService(services, 'a')?.id).toBe('b');
+    expect(nextService(services, 'c')?.id).toBe('a');
+    expect(nextService(services, 'missing')).toBeNull();
+    expect(nextService([{ id: 'a', number: 1 }], 'a')).toBeNull();
   });
 });

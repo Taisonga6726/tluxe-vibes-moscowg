@@ -172,6 +172,13 @@
             drop-shadow(0 0 20px hsla(43, 80%, 55%, 0.3));
   }
 
+  /* Small header wordmark: same gold lettering as the logo, shallower relief for small sizes. */
+  .brand-header-title {
+    filter: drop-shadow(0 1px 0 hsl(var(--gold-dark)))
+            drop-shadow(0 0 8px hsl(var(--gold) / .55))
+            drop-shadow(0 0 18px hsl(var(--gold) / .3));
+  }
+
   .glow-gold {
     box-shadow: 0 0 15px hsla(43, 80%, 55%, 0.3),
                 0 0 30px hsla(43, 80%, 55%, 0.15),
