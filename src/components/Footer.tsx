@@ -14,14 +14,14 @@ const Footer = () => (
 
         <div className="flex flex-col gap-3">
           <h4 className="font-display text-primary text-sm tracking-widest uppercase">Навигация</h4>
-          <Link to="/catalog" className="text-sm text-muted-foreground hover:text-primary transition-colors font-body">Каталог услуг</Link>
+          <Link to="/catalog" className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors font-body">Каталог услуг</Link>
           
         </div>
 
         <div className="flex flex-col gap-3">
           <h4 className="font-display text-primary text-sm tracking-widest uppercase">Документы</h4>
-          <Link to="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors font-body">Политика конфиденциальности</Link>
-          <Link to="/offer" className="text-sm text-muted-foreground hover:text-primary transition-colors font-body">Публичная оферта</Link>
+          <Link to="/privacy" className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors font-body">Политика конфиденциальности</Link>
+          <Link to="/offer" className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors font-body">Публичная оферта</Link>
         </div>
       </div>
 

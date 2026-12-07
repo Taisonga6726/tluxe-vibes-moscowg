@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { formatServiceNumber } from '@/lib/catalog';
 import { visibleScreenshots } from '@/lib/cases';
 import { isUuid } from '@/lib/utils';
+import { usePageTitle } from '@/hooks/use-page-title';
 
 const ServiceExamples = () => {
   const { id } = useParams();
@@ -38,6 +39,8 @@ const ServiceExamples = () => {
     },
     enabled: validId,
   });
+
+  usePageTitle(data ? `Примеры работ: ${data.service.name}` : null);
 
   if (validId && isLoading) {
     return <div className="min-h-screen pt-24 flex items-center justify-center"><div className="w-12 h-12 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>;

@@ -26,3 +26,7 @@
 - Keep the public app read-only: redirect retired admin/cart routes to the catalog and leave their source files unimported. Why: this phase presents services and portfolio without collecting orders or offering administration.
 - Limit browser database access to active services and published cases; deny order access and storage writes. Why: hiding administrative UI does not secure data.
 - Define retired public routes in `src/lib/site.ts` and test their destinations. Why: direct old links must not reactivate deferred workflows.
+
+## Navigation and page titles
+- Scroll reset on forward navigation lives only in `src/components/ScrollToTop.tsx` (skips browser Back/Forward); pages do not reset scroll themselves. Why: every new page opens from the top without breaking Back.
+- Site-level title, description and language live in `index.html`; each page sets its tab title through `usePageTitle`. Why: crawlers read only the static head, visitors see the page name in the tab.

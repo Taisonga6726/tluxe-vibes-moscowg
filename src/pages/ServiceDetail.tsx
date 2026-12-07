@@ -8,6 +8,7 @@ import { isUuid } from '@/lib/utils';
 import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
 import '@/styles/catalog.css';
+import { usePageTitle } from '@/hooks/use-page-title';
 
 const ServiceDetail = () => {
   const { id } = useParams();
@@ -28,6 +29,8 @@ const ServiceDetail = () => {
     },
     enabled: validId,
   });
+
+  usePageTitle(service?.name);
 
   if (validId && isLoading) {
     return <div className="min-h-screen pt-24 flex items-center justify-center"><div className="w-12 h-12 border-2 border-primary border-t-transparent rounded-full animate-spin" /></div>;

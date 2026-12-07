@@ -5,8 +5,10 @@ import BrandSilkBackground from '@/components/BrandSilkBackground';
 import turnkeyGem from '@/assets/brand-icons/turnkey-gem.png.asset.json';
 import '@/styles/catalog.css';
 import { formatFromPrice, PRICE_NOTE, TURNKEY_OFFER } from '@/lib/catalog';
+import { usePageTitle } from '@/hooks/use-page-title';
 
 const Catalog = () => {
+  usePageTitle('Каталог услуг');
   const { data: services, isLoading, isError } = useQuery({
     queryKey: ['services'],
     queryFn: async () => {
@@ -54,10 +56,10 @@ const Catalog = () => {
             >
               <div className="min-w-0">
                 <h2 id="turnkey-title" className="font-display text-2xl md:text-3xl text-foreground flex items-start gap-3">
-                  <img src={turnkeyGem.url} alt="" aria-hidden="true" className="brand-service-icon w-10 h-10 shrink-0 object-contain" />
+                  <img src={turnkeyGem.url} alt="" aria-hidden="true" width={40} height={40} className="brand-service-icon w-10 h-10 shrink-0 object-contain" />
                   {TURNKEY_OFFER.title}
                 </h2>
-                <p className="catalog-description mt-3 font-body leading-relaxed md:pl-10">{TURNKEY_OFFER.text}</p>
+                <p className="catalog-description mt-3 font-body leading-relaxed md:pl-[3.25rem]">{TURNKEY_OFFER.text}</p>
               </div>
               <span className="catalog-price font-display text-3xl whitespace-nowrap md:pl-8">
                 {formatFromPrice(TURNKEY_OFFER.price)}

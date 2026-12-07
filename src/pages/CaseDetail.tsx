@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
@@ -9,12 +8,11 @@ import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
 import CaseGallery from '@/components/case/CaseGallery';
 import CaseVideo from '@/components/case/CaseVideo';
+import { usePageTitle } from '@/hooks/use-page-title';
 import { nextPortfolioProject, projectAction, visibleScreenshots, visibleSections } from '@/lib/cases';
 
 const CaseDetail = () => {
   const { slug } = useParams();
-
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [slug]);
 
   const { data: portfolio = [] } = useQuery({
     queryKey: ['portfolio-navigation'],
@@ -42,6 +40,8 @@ const CaseDetail = () => {
     },
     enabled: !!slug,
   });
+
+  usePageTitle(item?.title);
 
   if (isLoading) {
     return (

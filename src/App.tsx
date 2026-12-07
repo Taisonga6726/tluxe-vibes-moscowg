@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/Header";
+import ScrollToTop from "@/components/ScrollToTop";
 import { retiredRoutes } from "@/lib/site";
 
 import Footer from '@/components/Footer';
@@ -23,6 +24,7 @@ const App = () => (
     <TooltipProvider>
         <Toaster />
         <BrowserRouter>
+          <ScrollToTop />
           <Header />
           <main>
             <Routes>
