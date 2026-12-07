@@ -35,6 +35,8 @@
     --radius: 0.5rem;
 
     --home-hero-teal: 186 62% 15%;
+    --home-arc-turquoise: 186 95% 62%;
+    --home-arc-fuchsia: 305 95% 62%;
     --home-card-deep: 182 70% 10%;
     --home-card-mid: 184 78% 16%;
     --home-card-light: 182 66% 21%;
@@ -112,51 +114,12 @@
     background-clip: text;
   }
 
+  /* Gold headings and prices: a clean letter with a thin dark edge, no stacked extrusion or pulsing glow, so text stays sharp at any size. */
   .text-3d-gold {
-    color: hsl(43, 85%, 62%);
-    text-shadow:
-      0 1px 0 hsl(43, 70%, 50%),
-      0 2px 0 hsl(43, 65%, 45%),
-      0 3px 0 hsl(43, 60%, 38%),
-      0 4px 0 hsl(43, 55%, 32%),
-      0 5px 0 hsl(43, 50%, 26%),
-      0 6px 0 hsl(43, 45%, 20%),
-      0 7px 10px hsla(0, 0%, 0%, 0.5),
-      0 10px 20px hsla(0, 0%, 0%, 0.3),
-      0 0 15px hsla(43, 80%, 55%, 0.35),
-      0 0 40px hsla(43, 80%, 55%, 0.15);
-    animation: gold-pulse 3s ease-in-out infinite;
+    color: hsl(var(--gold-light));
+    text-shadow: 0 1px 0 hsl(var(--gold-dark)), 0 2px 4px hsl(var(--button-ink) / .7);
   }
 
-  @keyframes gold-pulse {
-    0%, 100% {
-      text-shadow:
-        0 1px 0 hsl(43, 70%, 50%),
-        0 2px 0 hsl(43, 65%, 45%),
-        0 3px 0 hsl(43, 60%, 38%),
-        0 4px 0 hsl(43, 55%, 32%),
-        0 5px 0 hsl(43, 50%, 26%),
-        0 6px 0 hsl(43, 45%, 20%),
-        0 7px 10px hsla(0, 0%, 0%, 0.5),
-        0 10px 20px hsla(0, 0%, 0%, 0.3),
-        0 0 15px hsla(43, 80%, 55%, 0.35),
-        0 0 40px hsla(43, 80%, 55%, 0.15);
-    }
-    50% {
-      text-shadow:
-        0 1px 0 hsl(43, 70%, 50%),
-        0 2px 0 hsl(43, 65%, 45%),
-        0 3px 0 hsl(43, 60%, 38%),
-        0 4px 0 hsl(43, 55%, 32%),
-        0 5px 0 hsl(43, 50%, 26%),
-        0 6px 0 hsl(43, 45%, 20%),
-        0 7px 10px hsla(0, 0%, 0%, 0.5),
-        0 10px 20px hsla(0, 0%, 0%, 0.3),
-        0 0 30px hsla(43, 85%, 60%, 0.6),
-        0 0 60px hsla(43, 80%, 55%, 0.35),
-        0 0 100px hsla(43, 80%, 55%, 0.15);
-    }
-  }
 
   .text-gold-gradient-3d {
     background: linear-gradient(
@@ -168,12 +131,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    filter: drop-shadow(0 1px 0 hsl(43, 60%, 38%))
-            drop-shadow(0 2px 0 hsl(43, 55%, 32%))
-            drop-shadow(0 3px 0 hsl(43, 50%, 26%))
-            drop-shadow(0 4px 1px hsl(43, 45%, 20%))
-            drop-shadow(0 6px 10px hsla(0, 0%, 0%, 0.5))
-            drop-shadow(0 0 20px hsla(43, 80%, 55%, 0.3));
+    filter: drop-shadow(0 1px 0 hsl(var(--gold-dark))) drop-shadow(0 2px 3px hsl(var(--button-ink) / .6));
   }
 
   /* Home cards: dark turquoise silk with a gold edge and sheen. */
@@ -259,10 +217,23 @@
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-/* Home hero ribbons fill the whole first screen rather than sticking to the viewport. */
-.home-silk .brand-silk-viewport { position: absolute; inset: 0; height: auto; }
-.home-silk .brand-silk-edge { width: clamp(64px, 7vw, 110px); }
-@media (max-width: 640px) { .home-silk .brand-silk-edge { width: 22px; opacity: .8; } }
+/* Light running down the ribbons painted into the banner, top to bottom along each arc. */
+.home-hero-arcs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+.home-arc path { fill: none; stroke-linecap: round; stroke-dasharray: 22 200; stroke-dashoffset: inherit; }
+.home-arc { stroke-dashoffset: 22; opacity: 0; animation: home-arc-run 6s cubic-bezier(.45, 0, .55, 1) infinite; }
+.home-arc-halo { stroke-width: 22; opacity: .75; }
+.home-arc-core { stroke-width: 4; stroke: hsl(0 0% 100% / .9); }
+.home-arc-gold .home-arc-halo { stroke: hsl(var(--gold-light)); }
+.home-arc-turquoise .home-arc-halo { stroke: hsl(var(--home-arc-turquoise)); }
+.home-arc-fuchsia .home-arc-halo { stroke: hsl(var(--home-arc-fuchsia)); }
+.home-hero-arcs.is-paused .home-arc { animation-play-state: paused; }
+@keyframes home-arc-run {
+  0% { stroke-dashoffset: 22; opacity: 0; }
+  12% { opacity: 1; }
+  62% { opacity: 1; }
+  75%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .home-hero-arcs { display: none; } }
 
 /* Home cards: a gold light travelling round the outline, with twinkling glints. */
 @property --home-ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }

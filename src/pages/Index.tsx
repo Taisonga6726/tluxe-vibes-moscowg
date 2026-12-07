@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Zap, Sparkles as SparklesIcon, Layers } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import TGLogo from '@/components/TGLogo';
@@ -9,38 +9,54 @@ import DiamondIcon from '@/components/DiamondIcon';
 import { Button } from '@/components/ui/button';
 import ServiceCard from '@/components/ServiceCard';
 import GoldSparks from '@/components/GoldSparks';
-import BrandSilkBackground from '@/components/BrandSilkBackground';
-import '@/styles/catalog.css';
+import HeroArcLight from '@/components/HeroArcLight';
+import { formatServiceNumber } from '@/lib/catalog';
+import {
+  HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SKILLS, HOME_TOOLS,
+} from '@/lib/home';
 import heroPortrait from '@/assets/home/tanya-gaiduk-art-of-technology.jpg.asset.json';
+
+const fadeUp = (i = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { delay: i * 0.08 },
+});
+
+const SectionTitle = ({ children }: { children: string }) => (
+  <h2 className="text-center font-display text-3xl md:text-4xl text-3d-gold text-balance">{children}</h2>
+);
+
+const TextCard = ({ title, text, index, badge }: { title: string; text: string; index: number; badge?: string }) => (
+  <motion.div className="home-card p-7 rounded-lg" {...fadeUp(index)}>
+    <GoldSparks />
+    {badge && <span className="mb-3 block font-display text-3xl leading-none text-primary/60">{badge}</span>}
+    <h3 className="font-display text-xl text-foreground mb-3">{title}</h3>
+    <p className="text-sm text-foreground/85 font-body leading-relaxed">{text}</p>
+  </motion.div>
+);
+
+const Note = ({ children }: { children: string }) => (
+  <p className="mx-auto mt-10 max-w-3xl text-center font-body text-base leading-relaxed text-foreground/80">{children}</p>
+);
 
 const Index = () => {
   const { data: services } = useQuery({
-    queryKey: ['featured-services'],
+    queryKey: ['home-services'],
     queryFn: async () => {
-      const { data } = await supabase.from('services').select('*').eq('is_active', true).order('number').limit(4);
+      const { data } = await supabase.from('services').select('*').eq('is_active', true).order('number');
       return data || [];
     },
   });
 
-  const reasons = [
-    { icon: Zap, title: 'Скорость', desc: 'Реализация проектов в 3x быстрее благодаря AI-подходу и Vibe-coding методологии' },
-    { icon: SparklesIcon, title: 'AI-качество', desc: 'Каждый проект усилен искусственным интеллектом для максимального результата' },
-    { icon: Layers, title: 'Полный цикл', desc: 'От идеи до запуска — разработка, дизайн, маркетинг в едином потоке' },
-  ];
-
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden glossy-black pt-24 pb-16">
+      <section id="intro" className="relative min-h-screen flex items-center justify-center overflow-hidden glossy-black pt-24 pb-16">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsla(43,80%,55%,0.08)_0%,_transparent_70%)]" />
-        <BrandSilkBackground className="home-silk" />
-        
+
         <div className="relative z-10 w-full text-center px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
             <div className="relative">
               <Sparkles count={24} />
               <TGLogo size="lg" />
@@ -55,6 +71,7 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
+            <div className="relative">
             <img
               src={heroPortrait.url}
               alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий. Создаю сайты, интерфейсы и digital-проекты"
@@ -62,100 +79,137 @@ const Index = () => {
               height={948}
               className="home-hero-image block h-auto w-full"
             />
+            <HeroArcLight />
+            </div>
           </motion.div>
 
-          <motion.p
-            className="mt-4 text-lg md:text-xl text-muted-foreground font-body font-light max-w-2xl mx-auto tracking-wide"
+          <motion.div
+            className="mx-auto mt-6 flex max-w-3xl flex-col gap-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.8 }}
           >
-            Премиальные услуги Вайбкодера в Москве — разработка, AI, полный цикл digital
-          </motion.p>
+            {HOME_INTRO.map(p => (
+              <p key={p} className="font-body text-base md:text-lg font-light leading-relaxed text-foreground/85">{p}</p>
+            ))}
+          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.6 }}
-            className="mt-10"
-          >
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="mt-10">
             <Button asChild size="lg"><Link to="/catalog">Каталог услуг <ArrowRight className="w-4 h-4" /></Link></Button>
           </motion.div>
         </div>
       </section>
 
-      {/* Why us */}
-      <section className="py-24 px-4">
+      {/* About the project */}
+      <section className="py-20 px-4">
         <div className="container mx-auto">
-          <motion.h2
-            className="text-center font-display text-3xl md:text-4xl text-3d-gold mb-16"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            Почему выбирают меня
-          </motion.h2>
+          <SectionTitle>{HOME_ABOUT.title}</SectionTitle>
+          <p className="mt-4 text-center font-body text-sm uppercase tracking-[0.2em] text-primary/80">{HOME_ABOUT.subtitle}</p>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {HOME_ABOUT.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} index={i} />)}
+          </div>
+          <Note>{HOME_ABOUT.note}</Note>
+          <p className="mt-6 text-center font-display text-xl italic text-3d-gold">{HOME_ABOUT.motto}</p>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {reasons.map((r, i) => (
-              <motion.div
-                key={r.title}
-                className="home-card p-8 rounded-lg group"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-              >
+      {/* What business gets: names and descriptions come from the catalog */}
+      <section id="business" className="scroll-mt-20 py-20 px-4 glossy-black">
+        <div className="container mx-auto">
+          <SectionTitle>{HOME_BUSINESS.title}</SectionTitle>
+          <Note>{HOME_BUSINESS.lead}</Note>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {(services ?? []).map((s, i) => (
+              <motion.div key={s.id} className="home-card rounded-lg" {...fadeUp(i)}>
                 <GoldSparks />
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-5 group-hover:glow-gold transition-all duration-500">
-                  <r.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-display text-xl text-foreground mb-3">{r.title}</h3>
-                <p className="text-sm text-foreground/80 font-body leading-relaxed">{r.desc}</p>
+                <Link to={`/service/${s.id}`} className="relative z-[3] block h-full p-7">
+                  <span className="mb-3 block font-display text-3xl leading-none text-primary/60">{formatServiceNumber(s.number)}</span>
+                  <h3 className="font-display text-xl text-foreground mb-3">{s.name}</h3>
+                  <p className="text-sm text-foreground/85 font-body leading-relaxed">{s.description}</p>
+                </Link>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured services */}
+      {/* Skills */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto">
+          <SectionTitle>{HOME_SKILLS.title}</SectionTitle>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {HOME_SKILLS.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} index={i} />)}
+          </div>
+          <Note>{HOME_SKILLS.note}</Note>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="py-20 px-4 glossy-black">
+        <div className="container mx-auto">
+          <SectionTitle>{HOME_PROCESS.title}</SectionTitle>
+          <ol className="mt-12 grid list-none grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {HOME_PROCESS.steps.map((c, i) => (
+              <li key={c.title} className="[&>*]:h-full"><TextCard title={c.title} text={c.text} index={i} badge={String(i + 1).padStart(2, '0')} /></li>
+            ))}
+          </ol>
+          <Note>{HOME_PROCESS.note}</Note>
+        </div>
+      </section>
+
+      {/* Services from the catalog */}
       {services && services.length > 0 && (
-        <section className="py-24 px-4 glossy-black">
+        <section id="services" className="scroll-mt-20 py-20 px-4">
           <div className="container mx-auto">
-            <div className="flex items-center justify-between mb-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-12">
               <h2 className="font-display text-3xl text-3d-gold flex items-center gap-3">
                 <DiamondIcon className="w-5 h-5" />
-                Популярные услуги
+                {HOME_SERVICES_TITLE}
               </h2>
-              <Link to="/catalog" className="text-primary font-body text-sm tracking-widest uppercase hover:text-gold-light transition-colors flex items-center gap-2">
+              <Link to="/catalog" className="text-primary font-body text-sm tracking-widest uppercase hover:text-gold-light transition-colors flex items-center gap-2 py-2">
                 Все услуги <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {services.map(s => (
-                <ServiceCard key={s.id} service={s} />
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {services.map(s => <ServiceCard key={s.id} service={s} />)}
             </div>
           </div>
         </section>
       )}
 
-      {/* CTA */}
-      <section className="py-24 px-4 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="max-w-2xl mx-auto"
-        >
-          <h2 className="font-display text-3xl md:text-5xl text-3d-gold mb-6">
-            Готовы к трансформации?
-          </h2>
-          <p className="text-muted-foreground font-body mb-10 text-lg">
-            Познакомьтесь с моими услугами и примерами выполненных работ
-          </p>
-          <Button asChild size="lg"><Link to="/catalog">Выбрать услуги <ArrowRight className="w-4 h-4" /></Link></Button>
+      {/* Tools */}
+      <section className="py-20 px-4 glossy-black">
+        <div className="container mx-auto">
+          <SectionTitle>{HOME_TOOLS.title}</SectionTitle>
+          <ul className="mx-auto mt-10 flex max-w-4xl list-none flex-wrap justify-center gap-3">
+            {HOME_TOOLS.items.map(t => (
+              <li key={t} className="rounded-full border border-primary/40 px-4 py-2 font-body text-sm text-foreground/85">{t}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="scroll-mt-20 py-20 px-4">
+        <motion.div className="home-card mx-auto max-w-4xl rounded-lg p-8 md:p-12 text-center" {...fadeUp()}>
+          <GoldSparks />
+          <h2 className="font-display text-3xl md:text-4xl text-3d-gold">{HOME_CONTACT.title}</h2>
+          <p className="mt-4 font-display text-xl italic text-foreground">{HOME_CONTACT.motto}</p>
+          <p className="mx-auto mt-5 max-w-2xl font-body text-base leading-relaxed text-foreground/85">{HOME_CONTACT.text}</p>
+
+          <h3 className="mt-10 font-body text-xs uppercase tracking-[0.2em] text-primary/80">{HOME_CONTACT.extraTitle}</h3>
+          <ul className="mt-4 flex list-none flex-wrap justify-center gap-x-5 gap-y-2">
+            {HOME_CONTACT.extra.map(e => <li key={e} className="font-body text-sm text-foreground/85">{e}</li>)}
+          </ul>
+
+          <div className="relative z-[3] mt-10 flex flex-wrap justify-center gap-4">
+            {HOME_CONTACT.links.map(l => (
+              <Button key={l.label} asChild variant="outline" className="h-11 px-6">
+                <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+              </Button>
+            ))}
+          </div>
+          <p className="mt-10 font-body text-xs uppercase tracking-[0.2em] text-foreground/60">{HOME_CONTACT.tagline}</p>
         </motion.div>
       </section>
     </div>

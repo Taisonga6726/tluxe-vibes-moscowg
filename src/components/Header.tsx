@@ -1,12 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import TGLogo from './TGLogo';
 import { motion, AnimatePresence } from 'framer-motion';
+import { HOME_ANCHORS } from '@/lib/home';
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const anchors = useLocation().pathname === '/' ? HOME_ANCHORS : [];
 
   const links = [
     { to: '/', label: 'Главная' },
@@ -38,6 +40,9 @@ const Header = () => {
               {l.label}
             </Link>
           ))}
+          {anchors.map(a => (
+            <a key={a.href} href={a.href} className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors duration-300">{a.label}</a>
+          ))}
         </nav>
 
         <Button variant="outline" size="icon" className="md:hidden" aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
@@ -63,6 +68,9 @@ const Header = () => {
                 >
                   {l.label}
                 </Link>
+              ))}
+              {anchors.map(a => (
+                <a key={a.href} href={a.href} onClick={() => setMenuOpen(false)} className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors">{a.label}</a>
               ))}
             </div>
           </motion.nav>
