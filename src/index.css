@@ -308,15 +308,18 @@
 @keyframes home-sunset-ripple { to { background-position: 0 .62cqw; } }
 @keyframes home-sunset-sway { 0%, 100% { transform: scaleX(.86); } 50% { transform: scaleX(1.08); } }
 
-/* Round brand icon: dark turquoise sphere, gold rim with turquoise and fuchsia arcs, thin gold sign. */
+/* Round brand icon: dark turquoise sphere, thick bevelled gold rim with a fuchsia arc lower right and turquoise upper left, glossy highlight, thin gold sign. */
 .brand-round-icon {
-  display: inline-grid; place-items: center; flex: none; width: 3.25rem; aspect-ratio: 1; border-radius: 50%; border: 3px solid transparent;
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 4rem; aspect-ratio: 1; border-radius: 50%; border: 5px solid transparent;
   color: hsl(var(--button-gold-highlight));
-  background: radial-gradient(circle at 32% 24%, hsl(var(--home-arc-turquoise) / .75), hsl(var(--home-surface-mid)) 42%, hsl(var(--home-card-deep)) 88%) padding-box, conic-gradient(from 210deg, hsl(var(--gold-light)), hsl(var(--gold)) 22%, hsl(var(--home-arc-turquoise)) 34%, hsl(var(--gold-light)) 46%, hsl(var(--gold)) 68%, hsl(var(--home-arc-fuchsia)) 82%, hsl(var(--gold-light))) border-box;
-  box-shadow: inset 0 2px 3px hsl(0 0% 100% / .35), inset 0 -4px 7px hsl(var(--button-ink) / .55), 0 0 0 1px hsl(var(--gold-dark) / .7), 0 4px 10px hsl(var(--button-ink) / .45), -5px -4px 14px hsl(var(--home-arc-turquoise) / .4), 5px 5px 14px hsl(var(--home-arc-fuchsia) / .38);
+  background:
+    radial-gradient(ellipse 62% 38% at 50% 14%, hsl(0 0% 100% / .34), transparent 70%) padding-box,
+    radial-gradient(circle at 50% 38%, hsl(var(--home-surface-mid)), hsl(var(--home-card-deep)) 78%) padding-box,
+    conic-gradient(from 0deg, hsl(var(--gold-light)), hsl(var(--gold)) 12%, hsl(var(--gold-light)) 24%, hsl(var(--home-arc-fuchsia)) 32%, hsl(var(--home-arc-fuchsia)) 46%, hsl(var(--gold)) 54%, hsl(var(--gold-light)) 64%, hsl(var(--gold-dark)) 72%, hsl(var(--home-arc-turquoise)) 82%, hsl(var(--gold-light)) 92%, hsl(var(--gold-light))) border-box;
+  box-shadow: inset 0 0 0 1px hsl(var(--gold-light) / .9), inset 0 3px 5px hsl(var(--button-ink) / .6), inset 0 -5px 9px hsl(var(--button-ink) / .55), 0 0 0 1px hsl(var(--gold-dark) / .8), 0 5px 12px hsl(var(--button-ink) / .5), -4px -4px 14px hsl(var(--home-arc-turquoise) / .35), 5px 6px 16px hsl(var(--home-arc-fuchsia) / .45);
 }
-.brand-round-icon svg { width: 48%; height: 48%; stroke-width: 1.5; filter: drop-shadow(0 1px 1px hsl(var(--button-ink) / .8)); }
-.brand-round-icon[data-size='lg'] { width: 4rem; }
+.brand-round-icon svg { width: 50%; height: 50%; stroke-width: 1.4; filter: drop-shadow(0 1px 1px hsl(var(--button-ink) / .8)); }
+.brand-round-icon[data-size='lg'] { width: 4.75rem; }
 .contact-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2rem; list-style: none; padding: 0; }
 .contact-icons-link { display: flex; flex-direction: column; align-items: center; gap: .55rem; min-width: 5rem; font-family: 'Montserrat', sans-serif; font-size: .85rem; letter-spacing: .04em; color: inherit; }
 .contact-icons-link .brand-round-icon { transition: transform .25s, box-shadow .25s; }
