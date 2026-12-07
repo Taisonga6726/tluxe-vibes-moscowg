@@ -228,30 +228,13 @@
   pointer-events: none;
   background: radial-gradient(ellipse at center, hsl(var(--home-hero-teal) / .85), hsl(var(--home-hero-teal) / .45) 45%, transparent 72%);
 }
-/* High ceiling: the golden hall light rises from the banner up to the logo as a tall vault. */
-.home-hero-vault {
-  position: absolute; left: 53%; top: -15rem; bottom: 66%; width: 46%; transform: translateX(-50%); z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(ellipse 34% 100% at 50% 100%, hsl(var(--gold-light) / .5), hsl(var(--gold) / .26) 42%, transparent 74%),
-    radial-gradient(ellipse 60% 92% at 50% 100%, hsl(var(--gold) / .22), hsl(var(--gold-dark) / .12) 50%, transparent 76%);
-  -webkit-mask-image: linear-gradient(180deg, transparent, black 30%);
-  mask-image: linear-gradient(180deg, transparent, black 30%);
-}
-.home-hero-vault::before, .home-hero-vault::after {
-  content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border: 1px solid hsl(var(--gold-light) / .34); border-bottom: 0;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0; box-shadow: 0 -6px 18px hsl(var(--gold) / .18), inset 0 8px 20px hsl(var(--gold) / .12);
-  -webkit-mask-image: linear-gradient(180deg, black 35%, transparent 96%);
-  mask-image: linear-gradient(180deg, black 35%, transparent 96%);
-}
-.home-hero-vault::before { width: 74%; height: 90%; }
-.home-hero-vault::after { width: 44%; height: 72%; border-color: hsl(var(--gold-light) / .22); }
 /* Live hero banner: text-free picture, living ribbons, glowing orb, glints and live text. */
 .home-banner { position: relative; container-type: inline-size; }
 .home-banner-art {
   position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, hsl(0 0% 0% / .55) 9%, black 22%, black 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, hsl(0 0% 0% / .55) 9%, black 22%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, black 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, black 93%, transparent);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -387,6 +370,15 @@
 }
 @keyframes home-vibe-flow { from { background-position: 0 0; } to { background-position: 0 150%; } }
 .home-banner-vibe-line { display: none; }
+/* Medium star glints on the VIBE CODE lettering. */
+.home-banner-vibe { position: relative; }
+.home-vibe-sparks { position: absolute; inset: 0; pointer-events: none; writing-mode: horizontal-tb; }
+.home-vibe-sparks .home-spark { width: clamp(11px, 1.5cqw, 20px); height: clamp(11px, 1.5cqw, 20px); translate: -50% -50%; filter: drop-shadow(0 0 4px hsl(var(--gold-light))) drop-shadow(0 0 9px hsl(var(--home-banner-cyan) / .7)); }
+.home-vibe-sparks .home-spark:nth-child(1) { top: 6%; left: 12%; right: auto; bottom: auto; animation-delay: .3s; }
+.home-vibe-sparks .home-spark:nth-child(2) { top: 30%; left: 88%; right: auto; bottom: auto; animation-delay: 1.4s; }
+.home-vibe-sparks .home-spark:nth-child(3) { top: 52%; left: 8%; right: auto; bottom: auto; animation-delay: 2.2s; }
+.home-vibe-sparks .home-spark:nth-child(4) { top: 74%; left: 90%; right: auto; bottom: auto; animation-delay: .9s; }
+.home-vibe-sparks .home-spark:nth-child(5) { top: 96%; left: 30%; right: auto; bottom: auto; animation-delay: 2.9s; }
 .home-vibe-word + .home-vibe-word { margin-inline-start: .7em; }
 .home-banner-headline { margin-top: .6rem; font-family: 'Playfair Display', serif; font-size: 1.6rem; line-height: 1.2; color: hsl(var(--foreground)); text-wrap: balance; }
 .home-banner-word, .home-banner-accent { display: inline-block; white-space: pre; animation: home-word-in .9s cubic-bezier(.2, .7, .2, 1) both; }

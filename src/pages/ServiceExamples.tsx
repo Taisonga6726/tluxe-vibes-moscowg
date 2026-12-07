@@ -69,7 +69,7 @@ const ServiceExamples = () => {
   return (
     <div className="brand-portfolio min-h-screen pt-16 pb-20">
       <BrandSilkBackground />
-      <BrandPortfolioHeader title="Примеры работ" label={`Услуга ${formatServiceNumber(service.number)} · ${service.name}`} icon={<BrandServiceIcon number={service.number} />} />
+      <BrandPortfolioHeader title={service.name} label={`Услуга ${formatServiceNumber(service.number)}`} icon={<BrandServiceIcon number={service.number} />} />
       <div className="brand-portfolio-content px-4 pt-8 md:pt-10">
       <div className="container mx-auto max-w-5xl">
         {cases.length === 0 ? (
@@ -116,20 +116,25 @@ const ServiceExamples = () => {
           </div>
         )}
         {cases.length > 0 && (
-          <nav aria-label="Навигация по услугам" className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <Button asChild variant="outline" className="brand-back-button h-11 px-6 font-body">
-              <Link to="/catalog"><ArrowLeft className="w-4 h-4 shrink-0" /> Назад в каталог</Link>
-            </Button>
+          <nav aria-label="Навигация по услугам" className="mt-14 flex flex-col items-center gap-6 text-center">
             {next && (
-              <div className="flex flex-col gap-2 sm:items-end">
-                <p id="next-service-name" className="font-body text-sm leading-snug text-foreground/80 sm:max-w-md sm:text-right">{next.name}</p>
+              <div className="flex flex-col items-center gap-2">
+                <p className="brand-accent-label font-body text-xs uppercase sm:text-sm">Следующая услуга · {formatServiceNumber(next.number)}</p>
+                <h2 id="next-service-name" className="catalog-heading portfolio-project-heading max-w-2xl font-display text-2xl font-bold leading-tight md:text-3xl">{next.name}</h2>
+              </div>
+            )}
+            <div className="flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center">
+              <Button asChild variant="outline" className="brand-back-button h-11 px-6 font-body">
+                <Link to="/catalog"><ArrowLeft className="w-4 h-4 shrink-0" /> Назад в каталог</Link>
+              </Button>
+              {next && (
                 <Button asChild className="h-11 px-6 font-body">
                   <Link to={`/service/${next.id}/examples`} aria-describedby="next-service-name">
                     Следующая услуга <ArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
                 </Button>
-              </div>
-            )}
+              )}
+            </div>
           </nav>
         )}
       </div>

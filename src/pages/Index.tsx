@@ -76,7 +76,6 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
-            <span className="home-hero-vault" aria-hidden="true" />
             <div className="home-banner">
               <div className="home-banner-art">
                 <img

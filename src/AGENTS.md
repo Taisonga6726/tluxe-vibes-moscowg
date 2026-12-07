@@ -13,6 +13,6 @@
 - Home background: once on `.home-page`; `.home-section` only spaces. Why: seamless.
 - Home copy: `src/lib/home.ts`; services from `services` rows. Why: one source.
 - Gold text: thin dark edge, no extrusion/glow. Why: sharp.
-- Hero backdrop: owner's original golden hall with only the chandelier removed; never redraw the scene or the person; `.home-hero-vault` (CSS) carries the hall light up to the logo. Why: owner's rule.
+- Hero backdrop: scene image only, never redraw the person (original pixels pasted back); no CSS-drawn arcs or top fade above the picture. Why: owner's rule.
 - Icon art: owner's satin PNG pointers `src/assets/icons/brand-icon-<sign>.png.asset.json`, picked up by name; drawn sign only where none exists. Why: add icons without code.
 - Round icons: thin rim; rim glint and stars live in `BrandRoundIcon`/`.brand-round-icon`, CSS-only. Why: every icon sparkles alike.

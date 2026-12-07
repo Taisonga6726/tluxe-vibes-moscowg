@@ -56,7 +56,9 @@ const HeroBannerText = () => {
     <div className="home-banner-text">
       <span className="home-banner-vibe" aria-hidden="true">{HOME_BANNER.vibe.split(' ').map(part => (
           <span key={part} className="home-vibe-word" data-text={part}><span className="home-vibe-face">{part}</span></span>
-        ))}</span>
+        ))}
+        <span className="home-vibe-sparks">{Array.from({ length: 5 }, (_, k) => <span key={k} className="home-spark" />)}</span>
+      </span>
       <span className="home-banner-vibe-line" aria-hidden="true" />
       <p className="home-banner-headline" aria-label={`${HOME_BANNER.headline} ${HOME_BANNER.headlineJoin} ${HOME_BANNER.headlineAccent}`}>
         <span aria-hidden="true">
