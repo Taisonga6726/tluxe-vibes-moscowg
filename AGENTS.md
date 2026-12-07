@@ -35,7 +35,7 @@
 ## Home page
 - Home cards (reasons and `ServiceCard`) use the `.home-card` surface and `--home-card-*` tokens in `src/index.css`, separate from catalog tokens. Why: the home page keeps its own dark-turquoise gold look without coupling to catalog wrappers.
 - The hero image is a CDN asset pointer in `src/assets/home/`; the page keeps a visually hidden `h1` because the heading text is baked into the image. Why: the owner's banner replaces the text title without losing the page heading.
-- The home hero picture blends into the page with an edge mask and no frame; the animated gold outline and glints of home cards are CSS-only (`.home-card::after`, `GoldSparks`) with a reduced-motion fallback. Why: the owner wants the picture inside the background, not laid over it, and luxury gold motion on cards.
-- Motion on the home hero is `HeroArcLight`: light running top to bottom along curves traced over the ribbons painted into the banner, in an unmasked SVG above the image; no side ribbons on the home page. Why: the owner wants motion on the banner's own arcs, and an edge mask on the SVG hides it.
-- Home page copy lives in `src/lib/home.ts`; service names, descriptions, blocks and prices on the home page are read from the `services` rows, never copied into code. Why: the catalog is the single source for service wording and prices.
-- Gold text (`.text-3d-gold`, `.text-gold-gradient-3d`) uses a thin dark edge only, without stacked extrusion or glow animation. Why: the owner needs gold headings and prices sharp and readable.
+- The home hero picture blends into the page with an edge mask and no frame; home-card gold outline and glints are CSS-only with a reduced-motion fallback. Why: the picture sits inside the background; cards get luxury gold motion.
+- Home hero motion is `HeroArcLight`: light running down curves traced over the banner's painted ribbons, in an unmasked SVG; no side ribbons. Why: the owner wants motion on the banner itself, and a mask hides the SVG.
+- Home copy lives in `src/lib/home.ts`; service wording and prices on the home page come from `services` rows. Why: the catalog is the single source.
+- Gold text classes use a thin dark edge only, no stacked extrusion or glow. Why: gold headings and prices must stay sharp.
