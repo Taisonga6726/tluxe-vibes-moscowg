@@ -139,7 +139,7 @@ const Index = () => {
             Готовы к трансформации?
           </h2>
           <p className="text-muted-foreground font-body mb-10 text-lg">
-            Выберите услуги и оставьте заявку — мы свяжемся в течение часа
+            Познакомьтесь с моими услугами и примерами выполненных работ
           </p>
           <Button asChild size="lg"><Link to="/catalog">Выбрать услуги <ArrowRight className="w-4 h-4" /></Link></Button>
         </motion.div>

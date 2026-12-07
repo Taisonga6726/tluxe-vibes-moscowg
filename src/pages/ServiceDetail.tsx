@@ -1,8 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { useCart } from '@/contexts/CartContext';
-import { ShoppingBag, Check, ArrowLeft, Images } from 'lucide-react';
+import { ArrowLeft, Images } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catalog';
 import { isUuid } from '@/lib/utils';
@@ -12,7 +11,6 @@ import '@/styles/catalog.css';
 
 const ServiceDetail = () => {
   const { id } = useParams();
-  const { addItem, items } = useCart();
   const validId = isUuid(id);
 
   const { data: service, isLoading, isError } = useQuery({
@@ -46,7 +44,6 @@ const ServiceDetail = () => {
     );
   }
 
-  const isInCart = items.some(i => i.service.id === service.id);
   const blocks = serviceBlocks(service);
 
   return (
@@ -85,14 +82,6 @@ const ServiceDetail = () => {
           <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row gap-4">
             <Button asChild variant="outline" className="brand-back-button h-auto whitespace-normal px-6 py-4 font-body font-semibold uppercase text-sm">
               <Link to={`/service/${service.id}/examples`}><Images className="w-5 h-5" /> Примеры работ</Link>
-            </Button>
-            <Button
-              onClick={() => !isInCart && addItem(service)}
-              variant={isInCart ? "outline" : "default"}
-              aria-pressed={isInCart}
-            >
-              {isInCart ? <Check className="w-5 h-5" /> : <ShoppingBag className="w-5 h-5" />}
-              {isInCart ? 'Уже в корзине' : 'В корзину'}
             </Button>
           </div>
         </motion.div>

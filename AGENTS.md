@@ -21,3 +21,8 @@
 - The edge ornament image is a transparent cut-out (ribbons only), drawn with normal blending above the page background and below content. Why: an opaque image shows as a rectangular slab over the background.
 - Animate the side ornament with separate original-colour transparent ribbon layers and downward travelling canvas deformation; pause offscreen, in hidden tabs and for reduced motion. Why: the ribbons must bend independently without hue transformation or shifted duplicate overlays.
 - Light-card headings, body text and accent labels read the shared `--catalog-card-heading`, `--catalog-card-body` and `--catalog-card-accent` tokens. Why: one heading colour and one text colour across catalog, service, examples and case cards.
+
+## Informational-site phase
+- Keep the public app read-only: redirect retired admin/cart routes to the catalog and leave their source files unimported. Why: this phase presents services and portfolio without collecting orders or offering administration.
+- Limit browser database access to active services and published cases; deny order access and storage writes. Why: hiding administrative UI does not secure data.
+- Define retired public routes in `src/lib/site.ts` and test their destinations. Why: direct old links must not reactivate deferred workflows.

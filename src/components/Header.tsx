@@ -1,19 +1,16 @@
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
-import { useCart } from '@/contexts/CartContext';
 import { Button } from '@/components/ui/button';
 import TGLogo from './TGLogo';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Header = () => {
-  const { totalItems } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = [
     { to: '/', label: 'Главная' },
     { to: '/catalog', label: 'Каталог' },
-    { to: '/cart', label: 'Корзина' },
   ];
 
   return (
@@ -36,18 +33,6 @@ const Header = () => {
               {l.label}
             </Link>
           ))}
-          <Link to="/cart" className="relative">
-            <ShoppingBag className="w-5 h-5 text-primary" />
-            {totalItems > 0 && (
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                className="absolute -top-2 -right-2 w-5 h-5 bg-primary text-primary-foreground rounded-full text-xs flex items-center justify-center font-bold"
-              >
-                {totalItems}
-              </motion.span>
-            )}
-          </Link>
         </nav>
 
         <Button variant="outline" size="icon" className="md:hidden" aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
@@ -72,9 +57,6 @@ const Header = () => {
                   className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors"
                 >
                   {l.label}
-                  {l.to === '/cart' && totalItems > 0 && (
-                    <span className="ml-2 text-primary">({totalItems})</span>
-                  )}
                 </Link>
               ))}
             </div>
