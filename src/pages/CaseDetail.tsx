@@ -9,7 +9,7 @@ import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
 import CaseGallery from '@/components/case/CaseGallery';
 import CaseVideo from '@/components/case/CaseVideo';
-import { nextPortfolioProject, projectLink, visibleScreenshots, visibleSections } from '@/lib/cases';
+import { nextPortfolioProject, projectAction, visibleScreenshots, visibleSections } from '@/lib/cases';
 
 const CaseDetail = () => {
   const { slug } = useParams();
@@ -64,7 +64,8 @@ const CaseDetail = () => {
 
   const sections = visibleSections(item.sections);
   const screenshots = visibleScreenshots(item.screenshots);
-  const link = projectLink(item.project_url);
+  const action = projectAction(item.project_url);
+  const link = action.href;
   const next = nextPortfolioProject(portfolio, item.slug);
   const hasDemo = screenshots.length > 0 || !!item.video_url || !!link;
 
@@ -144,14 +145,20 @@ const CaseDetail = () => {
               </div>
             )}
 
+          </section>
+        )}
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-4 pt-2">
-              {link && (
                 <div className="catalog-button-frame relative rounded-md p-px">
+                  {link ? (
                   <Button asChild className="catalog-work-button relative z-10 h-auto w-full whitespace-normal px-6 py-3 font-body">
-                    <a href={link} target="_blank" rel="noopener noreferrer">Посмотреть проект <ExternalLink className="w-4 h-4" /></a>
+                    <a href={link} target="_blank" rel="noopener noreferrer">Посмотреть кейс <ExternalLink className="w-4 h-4" /></a>
                   </Button>
+                  ) : (
+                    <Button disabled={action.disabled} className="catalog-work-button relative z-10 h-auto w-full whitespace-normal px-6 py-3 font-body">
+                      Посмотреть кейс <ExternalLink className="w-4 h-4" />
+                    </Button>
+                  )}
                 </div>
-              )}
               <Button asChild variant="outline" className="brand-back-button h-auto whitespace-normal px-6 py-3 font-body">
                 <Link to="/catalog"><ArrowLeft className="w-4 h-4" /> Назад в каталог услуг</Link>
               </Button>
@@ -159,8 +166,6 @@ const CaseDetail = () => {
                 <Link to={`/cases/${next.slug}`} title={next.title}>Следующий проект <ArrowRight className="w-4 h-4" /></Link>
               </Button>}
             </div>
-          </section>
-        )}
       </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
 ## Cases (portfolio)
 - Case pages are data-driven: one row in the `cases` table per case, rendered by `src/pages/CaseDetail.tsx` at `/cases/:slug`. Why: new cases are added as rows, without code changes.
 - Case media lives in the `service-images` bucket under `cases/<slug>/`. Why: one place for admin-managed media.
-- Display rules for a case (empty blocks hidden, project link only for a real URL) live in `src/lib/cases.ts` with tests. Why: the owner's rules must not regress.
+- Display rules for a case live in `src/lib/cases.ts` with tests: hide empty blocks, always reserve the bottom project action and disable it without a real URL. Why: owners can supply work links later without fake destinations.
 - Render the enlarged case gallery through a document-body portal. Why: page decoration stacking contexts must not put gallery controls behind the site header.
 - Portfolio navigation uses published cases belonging to active services in service-number/sort-order sequence, cycling to the first; reset scroll and media on navigation. Why: visitors can browse projects consecutively without stale playback or returning to the catalog.
 - Hydrate the admin view from the real auth session and subscribe to session changes, never a browser-storage flag. Why: existing signed-in sessions must open the panel without bypassing authentication.

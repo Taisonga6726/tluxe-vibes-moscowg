@@ -44,7 +44,7 @@ export const visibleScreenshots = (shots: unknown): CaseScreenshot[] => {
     .map((s) => ({ src: s.src, title: s.title ?? '', caption: s.caption ?? '' }));
 };
 
-/** The «Посмотреть проект» button exists only for a real http(s) link. */
+/** Only real http(s) destinations may be opened from a case. */
 export const projectLink = (url: string | null | undefined): string | null => {
   const value = url?.trim();
   if (!value) return null;
@@ -54,4 +54,10 @@ export const projectLink = (url: string | null | undefined): string | null => {
   } catch {
     return null;
   }
+};
+
+/** Every case reserves a project action, inactive until a safe destination is supplied. */
+export const projectAction = (url: string | null | undefined) => {
+  const href = projectLink(url);
+  return { href, disabled: href === null };
 };
