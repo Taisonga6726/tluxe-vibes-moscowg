@@ -11,6 +11,7 @@ import ServiceCard from '@/components/ServiceCard';
 import GoldSparks from '@/components/GoldSparks';
 import HeroLivingRibbons from '@/components/HeroLivingRibbons';
 import HeroBannerText from '@/components/HeroBannerText';
+import HeroLogoRibbons from '@/components/HeroLogoRibbons';
 import { formatServiceNumber } from '@/lib/catalog';
 import {
   HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SKILLS, HOME_TOOLS,
@@ -57,7 +58,7 @@ const Index = () => {
 
         <div className="relative z-10 w-full text-center px-4">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
-            <div className="relative">
+            <div className="relative" data-ribbon-origin>
               <Sparkles count={24} />
               <TGLogo size="lg" />
             </div>
@@ -91,6 +92,7 @@ const Index = () => {
               <HeroBannerText />
             </div>
           </motion.div>
+          <HeroLogoRibbons />
 
           <motion.div
             className="mx-auto mt-6 flex max-w-3xl flex-col gap-4"

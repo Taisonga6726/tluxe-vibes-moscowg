@@ -41,6 +41,10 @@ const Typed = ({ term, rest }: { term: string; rest: string }) => {
     <p ref={ref} className="home-banner-note" aria-label={full}>
       {part(true)}
       {part(false)}
+      <span className="home-typed-underline" aria-hidden="true" style={{ transform: `scaleX(${count / full.length})` }} />
+      <span className="home-note-sparks" aria-hidden="true">
+        {Array.from({ length: 4 }, (_, k) => <span key={k} className="home-spark" />)}
+      </span>
     </p>
   );
 };
@@ -50,7 +54,9 @@ const HeroBannerText = () => {
   const words = HOME_BANNER.headline.split(' ');
   return (
     <div className="home-banner-text">
-      <span className="home-banner-vibe" aria-hidden="true">{HOME_BANNER.vibe.split(' ').map(part => <span key={part}>{part}</span>)}</span>
+      <span className="home-banner-vibe" aria-hidden="true">{HOME_BANNER.vibe.split(' ').map(part => (
+          <span key={part} className="home-vibe-word" data-text={part}><span className="home-vibe-face">{part}</span></span>
+        ))}</span>
       <span className="home-banner-vibe-line" aria-hidden="true" />
       <p className="home-banner-headline" aria-label={`${HOME_BANNER.headline} ${HOME_BANNER.headlineJoin} ${HOME_BANNER.headlineAccent}`}>
         <span aria-hidden="true">
