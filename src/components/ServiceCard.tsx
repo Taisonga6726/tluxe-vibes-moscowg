@@ -13,7 +13,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
 
   return (
     <motion.article
-      className="group relative flex flex-col rounded-lg overflow-hidden glossy-black border border-border hover:border-primary/50 transition-all duration-500"
+      className="home-card group relative flex flex-col rounded-lg overflow-hidden"
       whileHover={{ y: -4 }}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -43,7 +43,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
           <h3 className="font-display text-xl text-foreground hover:text-primary transition-colors">{service.name}</h3>
         </Link>
 
-        <p className="text-sm text-muted-foreground font-body leading-relaxed">{service.description}</p>
+        <p className="text-sm text-foreground/80 font-body leading-relaxed">{service.description}</p>
 
         {blocks.length > 0 && (
           <dl className="flex flex-col gap-3 pt-4 border-t border-border/50">

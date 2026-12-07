@@ -19,7 +19,7 @@ const Header = () => {
         <Link to="/" className="flex min-w-0 items-center gap-3">
           <TGLogo size="sm" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="brand-header-title font-display text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-gold-gradient-3d">
+            <span className="brand-header-title font-display text-sm font-semibold italic tracking-wide text-gold-gradient-3d">
               Искусство технологий
             </span>
             <span className="hidden sm:block font-body text-[0.7rem] font-light tracking-wider text-muted-foreground">

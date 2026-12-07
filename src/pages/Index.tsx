@@ -8,6 +8,7 @@ import Sparkles from '@/components/Sparkles';
 import DiamondIcon from '@/components/DiamondIcon';
 import { Button } from '@/components/ui/button';
 import ServiceCard from '@/components/ServiceCard';
+import heroPortrait from '@/assets/home/tanya-gaiduk-art-of-technology.jpg.asset.json';
 
 const Index = () => {
   const { data: services } = useQuery({
@@ -27,10 +28,10 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden glossy-black">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden glossy-black pt-24 pb-16">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsla(43,80%,55%,0.08)_0%,_transparent_70%)]" />
         
-        <div className="relative z-10 text-center px-4">
+        <div className="relative z-10 w-full text-center px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -42,14 +43,22 @@ const Index = () => {
             </div>
           </motion.div>
 
-          <motion.h1
-            className="mt-8 font-display text-4xl md:text-6xl font-bold text-gold-gradient-3d leading-tight"
+          <h1 className="sr-only">Таня Гайдук — специалист по работе с ИИ. Искусство технологий</h1>
+
+          <motion.div
+            className="home-hero-frame mx-auto mt-8 w-full max-w-5xl overflow-hidden rounded-lg"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
           >
-            Luxury Digital Services
-          </motion.h1>
+            <img
+              src={heroPortrait.url}
+              alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий. Создаю сайты, интерфейсы и digital-проекты"
+              width={1659}
+              height={948}
+              className="block h-auto w-full"
+            />
+          </motion.div>
 
           <motion.p
             className="mt-4 text-lg md:text-xl text-muted-foreground font-body font-light max-w-2xl mx-auto tracking-wide"
@@ -80,14 +89,14 @@ const Index = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            Почему выбирают нас
+            Почему выбирают меня
           </motion.h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {reasons.map((r, i) => (
               <motion.div
                 key={r.title}
-                className="p-8 rounded-lg glossy-black border border-border hover:border-primary/40 transition-all duration-500 group"
+                className="home-card p-8 rounded-lg group"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -97,7 +106,7 @@ const Index = () => {
                   <r.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="font-display text-xl text-foreground mb-3">{r.title}</h3>
-                <p className="text-sm text-muted-foreground font-body leading-relaxed">{r.desc}</p>
+                <p className="text-sm text-foreground/80 font-body leading-relaxed">{r.desc}</p>
               </motion.div>
             ))}
           </div>

@@ -31,3 +31,7 @@
 ## Navigation and page titles
 - Scroll reset on forward navigation lives only in `src/components/ScrollToTop.tsx` (skips browser Back/Forward); pages do not reset scroll themselves. Why: every new page opens from the top without breaking Back.
 - Site-level title, description and language live in `index.html`; each page sets its tab title through `usePageTitle`. Why: crawlers read only the static head, visitors see the page name in the tab.
+
+## Home page
+- Home cards (reasons and `ServiceCard`) use the `.home-card` surface and `--home-card-*` tokens in `src/index.css`, separate from catalog tokens. Why: the home page keeps its own dark-turquoise gold look without coupling to catalog wrappers.
+- The hero image is a CDN asset pointer in `src/assets/home/`; the page keeps a visually hidden `h1` because the heading text is baked into the image. Why: the owner's banner replaces the text title without losing the page heading.
