@@ -233,8 +233,8 @@
 .home-banner-art {
   position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, black 7%, black 93%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, hsl(0 0% 0% / .55) 9%, black 22%, black 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, hsl(0 0% 0% / .55) 9%, black 22%, black 93%, transparent);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -320,8 +320,24 @@
 }
 .brand-round-icon svg { width: 50%; height: 50%; stroke-width: 1.4; filter: drop-shadow(0 1px 1px hsl(var(--button-ink) / .8)); }
 .brand-round-icon[data-size='lg'] { width: 4.75rem; }
+/* Travelling glint on the rim and twinkling stars, as on the home cards. */
+.brand-round-icon::before {
+  content: ''; position: absolute; inset: -5px; padding: 5px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from var(--home-ring-angle), transparent 0 8%, hsl(var(--button-gold-highlight)) 15%, hsl(0 0% 100%) 18%, hsl(var(--button-gold-highlight)) 21%, transparent 28% 58%, hsl(var(--button-gold-highlight) / .8) 66%, transparent 74%);
+  -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+  filter: drop-shadow(0 0 3px hsl(var(--gold-light)));
+  animation: home-ring-turn 5s linear infinite;
+}
+.brand-icon-sparks { position: absolute; inset: -5px; pointer-events: none; }
+.brand-icon-sparks .home-spark { width: 13px; height: 13px; background: radial-gradient(circle, hsl(0 0% 100%) 0 22%, hsl(var(--button-gold-highlight)) 60%); filter: drop-shadow(0 0 4px hsl(var(--gold-light))) drop-shadow(0 0 8px hsl(var(--gold) / .7)); }
+.brand-icon-sparks .home-spark:nth-child(1) { top: 2%; left: auto; right: 8%; bottom: auto; animation-delay: .3s; }
+.brand-icon-sparks .home-spark:nth-child(2) { top: auto; bottom: 6%; left: 4%; right: auto; width: 10px; height: 10px; animation-delay: 1.9s; }
+.brand-icon-sparks .home-spark:nth-child(3) { top: 44%; left: auto; right: -6%; bottom: auto; width: 8px; height: 8px; animation-delay: 2.8s; }
+@media (prefers-reduced-motion: reduce) { .brand-round-icon::before { animation: none; } }
 .contact-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2rem; list-style: none; padding: 0; }
-.contact-icons-link { display: flex; flex-direction: column; align-items: center; gap: .55rem; min-width: 5rem; font-family: 'Montserrat', sans-serif; font-size: .85rem; letter-spacing: .04em; color: inherit; }
+.contact-icons-link { display: flex; flex-direction: column; align-items: center; gap: .55rem; min-width: 5rem; font-family: 'Montserrat', sans-serif; font-size: .9rem; font-weight: 700; letter-spacing: .04em; color: inherit; }
 .contact-icons-link .brand-round-icon { transition: transform .25s, box-shadow .25s; }
 .contact-icons-link:hover .brand-round-icon, .contact-icons-link:focus-visible .brand-round-icon {
   transform: translateY(-3px);

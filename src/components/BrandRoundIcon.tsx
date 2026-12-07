@@ -33,7 +33,10 @@ const ICONS: Record<HomeIcon, ReactNode> = {
 
 /** Brand icon: a dark turquoise sphere in a gold rim with a gold sign, as on the owner's brand board. */
 const BrandRoundIcon = ({ name, size = 'md' }: { name: HomeIcon; size?: 'md' | 'lg' }) => (
-  <span className="brand-round-icon" data-size={size} aria-hidden="true">{ICONS[name]}</span>
+  <span className="brand-round-icon" data-size={size} aria-hidden="true">
+    {ICONS[name]}
+    <span className="brand-icon-sparks">{[0, 1, 2].map(i => <span key={i} className="home-spark" />)}</span>
+  </span>
 );
 
 export default BrandRoundIcon;

@@ -17,7 +17,7 @@ import { formatFromPrice, formatServiceNumber } from '@/lib/catalog';
 import {
   type HomeIcon, HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SERVICES_LEAD, HOME_SERVICES_ACTION, HOME_SKILLS, HOME_TOOLS,
 } from '@/lib/home';
-import heroBanner from '@/assets/home/tanya-gaiduk-hero-sea-sunset.jpg.asset.json';
+import heroBanner from '@/assets/home/tanya-gaiduk-hero-night-city.jpg.asset.json';
 
 const fadeUp = (i = 0) => ({
   initial: { opacity: 0, y: 20 },
