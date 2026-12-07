@@ -15,7 +15,9 @@ import { formatFromPrice, formatServiceNumber } from '@/lib/catalog';
 import {
   type HomeIcon, HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SERVICES_LEAD, HOME_SERVICES_ACTION, HOME_SKILLS, HOME_TOOLS,
 } from '@/lib/home';
-import heroBanner from '@/assets/home/tanya-gaiduk-hero-sea-terrace.jpg.asset.json';
+import heroBanner from '@/assets/home/tanya-gaiduk-hero-sea-fuchsia.jpg.asset.json';
+import heroZones from '@/assets/home/hero-sea-zones.png.asset.json';
+import HeroLivingScene from '@/components/HeroLivingScene';
 
 const fadeUp = (i = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -72,9 +74,10 @@ const Index = () => {
                 src={heroBanner.url}
                 alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий"
                 width={2200}
-                height={1238}
+                height={1058}
                 className="block h-auto w-full"
               />
+              <HeroLivingScene src={heroBanner.url} zones={heroZones.url} />
               <span className="home-banner-orb" aria-hidden="true" />
               <span className="home-banner-glint" aria-hidden="true" />
               <span className="home-banner-sparks" aria-hidden="true">
@@ -87,6 +90,11 @@ const Index = () => {
               <TGLogo size="lg" />
             </div>
             <HeroBannerText />
+          </motion.div>
+
+          <motion.div className="mx-auto mt-8 max-w-xl px-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }}>
+            <SectionTitle>{HOME_ABOUT.title}</SectionTitle>
+            <p className="mt-4 font-body text-sm uppercase tracking-[0.2em] text-primary/80">{HOME_ABOUT.subtitle}</p>
           </motion.div>
 
           <motion.div
@@ -109,9 +117,7 @@ const Index = () => {
       {/* About the project */}
       <section className="home-section">
         <div className="container mx-auto">
-          <SectionTitle>{HOME_ABOUT.title}</SectionTitle>
-          <p className="mt-4 text-center font-body text-sm uppercase tracking-[0.2em] text-primary/80">{HOME_ABOUT.subtitle}</p>
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {HOME_ABOUT.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} icon={c.icon} index={i} />)}
           </div>
           <Note>{HOME_ABOUT.note}</Note>
