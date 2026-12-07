@@ -13,3 +13,4 @@
 - Home background: once on `.home-page`; `.home-section` only spaces. Why: seamless.
 - Home copy: `src/lib/home.ts`; services from `services` rows. Why: one source.
 - Gold text: thin dark edge, no extrusion/glow. Why: sharp.
+- Hero backdrop: sea-sunset view fading as a soft oval into teal; portrait pixels composited from the original, never regenerated; no large objects above the head. Why: owner's rule.

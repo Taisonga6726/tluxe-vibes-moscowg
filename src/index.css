@@ -259,13 +259,13 @@
 }
 @keyframes home-banner-glint { 0%, 55% { background-position: 150% 0; } 85%, 100% { background-position: -50% 0; } }
 .home-banner-sparks { position: absolute; inset: 0; pointer-events: none; }
-.home-banner-sparks .home-spark { width: 1.3cqw; height: 1.3cqw; min-width: 8px; min-height: 8px; }
+.home-banner-sparks .home-spark { width: 2.6cqw; height: 2.6cqw; min-width: 14px; min-height: 14px; filter: drop-shadow(0 0 6px hsl(var(--gold-light))) drop-shadow(0 0 14px hsl(var(--gold) / .7)); }
 .home-banner-sparks .home-spark:nth-child(1) { top: 58%; left: 17.5%; right: auto; bottom: auto; animation-delay: .2s; }
 .home-banner-sparks .home-spark:nth-child(2) { top: 62%; left: 22%; right: auto; bottom: auto; animation-delay: 1.6s; }
 .home-banner-sparks .home-spark:nth-child(3) { top: 33.5%; left: 83%; right: auto; bottom: auto; animation-delay: .9s; }
 .home-banner-sparks .home-spark:nth-child(4) { top: 71%; left: 6%; right: auto; bottom: auto; animation-delay: 2.4s; }
-.home-banner-sparks .home-spark:nth-child(5) { top: 77%; left: 31%; right: auto; bottom: auto; animation-delay: 1.2s; }
-.home-banner-sparks .home-spark:nth-child(6) { top: 7%; left: 55%; right: auto; bottom: auto; animation-delay: 3s; }
+.home-banner-sparks .home-spark:nth-child(5) { top: 76%; left: 41%; right: auto; bottom: auto; animation-delay: 1.2s; }
+.home-banner-sparks .home-spark:nth-child(6) { top: 30.5%; left: 42.3%; right: auto; bottom: auto; animation-delay: 3s; }
 .home-banner-sparks .home-spark:nth-child(7) { top: 69%; left: 71.5%; right: auto; bottom: auto; animation-delay: 2s; }
 /* Glowing line drawn under «Искусство технологий», which stays painted in the picture. */
 .home-banner-underline {
@@ -308,14 +308,14 @@
 @keyframes home-sunset-ripple { to { background-position: 0 .62cqw; } }
 @keyframes home-sunset-sway { 0%, 100% { transform: scaleX(.86); } 50% { transform: scaleX(1.08); } }
 
-/* Round brand icon: dark turquoise sphere, gold rim, gold sign. */
+/* Round brand icon: dark turquoise sphere, gold rim with turquoise and fuchsia arcs, thin gold sign. */
 .brand-round-icon {
-  display: inline-grid; place-items: center; flex: none; width: 3.25rem; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent;
+  display: inline-grid; place-items: center; flex: none; width: 3.25rem; aspect-ratio: 1; border-radius: 50%; border: 3px solid transparent;
   color: hsl(var(--button-gold-highlight));
-  background: radial-gradient(circle at 32% 24%, hsl(var(--home-arc-turquoise) / .75), hsl(var(--home-surface-mid)) 42%, hsl(var(--home-card-deep)) 88%) padding-box, var(--button-metal) border-box;
-  box-shadow: inset 0 2px 3px hsl(0 0% 100% / .35), inset 0 -4px 7px hsl(var(--button-ink) / .55), 0 0 0 1px hsl(var(--gold-dark) / .7), 0 4px 10px hsl(var(--button-ink) / .45), 0 0 14px hsl(var(--home-arc-turquoise) / .3);
+  background: radial-gradient(circle at 32% 24%, hsl(var(--home-arc-turquoise) / .75), hsl(var(--home-surface-mid)) 42%, hsl(var(--home-card-deep)) 88%) padding-box, conic-gradient(from 210deg, hsl(var(--gold-light)), hsl(var(--gold)) 22%, hsl(var(--home-arc-turquoise)) 34%, hsl(var(--gold-light)) 46%, hsl(var(--gold)) 68%, hsl(var(--home-arc-fuchsia)) 82%, hsl(var(--gold-light))) border-box;
+  box-shadow: inset 0 2px 3px hsl(0 0% 100% / .35), inset 0 -4px 7px hsl(var(--button-ink) / .55), 0 0 0 1px hsl(var(--gold-dark) / .7), 0 4px 10px hsl(var(--button-ink) / .45), -5px -4px 14px hsl(var(--home-arc-turquoise) / .4), 5px 5px 14px hsl(var(--home-arc-fuchsia) / .38);
 }
-.brand-round-icon svg { width: 46%; height: 46%; filter: drop-shadow(0 1px 1px hsl(var(--button-ink) / .8)); }
+.brand-round-icon svg { width: 48%; height: 48%; stroke-width: 1.5; filter: drop-shadow(0 1px 1px hsl(var(--button-ink) / .8)); }
 .brand-round-icon[data-size='lg'] { width: 4rem; }
 .contact-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 2rem; list-style: none; padding: 0; }
 .contact-icons-link { display: flex; flex-direction: column; align-items: center; gap: .55rem; min-width: 5rem; font-family: 'Montserrat', sans-serif; font-size: .85rem; letter-spacing: .04em; color: inherit; }
