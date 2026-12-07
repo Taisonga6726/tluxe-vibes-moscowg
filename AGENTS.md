@@ -35,11 +35,11 @@
 ## Home page
 - Home cards use `.home-card` and `--home-card-*` tokens, separate from catalog tokens. Why: home keeps its own look.
 - Hero picture: text-free CDN pointer; wording is live `HeroBannerText`, over it from 1024px, below otherwise. Why: text animates, readable.
-- Hero edge mask on `.home-banner-art`; card outline/glints CSS-only, reduced-motion safe. Why: owner's look.
-- Hero ribbons: `HeroLivingRibbons` warps only feathered ribbon zones, never portrait or name. Why: ribbons alive, person still.
-- Logo ribbons: `HeroLogoRibbons` maps banner-cut satin textures along a spline from logo to banner arcs. Why: same fabric as the banner.
-- Menu from `siteMenu` (`src/lib/home.ts`, tested): services only via «Каталог услуг». Why: no duplicate entry.
-- Hero `VIBE CODE` 3D: extrusion on a `data-text` copy under the gradient face. Why: clip-text can't carry shadows.
+- Hero edge mask on `.home-banner-art`; card glints CSS-only, reduced-motion safe. Why: owner's look.
+- Hero ribbons: `HeroLivingRibbons` warps only ribbon zones, never portrait or name. Why: person still.
+- Logo ribbons: `HeroLogoRibbons` maps banner-cut satin textures from logo to banner arcs. Why: same fabric.
+- Menu: `siteMenu` (`src/lib/home.ts`, tested), services only via «Каталог услуг». Why: no duplicate.
+- Hero `VIBE CODE` 3D: extrusion on a `data-text` copy under the face. Why: clip-text has no shadow.
 - Home background: once on `.home-page`; `.home-section` only spaces. Why: seamless.
 - Home copy: `src/lib/home.ts`; service text/prices from `services` rows. Why: one source.
 - Gold text: thin dark edge, no extrusion/glow. Why: sharp.
