@@ -37,7 +37,7 @@ const TextCard = ({ title, text, index, badge }: { title: string; text: string; 
 );
 
 const Note = ({ children }: { children: string }) => (
-  <p className="mx-auto mt-10 max-w-3xl text-center font-body text-base leading-relaxed text-foreground/80">{children}</p>
+  <p className="mx-auto mt-6 max-w-3xl text-center font-body text-base leading-relaxed text-foreground/80">{children}</p>
 );
 
 const Index = () => {
@@ -50,10 +50,9 @@ const Index = () => {
   });
 
   return (
-    <div className="min-h-screen">
+    <div className="home-page min-h-screen">
       {/* Hero */}
-      <section id="intro" className="relative min-h-screen flex items-center justify-center overflow-hidden glossy-black pt-24 pb-16">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsla(43,80%,55%,0.08)_0%,_transparent_70%)]" />
+      <section id="intro" className="relative flex items-center justify-center pt-24 pb-7 md:pb-10">
 
         <div className="relative z-10 w-full text-center px-4">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
@@ -94,18 +93,18 @@ const Index = () => {
             ))}
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="mt-10">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="mt-8">
             <Button asChild size="lg"><Link to="/catalog">Каталог услуг <ArrowRight className="w-4 h-4" /></Link></Button>
           </motion.div>
         </div>
       </section>
 
       {/* About the project */}
-      <section className="py-20 px-4">
+      <section className="home-section">
         <div className="container mx-auto">
           <SectionTitle>{HOME_ABOUT.title}</SectionTitle>
           <p className="mt-4 text-center font-body text-sm uppercase tracking-[0.2em] text-primary/80">{HOME_ABOUT.subtitle}</p>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
             {HOME_ABOUT.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} index={i} />)}
           </div>
           <Note>{HOME_ABOUT.note}</Note>
@@ -114,11 +113,11 @@ const Index = () => {
       </section>
 
       {/* What business gets: names and descriptions come from the catalog */}
-      <section id="business" className="scroll-mt-20 py-20 px-4 glossy-black">
+      <section id="business" className="scroll-mt-20 home-section">
         <div className="container mx-auto">
           <SectionTitle>{HOME_BUSINESS.title}</SectionTitle>
           <Note>{HOME_BUSINESS.lead}</Note>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {(services ?? []).map((s, i) => (
               <motion.div key={s.id} className="home-card rounded-lg" {...fadeUp(i)}>
                 <GoldSparks />
@@ -134,10 +133,10 @@ const Index = () => {
       </section>
 
       {/* Skills */}
-      <section className="py-20 px-4">
+      <section className="home-section">
         <div className="container mx-auto">
           <SectionTitle>{HOME_SKILLS.title}</SectionTitle>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {HOME_SKILLS.cards.map((c, i) => <TextCard key={c.title} title={c.title} text={c.text} index={i} />)}
           </div>
           <Note>{HOME_SKILLS.note}</Note>
@@ -145,10 +144,10 @@ const Index = () => {
       </section>
 
       {/* Process */}
-      <section className="py-20 px-4 glossy-black">
+      <section className="home-section">
         <div className="container mx-auto">
           <SectionTitle>{HOME_PROCESS.title}</SectionTitle>
-          <ol className="mt-12 grid list-none grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <ol className="mt-8 grid list-none grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {HOME_PROCESS.steps.map((c, i) => (
               <li key={c.title} className="[&>*]:h-full"><TextCard title={c.title} text={c.text} index={i} badge={String(i + 1).padStart(2, '0')} /></li>
             ))}
@@ -159,9 +158,9 @@ const Index = () => {
 
       {/* Services from the catalog */}
       {services && services.length > 0 && (
-        <section id="services" className="scroll-mt-20 py-20 px-4">
+        <section id="services" className="scroll-mt-20 home-section">
           <div className="container mx-auto">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <h2 className="font-display text-3xl text-3d-gold flex items-center gap-3">
                 <DiamondIcon className="w-5 h-5" />
                 {HOME_SERVICES_TITLE}
@@ -178,10 +177,10 @@ const Index = () => {
       )}
 
       {/* Tools */}
-      <section className="py-20 px-4 glossy-black">
+      <section className="home-section">
         <div className="container mx-auto">
           <SectionTitle>{HOME_TOOLS.title}</SectionTitle>
-          <ul className="mx-auto mt-10 flex max-w-4xl list-none flex-wrap justify-center gap-3">
+          <ul className="mx-auto mt-8 flex max-w-4xl list-none flex-wrap justify-center gap-3">
             {HOME_TOOLS.items.map(t => (
               <li key={t} className="rounded-full border border-primary/40 px-4 py-2 font-body text-sm text-foreground/85">{t}</li>
             ))}
@@ -190,7 +189,7 @@ const Index = () => {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="scroll-mt-20 py-20 px-4">
+      <section id="contact" className="scroll-mt-20 home-section">
         <motion.div className="home-card mx-auto max-w-4xl rounded-lg p-8 md:p-12 text-center" {...fadeUp()}>
           <GoldSparks />
           <h2 className="font-display text-3xl md:text-4xl text-3d-gold">{HOME_CONTACT.title}</h2>
