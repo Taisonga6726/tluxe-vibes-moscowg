@@ -31,10 +31,16 @@ const ICONS: Record<HomeIcon, ReactNode> = {
   max: glyph(<path fillRule="evenodd" d="M12 3a9 9 0 0 1 0 18 8.9 8.9 0 0 1-4.3-1.1L3.6 21l1-4.2A9 9 0 0 1 12 3Zm0 4.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Z" />),
 };
 
+/** The owner's satin brand icons (CDN pointers named brand-icon-<sign>.png); signs without one fall back to the drawn sign. */
+const pointers = import.meta.glob<{ url: string }>('@/assets/icons/brand-icon-*.png.asset.json', { eager: true, import: 'default' });
+const IMAGES: Partial<Record<HomeIcon, string>> = Object.fromEntries(
+  Object.entries(pointers).map(([path, p]) => [path.match(/brand-icon-(.+)\.png\.asset\.json$/)![1], p.url]),
+);
+
 /** Brand icon: a dark turquoise sphere in a gold rim with a gold sign, as on the owner's brand board. */
 const BrandRoundIcon = ({ name, size = 'md' }: { name: HomeIcon; size?: 'md' | 'lg' }) => (
   <span className="brand-round-icon" data-size={size} aria-hidden="true">
-    {ICONS[name]}
+    {IMAGES[name] ? <img src={IMAGES[name]} alt="" loading="lazy" decoding="async" /> : ICONS[name]}
     <span className="brand-icon-sparks">{[0, 1, 2].map(i => <span key={i} className="home-spark" />)}</span>
   </span>
 );

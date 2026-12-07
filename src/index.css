@@ -228,6 +228,23 @@
   pointer-events: none;
   background: radial-gradient(ellipse at center, hsl(var(--home-hero-teal) / .85), hsl(var(--home-hero-teal) / .45) 45%, transparent 72%);
 }
+/* High ceiling: the golden hall light rises from the banner up to the logo as a tall vault. */
+.home-hero-vault {
+  position: absolute; left: 53%; top: -15rem; bottom: 66%; width: 46%; transform: translateX(-50%); z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 100% at 50% 100%, hsl(var(--gold-light) / .5), hsl(var(--gold) / .26) 42%, transparent 74%),
+    radial-gradient(ellipse 60% 92% at 50% 100%, hsl(var(--gold) / .22), hsl(var(--gold-dark) / .12) 50%, transparent 76%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, black 30%);
+  mask-image: linear-gradient(180deg, transparent, black 30%);
+}
+.home-hero-vault::before, .home-hero-vault::after {
+  content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); border: 1px solid hsl(var(--gold-light) / .34); border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0; box-shadow: 0 -6px 18px hsl(var(--gold) / .18), inset 0 8px 20px hsl(var(--gold) / .12);
+  -webkit-mask-image: linear-gradient(180deg, black 35%, transparent 96%);
+  mask-image: linear-gradient(180deg, black 35%, transparent 96%);
+}
+.home-hero-vault::before { width: 74%; height: 90%; }
+.home-hero-vault::after { width: 44%; height: 72%; border-color: hsl(var(--gold-light) / .22); }
 /* Live hero banner: text-free picture, living ribbons, glowing orb, glints and live text. */
 .home-banner { position: relative; container-type: inline-size; }
 .home-banner-art {
@@ -308,21 +325,22 @@
 @keyframes home-sunset-ripple { to { background-position: 0 .62cqw; } }
 @keyframes home-sunset-sway { 0%, 100% { transform: scaleX(.86); } 50% { transform: scaleX(1.08); } }
 
-/* Round brand icon: dark turquoise sphere, thick bevelled gold rim with a fuchsia arc lower right and turquoise upper left, glossy highlight, thin gold sign. */
+/* Round brand icon: dark turquoise sphere, thin gold rim with a fuchsia arc lower right and turquoise upper left, glossy highlight, thin gold sign. */
 .brand-round-icon {
-  position: relative; display: inline-grid; place-items: center; flex: none; width: 4rem; aspect-ratio: 1; border-radius: 50%; border: 5px solid transparent;
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 4.5rem; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent;
   color: hsl(var(--button-gold-highlight));
   background:
     radial-gradient(ellipse 62% 38% at 50% 14%, hsl(0 0% 100% / .34), transparent 70%) padding-box,
     radial-gradient(circle at 50% 38%, hsl(var(--home-surface-mid)), hsl(var(--home-card-deep)) 78%) padding-box,
     conic-gradient(from 0deg, hsl(var(--gold-light)), hsl(var(--gold)) 12%, hsl(var(--gold-light)) 24%, hsl(var(--home-arc-fuchsia)) 32%, hsl(var(--home-arc-fuchsia)) 46%, hsl(var(--gold)) 54%, hsl(var(--gold-light)) 64%, hsl(var(--gold-dark)) 72%, hsl(var(--home-arc-turquoise)) 82%, hsl(var(--gold-light)) 92%, hsl(var(--gold-light))) border-box;
-  box-shadow: inset 0 0 0 1px hsl(var(--gold-light) / .9), inset 0 3px 5px hsl(var(--button-ink) / .6), inset 0 -5px 9px hsl(var(--button-ink) / .55), 0 0 0 1px hsl(var(--gold-dark) / .8), 0 5px 12px hsl(var(--button-ink) / .5), -4px -4px 14px hsl(var(--home-arc-turquoise) / .35), 5px 6px 16px hsl(var(--home-arc-fuchsia) / .45);
+  box-shadow: inset 0 3px 5px hsl(var(--button-ink) / .6), inset 0 -5px 9px hsl(var(--button-ink) / .55), 0 5px 12px hsl(var(--button-ink) / .5), -4px -4px 14px hsl(var(--home-arc-turquoise) / .35), 5px 6px 16px hsl(var(--home-arc-fuchsia) / .45);
 }
 .brand-round-icon svg { width: 50%; height: 50%; stroke-width: 1.4; filter: drop-shadow(0 1px 1px hsl(var(--button-ink) / .8)); }
-.brand-round-icon[data-size='lg'] { width: 4.75rem; }
+.brand-round-icon img { width: 84%; height: 84%; object-fit: contain; filter: drop-shadow(0 2px 3px hsl(var(--button-ink) / .7)); }
+.brand-round-icon[data-size='lg'] { width: 5.25rem; }
 /* Travelling glint on the rim and twinkling stars, as on the home cards. */
 .brand-round-icon::before {
-  content: ''; position: absolute; inset: -5px; padding: 5px; border-radius: 50%; pointer-events: none;
+  content: ''; position: absolute; inset: -2px; padding: 2px; border-radius: 50%; pointer-events: none;
   background: conic-gradient(from var(--home-ring-angle), transparent 0 8%, hsl(var(--button-gold-highlight)) 15%, hsl(0 0% 100%) 18%, hsl(var(--button-gold-highlight)) 21%, transparent 28% 58%, hsl(var(--button-gold-highlight) / .8) 66%, transparent 74%);
   -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
   -webkit-mask-composite: xor;
@@ -330,7 +348,7 @@
   filter: drop-shadow(0 0 3px hsl(var(--gold-light)));
   animation: home-ring-turn 5s linear infinite;
 }
-.brand-icon-sparks { position: absolute; inset: -5px; pointer-events: none; }
+.brand-icon-sparks { position: absolute; inset: -2px; pointer-events: none; }
 .brand-icon-sparks .home-spark { width: 13px; height: 13px; background: radial-gradient(circle, hsl(0 0% 100%) 0 22%, hsl(var(--button-gold-highlight)) 60%); filter: drop-shadow(0 0 4px hsl(var(--gold-light))) drop-shadow(0 0 8px hsl(var(--gold) / .7)); }
 .brand-icon-sparks .home-spark:nth-child(1) { top: 2%; left: auto; right: 8%; bottom: auto; animation-delay: .3s; }
 .brand-icon-sparks .home-spark:nth-child(2) { top: auto; bottom: 6%; left: 4%; right: auto; width: 10px; height: 10px; animation-delay: 1.9s; }
@@ -341,7 +359,7 @@
 .contact-icons-link .brand-round-icon { transition: transform .25s, box-shadow .25s; }
 .contact-icons-link:hover .brand-round-icon, .contact-icons-link:focus-visible .brand-round-icon {
   transform: translateY(-3px);
-  box-shadow: inset 0 2px 3px hsl(0 0% 100% / .45), inset 0 -4px 7px hsl(var(--button-ink) / .5), 0 0 0 1px hsl(var(--gold-light)), 0 8px 14px hsl(var(--button-ink) / .5), 0 0 22px hsl(var(--gold-light) / .6);
+  box-shadow: inset 0 2px 3px hsl(0 0% 100% / .45), inset 0 -4px 7px hsl(var(--button-ink) / .5), 0 8px 14px hsl(var(--button-ink) / .5), 0 0 22px hsl(var(--gold-light) / .6);
 }
 .contact-icons-link:hover .contact-icons-label { color: hsl(var(--gold-light)); }
 @media (prefers-reduced-motion: reduce) { .contact-icons-link .brand-round-icon { transition: none; } }
