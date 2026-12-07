@@ -33,12 +33,12 @@
 - Site-level title, description and language live in `index.html`; each page sets its tab title through `usePageTitle`. Why: crawlers read only the static head, visitors see the page name in the tab.
 
 ## Home page
-- Home cards (reasons and `ServiceCard`) use the `.home-card` surface and `--home-card-*` tokens in `src/index.css`, separate from catalog tokens. Why: the home page keeps its own dark-turquoise gold look without coupling to catalog wrappers.
-- Hero picture: text-free CDN pointer (name block painted); wording is live text in `HeroBannerText`, over the picture from 1024px, below it otherwise. Why: text animates, stays readable.
+- Home cards use `.home-card` and `--home-card-*` tokens, separate from catalog tokens. Why: home keeps its own look.
+- Hero picture: text-free CDN pointer; wording is live `HeroBannerText`, over it from 1024px, below otherwise. Why: text animates, readable.
 - Hero edge mask on `.home-banner-art`; card outline/glints CSS-only, reduced-motion safe. Why: owner's look.
 - Hero ribbons: `HeroLivingRibbons` warps only feathered ribbon zones, never portrait or name. Why: ribbons alive, person still.
-- Logo ribbons: `HeroLogoRibbons` canvas draws token-coloured strands from the measured logo into the banner's arc points; non-interactive, paused offscreen/hidden, static for reduced motion. Why: ornament starts at the logo.
-- Hero `VIBE CODE` is raised: extrusion on a `data-text` copy under the gradient face; note line types left-aligned. Why: clip-text can't carry shadows; typing reads left to right.
+- Logo ribbons: `HeroLogoRibbons` canvas, token colours, from measured logo into banner arcs. Why: ornament starts at the logo.
+- Hero `VIBE CODE` 3D: extrusion on a `data-text` copy under the gradient face. Why: clip-text can't carry shadows.
 - Home background: once on `.home-page`; `.home-section` only spaces. Why: seamless.
 - Home copy: `src/lib/home.ts`; service text/prices from `services` rows. Why: one source.
 - Gold text: thin dark edge, no extrusion/glow. Why: sharp.
