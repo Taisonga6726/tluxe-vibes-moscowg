@@ -116,9 +116,9 @@ function LivingRibbons() {
   );
 }
 
-export default function BrandSilkBackground() {
+export default function BrandSilkBackground({ className = '' }: { className?: string }) {
   return (
-    <div className="brand-silk-background" aria-hidden="true">
+    <div className={`brand-silk-background ${className}`.trim()} aria-hidden="true">
       <div className="brand-silk-viewport">
         {['left', 'right'].map(side => (
           <div key={side} className={`brand-silk-edge brand-silk-${side}`}>

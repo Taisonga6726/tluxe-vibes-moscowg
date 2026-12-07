@@ -8,6 +8,9 @@ import Sparkles from '@/components/Sparkles';
 import DiamondIcon from '@/components/DiamondIcon';
 import { Button } from '@/components/ui/button';
 import ServiceCard from '@/components/ServiceCard';
+import GoldSparks from '@/components/GoldSparks';
+import BrandSilkBackground from '@/components/BrandSilkBackground';
+import '@/styles/catalog.css';
 import heroPortrait from '@/assets/home/tanya-gaiduk-art-of-technology.jpg.asset.json';
 
 const Index = () => {
@@ -30,6 +33,7 @@ const Index = () => {
       {/* Hero */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden glossy-black pt-24 pb-16">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_hsla(43,80%,55%,0.08)_0%,_transparent_70%)]" />
+        <BrandSilkBackground className="home-silk" />
         
         <div className="relative z-10 w-full text-center px-4">
           <motion.div
@@ -46,7 +50,7 @@ const Index = () => {
           <h1 className="sr-only">Таня Гайдук — специалист по работе с ИИ. Искусство технологий</h1>
 
           <motion.div
-            className="home-hero-frame mx-auto mt-8 w-full max-w-5xl overflow-hidden rounded-lg"
+            className="home-hero-blend relative mx-auto mt-8 w-full max-w-6xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.8 }}
@@ -56,7 +60,7 @@ const Index = () => {
               alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий. Создаю сайты, интерфейсы и digital-проекты"
               width={1659}
               height={948}
-              className="block h-auto w-full"
+              className="home-hero-image block h-auto w-full"
             />
           </motion.div>
 
@@ -102,6 +106,7 @@ const Index = () => {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 }}
               >
+                <GoldSparks />
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-5 group-hover:glow-gold transition-all duration-500">
                   <r.icon className="w-6 h-6 text-primary" />
                 </div>

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Images } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import GoldSparks from '@/components/GoldSparks';
 import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catalog';
 import type { Tables } from '@/integrations/supabase/types';
 
@@ -20,6 +21,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
       transition={{ duration: 0.4 }}
     >
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 glow-gold rounded-lg pointer-events-none" />
+      <GoldSparks />
 
       {service.image_url && (
         <Link to={`/service/${service.id}`} className="relative block h-44 overflow-hidden">

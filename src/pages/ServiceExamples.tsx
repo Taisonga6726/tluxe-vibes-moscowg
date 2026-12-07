@@ -114,17 +114,19 @@ const ServiceExamples = () => {
           </div>
         )}
         {cases.length > 0 && (
-          <nav aria-label="Навигация по услугам" className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-stretch sm:justify-between">
-            <Button asChild variant="outline" className="brand-back-button h-auto min-h-11 whitespace-normal px-6 py-3 font-body">
+          <nav aria-label="Навигация по услугам" className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <Button asChild variant="outline" className="brand-back-button h-11 px-6 font-body">
               <Link to="/catalog"><ArrowLeft className="w-4 h-4 shrink-0" /> Назад в каталог</Link>
             </Button>
             {next && (
-              <Button asChild className="h-auto min-h-11 whitespace-normal px-6 py-3 text-left font-body">
-                <Link to={`/service/${next.id}/examples`}>
-                  <span>Следующая услуга: {next.name}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </Link>
-              </Button>
+              <div className="flex flex-col gap-2 sm:items-end">
+                <p id="next-service-name" className="font-body text-sm leading-snug text-foreground/80 sm:max-w-md sm:text-right">{next.name}</p>
+                <Button asChild className="h-11 px-6 font-body">
+                  <Link to={`/service/${next.id}/examples`} aria-describedby="next-service-name">
+                    Следующая услуга <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
+                </Button>
+              </div>
             )}
           </nav>
         )}

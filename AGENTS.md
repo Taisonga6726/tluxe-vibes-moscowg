@@ -13,7 +13,7 @@
 - All live-page actions use the shared Button variants and global button tokens; page wrappers must not override button colours. Why: primary, secondary and icon actions remain visually consistent across dark and light surfaces.
 - Catalog and portfolio visual styles are scoped to their page wrappers; shared service cards and home-page branding stay independent. Why: one brand system across the catalog-to-case flow without restyling the home page.
 - Use BrandServiceIcon for numbered service imagery and BrandPortfolioHeader for examples/case headers. Why: new cases inherit consistent brand presentation without per-case layout changes.
-- Use BrandSilkBackground only inside catalog/portfolio wrappers, with noninteractive sticky decorative layers and reduced-motion fallback. Why: continuous edge ornament stays behind content without affecting other pages or controls.
+- Use BrandSilkBackground only inside catalog/portfolio wrappers and the home hero (with the `home-silk` class), with noninteractive sticky decorative layers and reduced-motion fallback. Why: continuous edge ornament stays behind content without affecting other pages or controls.
 - Share light-card surface and text tokens across catalog, service detail and portfolio wrappers, with ornament composited above the page background and below content. Why: all catalog-to-case transitions remain visually consistent without changing the global theme.
 - Public pages read only `services` rows with `is_active = true`, ordered by `number`; a retired service is hidden with `is_active = false`, never deleted. Why: old rows are kept as source material.
 - Price format, service numbering, shown blocks, the turnkey offer and the price note live in `src/lib/catalog.ts` with tests. Why: the owner's display rules must not regress.
@@ -35,3 +35,4 @@
 ## Home page
 - Home cards (reasons and `ServiceCard`) use the `.home-card` surface and `--home-card-*` tokens in `src/index.css`, separate from catalog tokens. Why: the home page keeps its own dark-turquoise gold look without coupling to catalog wrappers.
 - The hero image is a CDN asset pointer in `src/assets/home/`; the page keeps a visually hidden `h1` because the heading text is baked into the image. Why: the owner's banner replaces the text title without losing the page heading.
+- The home hero picture blends into the page with an edge mask and no frame; the animated gold outline and glints of home cards are CSS-only (`.home-card::after`, `GoldSparks`) with a reduced-motion fallback. Why: the owner wants the picture inside the background, not laid over it, and luxury gold motion on cards.

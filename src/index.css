@@ -34,6 +34,7 @@
 
     --radius: 0.5rem;
 
+    --home-hero-teal: 186 62% 15%;
     --home-card-deep: 182 70% 10%;
     --home-card-mid: 184 78% 16%;
     --home-card-light: 182 66% 21%;
@@ -199,11 +200,6 @@
   .home-card:hover { border-color: hsl(var(--gold-light) / .85); box-shadow: inset 0 1px 0 hsl(var(--gold-light) / .5), 0 14px 30px hsl(var(--home-card-deep) / .7), 0 0 18px hsl(var(--gold) / .25); }
   .home-card:hover::before { background-position: 80% 0; }
   @media (prefers-reduced-motion: reduce) { .home-card::before { transition: none; } }
-  .home-hero-frame {
-    border: 1px solid hsl(var(--gold) / .55);
-    box-shadow: 0 0 0 1px hsl(var(--home-card-deep)), 0 18px 50px hsl(var(--home-card-deep) / .8), 0 0 40px hsl(var(--gold) / .22);
-  }
-
   /* Small header wordmark: same gold lettering as the logo, shallower relief for small sizes. */
   .brand-header-title {
     filter: drop-shadow(0 1px 0 hsl(var(--gold-dark)))
@@ -246,4 +242,70 @@
       transparent 60%
     );
   }
+}
+
+/* Home hero: the owner's picture dissolves into the page instead of sitting on it as a slab. */
+.home-hero-blend::before {
+  content: '';
+  position: absolute;
+  inset: -14% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, hsl(var(--home-hero-teal) / .85), hsl(var(--home-hero-teal) / .45) 45%, transparent 72%);
+}
+.home-hero-image {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, black 7%, black 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent), linear-gradient(180deg, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+/* Home hero ribbons fill the whole first screen rather than sticking to the viewport. */
+.home-silk .brand-silk-viewport { position: absolute; inset: 0; height: auto; }
+.home-silk .brand-silk-edge { width: clamp(64px, 7vw, 110px); }
+@media (max-width: 640px) { .home-silk .brand-silk-edge { width: 22px; opacity: .8; } }
+
+/* Home cards: a gold light travelling round the outline, with twinkling glints. */
+@property --home-ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.home-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--home-ring-angle), hsl(var(--gold-dark) / .5), hsl(var(--gold)) 12%, hsl(var(--button-gold-highlight)) 18%, hsl(var(--gold)) 24%, hsl(var(--gold-dark) / .5) 38%, hsl(var(--gold-dark) / .5) 50%, hsl(var(--gold)) 62%, hsl(var(--button-gold-highlight)) 68%, hsl(var(--gold)) 74%, hsl(var(--gold-dark) / .5) 88%, hsl(var(--gold-dark) / .5));
+  -webkit-mask: linear-gradient(black, black) content-box, linear-gradient(black, black);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black, black) content-box exclude, linear-gradient(black, black);
+  filter: drop-shadow(0 0 4px hsl(var(--gold) / .7));
+  animation: home-ring-turn 7s linear infinite;
+}
+@keyframes home-ring-turn { to { --home-ring-angle: 360deg; } }
+.home-sparks { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.home-spark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: hsl(var(--button-gold-highlight));
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 4px hsl(var(--gold-light)));
+  opacity: 0;
+  transform: scale(0);
+  animation: home-spark-twinkle 3.6s ease-in-out infinite;
+}
+.home-spark:nth-child(1) { top: -2px; left: 14%; }
+.home-spark:nth-child(2) { top: -2px; right: 22%; animation-delay: 1.1s; width: 9px; height: 9px; }
+.home-spark:nth-child(3) { top: 30%; right: -2px; animation-delay: 2.3s; }
+.home-spark:nth-child(4) { bottom: -2px; right: 12%; animation-delay: .6s; width: 14px; height: 14px; }
+.home-spark:nth-child(5) { bottom: -2px; left: 30%; animation-delay: 1.8s; width: 9px; height: 9px; }
+.home-spark:nth-child(6) { top: 62%; left: -2px; animation-delay: 2.9s; }
+@keyframes home-spark-twinkle {
+  0%, 60%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  75% { opacity: 1; transform: scale(1) rotate(45deg); }
+  90% { opacity: .4; transform: scale(.5) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-card::after { animation: none; }
+  .home-spark { animation: none; opacity: .8; transform: scale(.8); }
 }
