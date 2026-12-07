@@ -42,7 +42,7 @@ const ServiceCard = ({ service }: { service: Service }) => {
         </div>
 
         <Link to={`/service/${service.id}`}>
-          <h3 className="font-display text-xl text-foreground hover:text-primary transition-colors">{service.name}</h3>
+          <h3 className="home-card-title font-display text-xl">{service.name}</h3>
         </Link>
 
         <p className="text-sm text-foreground/80 font-body leading-relaxed">{service.description}</p>

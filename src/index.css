@@ -40,6 +40,7 @@
     --home-card-deep: 182 70% 10%;
     --home-card-mid: 184 78% 16%;
     --home-card-light: 182 66% 21%;
+    --home-card-heading: 43 90% 70%;
     --gold: 43 80% 55%;
     --gold-light: 43 90% 70%;
     --gold-dark: 43 70% 35%;
@@ -204,6 +205,7 @@
 
 /* Home hero: the owner's picture dissolves into the page instead of sitting on it as a slab. */
 /* One background for the whole home page; sections carry spacing only. */
+.home-card-title { color: hsl(var(--home-card-heading)); font-weight: 600; letter-spacing: .01em; }
 .home-page { background: hsl(var(--background)); overflow-x: clip; }
 .home-section { padding: 1.75rem 1rem; }
 @media (min-width: 768px) { .home-section { padding: 2.5rem 1rem; } }

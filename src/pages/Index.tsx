@@ -31,7 +31,7 @@ const TextCard = ({ title, text, index, badge }: { title: string; text: string; 
   <motion.div className="home-card p-7 rounded-lg" {...fadeUp(index)}>
     <GoldSparks />
     {badge && <span className="mb-3 block font-display text-3xl leading-none text-primary/60">{badge}</span>}
-    <h3 className="font-display text-xl text-foreground mb-3">{title}</h3>
+    <h3 className="home-card-title font-display text-xl mb-3">{title}</h3>
     <p className="text-sm text-foreground/85 font-body leading-relaxed">{text}</p>
   </motion.div>
 );
@@ -123,7 +123,7 @@ const Index = () => {
                 <GoldSparks />
                 <Link to={`/service/${s.id}`} className="relative z-[3] block h-full p-7">
                   <span className="mb-3 block font-display text-3xl leading-none text-primary/60">{formatServiceNumber(s.number)}</span>
-                  <h3 className="font-display text-xl text-foreground mb-3">{s.name}</h3>
+                  <h3 className="home-card-title font-display text-xl mb-3">{s.name}</h3>
                   <p className="text-sm text-foreground/85 font-body leading-relaxed">{s.description}</p>
                 </Link>
               </motion.div>
