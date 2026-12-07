@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import CatalogServiceCard from '@/components/CatalogServiceCard';
+import GoldSparks from '@/components/GoldSparks';
 import BrandSilkBackground from '@/components/BrandSilkBackground';
 import turnkeyGem from '@/assets/brand-icons/turnkey-gem.png.asset.json';
 import '@/styles/catalog.css';
@@ -52,8 +53,9 @@ const Catalog = () => {
 
             <section
               aria-labelledby="turnkey-title"
-              className="catalog-turnkey mt-10 px-4 py-8 md:px-8 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
+              className="catalog-turnkey relative mt-10 px-4 py-8 md:px-8 md:py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
             >
+              <GoldSparks light />
               <div className="min-w-0">
                 <h2 id="turnkey-title" className="font-display text-2xl md:text-3xl text-foreground flex items-start gap-3">
                   <img src={turnkeyGem.url} alt="" aria-hidden="true" width={40} height={40} className="brand-service-icon w-10 h-10 shrink-0 object-contain" />

@@ -56,7 +56,9 @@ export const HOME_PROCESS = {
   note: 'Полный цикл разработки цифровых продуктов, отдельные этапы реализации, доработка и добавление новых функций в действующие проекты. Объём работ, сроки, стоимость и условия сопровождения определяются при согласовании проекта.',
 };
 
-export const HOME_SERVICES_TITLE = 'Услуги по вайб-кодингу';
+export const HOME_SERVICES_TITLE = 'Каталог услуг';
+export const HOME_SERVICES_LEAD = 'Описание, состав работ и примеры по каждой услуге — в каталоге.';
+export const HOME_SERVICES_ACTION = 'Открыть каталог услуг';
 
 export const HOME_TOOLS = {
   title: 'Инструменты',
@@ -79,8 +81,11 @@ export const HOME_CONTACT = {
 };
 
 /** Header anchors shown on the home page only. */
-export const HOME_ANCHORS = [
-  { href: '#business', label: 'Для бизнеса' },
-  { href: '#services', label: 'Услуги' },
-  { href: '#contact', label: 'Контакты' },
+/** Site menu: one entry for services (the catalog page); anchors exist only on the home page. */
+export const CATALOG_LABEL = 'Каталог услуг';
+export const siteMenu = (onHome: boolean) => [
+  { to: '/', label: 'Главная' },
+  ...(onHome ? [{ href: '#business', label: 'Для бизнеса' }] : []),
+  { to: '/catalog', label: CATALOG_LABEL },
+  ...(onHome ? [{ href: '#contact', label: 'Контакты' }] : []),
 ];

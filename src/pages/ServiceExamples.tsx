@@ -7,6 +7,7 @@ import BrandPortfolioHeader from '@/components/BrandPortfolioHeader';
 import BrandServiceIcon from '@/components/BrandServiceIcon';
 import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
+import GoldSparks from '@/components/GoldSparks';
 import { formatServiceNumber, nextService } from '@/lib/catalog';
 import { visibleScreenshots } from '@/lib/cases';
 import { isUuid } from '@/lib/utils';
@@ -85,11 +86,12 @@ const ServiceExamples = () => {
               return (
                 <motion.article
                   key={c.id}
-                  className="group flex flex-col rounded-lg overflow-hidden brand-case-card transition-colors duration-500"
+                  className="group relative flex flex-col rounded-lg overflow-hidden brand-case-card transition-colors duration-500"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 }}
                 >
+                  <GoldSparks light />
                   {cover && (
                     <Link to={`/cases/${c.slug}`} className="block aspect-video overflow-hidden">
                       <img src={cover} alt={c.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />

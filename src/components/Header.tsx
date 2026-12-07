@@ -4,16 +4,12 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import TGLogo from './TGLogo';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HOME_ANCHORS } from '@/lib/home';
+import { siteMenu } from '@/lib/home';
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const anchors = useLocation().pathname === '/' ? HOME_ANCHORS : [];
-
-  const links = [
-    { to: '/', label: 'Главная' },
-    { to: '/catalog', label: 'Каталог' },
-  ];
+  const items = siteMenu(useLocation().pathname === '/');
+  const linkClass = 'font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors duration-300';
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-dark">
@@ -31,18 +27,9 @@ const Header = () => {
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
-          {links.map(l => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors duration-300"
-            >
-              {l.label}
-            </Link>
-          ))}
-          {anchors.map(a => (
-            <a key={a.href} href={a.href} className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors duration-300">{a.label}</a>
-          ))}
+          {items.map(item => 'to' in item
+            ? <Link key={item.label} to={item.to} className={linkClass}>{item.label}</Link>
+            : <a key={item.label} href={item.href} className={linkClass}>{item.label}</a>)}
         </nav>
 
         <Button variant="outline" size="icon" className="md:hidden" aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
@@ -59,19 +46,9 @@ const Header = () => {
             className="md:hidden overflow-hidden glass-dark border-t border-border"
           >
             <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
-              {links.map(l => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {l.label}
-                </Link>
-              ))}
-              {anchors.map(a => (
-                <a key={a.href} href={a.href} onClick={() => setMenuOpen(false)} className="font-body text-sm tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors">{a.label}</a>
-              ))}
+              {items.map(item => 'to' in item
+                ? <Link key={item.label} to={item.to} onClick={() => setMenuOpen(false)} className={linkClass}>{item.label}</Link>
+                : <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className={linkClass}>{item.label}</a>)}
             </div>
           </motion.nav>
         )}

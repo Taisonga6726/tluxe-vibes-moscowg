@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Images } from 'lucide-react';
 import BrandServiceIcon from '@/components/BrandServiceIcon';
+import GoldSparks from '@/components/GoldSparks';
 import { Button } from '@/components/ui/button';
 import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catalog';
 import type { Tables } from '@/integrations/supabase/types';
@@ -13,6 +14,7 @@ export default function CatalogServiceCard({ service }: { service: Tables<'servi
     <motion.article className="catalog-service group relative flex min-w-0 flex-col rounded-lg p-6 md:p-7"
       initial={reducedMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.35 }}>
+      <GoldSparks light />
       <div className="flex items-start justify-between gap-3">
         <span className="catalog-number font-display text-xl">{formatServiceNumber(service.number)}</span>
         <span className="catalog-price whitespace-nowrap font-display text-xl">{formatFromPrice(service.price)}</span>

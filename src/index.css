@@ -44,6 +44,7 @@
     --home-card-label: 182 62% 52%;
     --home-banner-cyan: 184 95% 68%;
     --gold: 43 80% 55%;
+    --spark-deep: 36 88% 36%;
     --gold-light: 43 90% 70%;
     --gold-dark: 43 70% 35%;
     --diamond: 200 30% 80%;
@@ -349,7 +350,7 @@
   }
   .home-banner-headline { left: 9.7cqw; top: 20.6%; width: 36cqw; font-size: 2.2cqw; line-height: 1.22; text-wrap: wrap; text-shadow: 0 .1cqw .3cqw hsl(var(--button-ink) / .6); }
   .home-banner-lead { left: 9.7cqw; top: 36%; width: 24.6cqw; max-width: none; font-size: 1.27cqw; line-height: 1.44; text-shadow: 0 .08cqw .25cqw hsl(var(--button-ink) / .7); }
-  .home-banner-note { left: 5cqw; width: 72cqw; top: 83%; max-width: none; font-size: 1.4cqw; line-height: 1.3; text-shadow: 0 .08cqw .25cqw hsl(var(--button-ink) / .85); }
+  .home-banner-note { left: 3.4cqw; right: 2cqw; top: 85.8%; max-width: none; font-size: 1.05cqw; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; text-shadow: 0 .08cqw .25cqw hsl(var(--button-ink) / .85); }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-banner-orb, .home-banner-glint, .home-banner-underline, .home-vibe-face, .home-banner-vibe-line, .home-banner-word, .home-banner-accent, .home-typed-caret, .home-typed-underline, .home-banner-note::before { animation: none; }
@@ -392,6 +393,14 @@
 .home-spark:nth-child(4) { bottom: -2px; right: 12%; animation-delay: .6s; width: 14px; height: 14px; }
 .home-spark:nth-child(5) { bottom: -2px; left: 30%; animation-delay: 1.8s; width: 9px; height: 9px; }
 .home-spark:nth-child(6) { top: 62%; left: -2px; animation-delay: 2.9s; }
+/* On light cards: deeper gold with a white core, kept inside the card edge. */
+.home-sparks-light { inset: 5px; }
+.home-sparks-light .home-spark {
+  width: 18px; height: 18px;
+  background: radial-gradient(circle, hsl(0 0% 100%) 0 14%, hsl(var(--gold)) 34%, hsl(var(--spark-deep)) 70%);
+  filter: drop-shadow(0 0 1px hsl(var(--spark-deep))) drop-shadow(0 0 5px hsl(var(--gold-light)));
+}
+.home-sparks-light .home-spark:nth-child(even) { width: 13px; height: 13px; }
 @keyframes home-spark-twinkle {
   0%, 60%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
   75% { opacity: 1; transform: scale(1) rotate(45deg); }

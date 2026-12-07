@@ -7,6 +7,7 @@ import { formatFromPrice, formatServiceNumber, serviceBlocks } from '@/lib/catal
 import { isUuid } from '@/lib/utils';
 import BrandSilkBackground from '@/components/BrandSilkBackground';
 import { Button } from '@/components/ui/button';
+import GoldSparks from '@/components/GoldSparks';
 import '@/styles/catalog.css';
 import { usePageTitle } from '@/hooks/use-page-title';
 
@@ -60,8 +61,9 @@ const ServiceDetail = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="brand-light-card rounded-lg p-5 sm:p-8 md:p-12"
+          className="brand-light-card relative rounded-lg p-5 sm:p-8 md:p-12"
         >
+          <GoldSparks light />
           <div className="flex items-start justify-between gap-4 mb-6">
             <span className="catalog-number font-display text-4xl leading-none">{formatServiceNumber(service.number)}</span>
             <span className="catalog-price font-display text-xl sm:text-2xl md:text-3xl whitespace-nowrap">{formatFromPrice(service.price)}</span>

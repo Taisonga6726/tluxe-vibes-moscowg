@@ -7,14 +7,13 @@ import TGLogo from '@/components/TGLogo';
 import Sparkles from '@/components/Sparkles';
 import DiamondIcon from '@/components/DiamondIcon';
 import { Button } from '@/components/ui/button';
-import ServiceCard from '@/components/ServiceCard';
 import GoldSparks from '@/components/GoldSparks';
 import HeroLivingRibbons from '@/components/HeroLivingRibbons';
 import HeroBannerText from '@/components/HeroBannerText';
 import HeroLogoRibbons from '@/components/HeroLogoRibbons';
-import { formatServiceNumber } from '@/lib/catalog';
+import { formatFromPrice, formatServiceNumber } from '@/lib/catalog';
 import {
-  HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SKILLS, HOME_TOOLS,
+  HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SERVICES_LEAD, HOME_SERVICES_ACTION, HOME_SKILLS, HOME_TOOLS,
 } from '@/lib/home';
 import heroBanner from '@/assets/home/tanya-gaiduk-hero-clean.jpg.asset.json';
 
@@ -172,18 +171,25 @@ const Index = () => {
       {services && services.length > 0 && (
         <section id="services" className="scroll-mt-20 home-section">
           <div className="container mx-auto">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-              <h2 className="font-display text-3xl text-3d-gold flex items-center gap-3">
-                <DiamondIcon className="w-5 h-5" />
-                {HOME_SERVICES_TITLE}
-              </h2>
-              <Link to="/catalog" className="text-primary font-body text-sm tracking-widest uppercase hover:text-gold-light transition-colors flex items-center gap-2 py-2">
-                Все услуги <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {services.map(s => <ServiceCard key={s.id} service={s} />)}
-            </div>
+            <SectionTitle>{HOME_SERVICES_TITLE}</SectionTitle>
+            <motion.div className="home-card mx-auto mt-8 max-w-3xl rounded-lg p-6 md:p-9" {...fadeUp()}>
+              <GoldSparks />
+              <p className="text-center font-body text-foreground/85">{HOME_SERVICES_LEAD}</p>
+              <ul className="mt-6 list-none divide-y divide-primary/20">
+                {services.map(s => (
+                  <li key={s.id}>
+                    <Link to={`/service/${s.id}`} className="group flex items-baseline gap-4 py-3">
+                      <span className="font-display text-lg text-primary/70">{formatServiceNumber(s.number)}</span>
+                      <span className="home-card-title min-w-0 flex-1 font-display text-lg leading-snug transition-colors group-hover:text-gold-light">{s.name}</span>
+                      <span className="whitespace-nowrap font-display text-lg text-primary">{formatFromPrice(s.price)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 text-center">
+                <Button asChild size="lg"><Link to="/catalog">{HOME_SERVICES_ACTION} <ArrowRight className="w-4 h-4" /></Link></Button>
+              </div>
+            </motion.div>
           </div>
         </section>
       )}
