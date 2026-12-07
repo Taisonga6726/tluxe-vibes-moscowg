@@ -2,10 +2,10 @@
 
 ## Home page
 - Home cards: `.home-card`, `--home-card-*` tokens, not catalog tokens. Why: own look.
-- Hero picture: text-free CDN pointer; live `HeroBannerText` over it from 1024px, below otherwise. Why: text animates.
-- Hero edge mask on `.home-banner-art`; card glints CSS-only, reduced-motion safe. Why: owner's look.
-- Hero ribbons: `HeroLivingRibbons` warps only ribbon zones, never portrait or name. Why: person still.
-- Logo ribbons: `HeroLogoRibbons` draws CSS-blurred token-colour strands; no gold body on the right. Why: glow, not bands.
+- Hero picture: full-bleed scene, text-free except the painted name; live `HeroBannerText` over it from 1024px, below otherwise. Why: text animates.
+- Hero scene has no frame or side fade, only a bottom dissolve on `.home-banner-art`; overlay positions are % of the scene and hidden below 1024px where it is cropped. Why: scene is the page backdrop.
+- Hero ribbons are painted in the scene; `HeroLivingRibbons`/`HeroLogoRibbons` are kept unimported. Why: they were tied to the old framed picture.
+- Hero logo: `.home-hero-logo` sits inside the scene under the ceiling from 1024px, above it otherwise. Why: owner wants the logo in the picture.
 - Contacts: `ContactIcons` on home and catalog, signs via `BrandRoundIcon`. Why: one row.
 - Home card surface: `--home-surface-*`, not `--home-card-*`. Why: VIBE extrusion uses the latter.
 - Menu: `siteMenu` (`src/lib/home.ts`, tested), services only via «Каталог услуг». Why: no duplicate.
@@ -13,6 +13,6 @@
 - Home background: once on `.home-page`; `.home-section` only spaces. Why: seamless.
 - Home copy: `src/lib/home.ts`; services from `services` rows. Why: one source.
 - Gold text: thin dark edge, no extrusion/glow. Why: sharp.
-- Hero backdrop: scene image only, never redraw the person (original pixels pasted back); no CSS-drawn arcs or top fade above the picture. Why: owner's rule.
+- Hero backdrop: never regenerate the person; paste original pixels, light-only colour fit allowed; no CSS-drawn arcs or top fade. Why: owner's rule.
 - Icon art: owner's satin PNG pointers `src/assets/icons/brand-icon-<sign>.png.asset.json`, picked up by name; drawn sign only where none exists. Why: add icons without code.
 - Round icons: thin rim; rim glint and stars live in `BrandRoundIcon`/`.brand-round-icon`, CSS-only. Why: every icon sparkles alike.

@@ -10,14 +10,12 @@ import { Button } from '@/components/ui/button';
 import GoldSparks from '@/components/GoldSparks';
 import BrandRoundIcon from '@/components/BrandRoundIcon';
 import ContactIcons from '@/components/ContactIcons';
-import HeroLivingRibbons from '@/components/HeroLivingRibbons';
 import HeroBannerText from '@/components/HeroBannerText';
-import HeroLogoRibbons from '@/components/HeroLogoRibbons';
 import { formatFromPrice, formatServiceNumber } from '@/lib/catalog';
 import {
   type HomeIcon, HOME_ABOUT, HOME_BUSINESS, HOME_CONTACT, HOME_INTRO, HOME_PROCESS, HOME_SERVICES_TITLE, HOME_SERVICES_LEAD, HOME_SERVICES_ACTION, HOME_SKILLS, HOME_TOOLS,
 } from '@/lib/home';
-import heroBanner from '@/assets/home/tanya-gaiduk-hero-golden-hall.jpg.asset.json';
+import heroBanner from '@/assets/home/tanya-gaiduk-hero-sea-terrace.jpg.asset.json';
 
 const fadeUp = (i = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -58,51 +56,41 @@ const Index = () => {
   return (
     <div className="home-page min-h-screen">
       {/* Hero */}
-      <section id="intro" className="relative flex items-center justify-center pt-24 pb-7 md:pb-10">
+      <section id="intro" className="relative pt-16 pb-7 md:pb-10">
 
-        <div className="relative z-10 w-full text-center px-4">
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}>
-            <div className="relative" data-ribbon-origin>
-              <Sparkles count={24} />
-              <TGLogo size="lg" />
-            </div>
-          </motion.div>
-
+        <div className="relative z-10 w-full text-center">
           <h1 className="sr-only">Таня Гайдук — специалист по работе с ИИ. Искусство технологий</h1>
 
           <motion.div
-            className="home-hero-blend relative mx-auto mt-8 w-full max-w-6xl"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            className="home-banner"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="home-banner">
-              <div className="home-banner-art">
-                <img
-                  src={heroBanner.url}
-                  alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий"
-                  width={1659}
-                  height={948}
-                  className="block h-auto w-full"
-                />
-                <HeroLivingRibbons src={heroBanner.url} />
-                <span className="home-banner-orb" aria-hidden="true" />
-                <span className="home-banner-glint" aria-hidden="true" />
-                <span className="home-banner-sparks" aria-hidden="true">
-                  {Array.from({ length: 7 }, (_, k) => <span key={k} className="home-spark" />)}
-                </span>
-                <span className="home-banner-underline" aria-hidden="true" />
-                <span className="home-banner-tint" aria-hidden="true" />
-                <span className="home-banner-sunset" aria-hidden="true" />
-                <span className="home-banner-sunset" data-side="right" aria-hidden="true" />
-              </div>
-              <HeroBannerText />
+            <div className="home-banner-art">
+              <img
+                src={heroBanner.url}
+                alt="Таня Гайдук, специалист по работе с ИИ. Искусство технологий"
+                width={2200}
+                height={1238}
+                className="block h-auto w-full"
+              />
+              <span className="home-banner-orb" aria-hidden="true" />
+              <span className="home-banner-glint" aria-hidden="true" />
+              <span className="home-banner-sparks" aria-hidden="true">
+                {Array.from({ length: 7 }, (_, k) => <span key={k} className="home-spark" />)}
+              </span>
+              <span className="home-banner-underline" aria-hidden="true" />
             </div>
+            <div className="home-hero-logo">
+              <Sparkles count={24} />
+              <TGLogo size="lg" />
+            </div>
+            <HeroBannerText />
           </motion.div>
-          <HeroLogoRibbons />
 
           <motion.div
-            className="mx-auto mt-6 flex max-w-3xl flex-col gap-4"
+            className="mx-auto mt-6 flex max-w-3xl flex-col gap-4 px-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.8 }}
@@ -112,7 +100,7 @@ const Index = () => {
             ))}
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="mt-8">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 0.6 }} className="mt-8 px-4">
             <Button asChild size="lg"><Link to="/catalog">Каталог услуг <ArrowRight className="w-4 h-4" /></Link></Button>
           </motion.div>
         </div>
